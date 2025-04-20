@@ -22,6 +22,7 @@ public class FragmentsActivity extends AppCompatActivity {
     private ViewPagerExperimentosFragment viewPagerExperimentosFragment;
     private FluxogramaInterativoFragment fluxogramaInterativoFragment;
     private EmbreveFragment embreveFragment;
+    private Store_Carrinho_Fragment storeCarrinhoFragment;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -56,10 +57,15 @@ public class FragmentsActivity extends AppCompatActivity {
             viewPagerExperimentosFragment = new ViewPagerExperimentosFragment();
             transaction.replace(R.id.frameConteudo2, viewPagerExperimentosFragment);
         } else if (numero == 3) {
-            getWindow().setNavigationBarColor(ContextCompat.getColor(getApplicationContext(), R.color.gray));
-            getWindow().setStatusBarColor(ContextCompat.getColor(getApplicationContext(), R.color.transparente));
+            getWindow().setNavigationBarColor(ContextCompat.getColor(getApplicationContext(), R.color.laranja));
+            getWindow().setStatusBarColor(ContextCompat.getColor(getApplicationContext(), R.color.cor_tema_escuro));
             loginFragment = new LoginFragment();
             transaction.replace(R.id.constraint, loginFragment);
+        } else if (numero == 4) {
+            getWindow().setNavigationBarColor(ContextCompat.getColor(getApplicationContext(), R.color.gray));
+            getWindow().setStatusBarColor(ContextCompat.getColor(getApplicationContext(), R.color.transparente));
+            storeCarrinhoFragment = new Store_Carrinho_Fragment();
+            transaction.replace(R.id.constraint, storeCarrinhoFragment);
         } else if (numero == 6) {
             getWindow().setNavigationBarColor(ContextCompat.getColor(getApplicationContext(), R.color.black));
             getWindow().setStatusBarColor(ContextCompat.getColor(getApplicationContext(), R.color.transparente));

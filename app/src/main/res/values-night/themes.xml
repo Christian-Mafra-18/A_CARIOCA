@@ -2,8 +2,8 @@
 
     <style name="Theme.Analytics" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="colorPrimary">@color/cor_tema</item>
-        <item name="colorPrimaryVariant">@color/cor_tema</item>
-        <item name="colorOnPrimary">@color/cor_tema</item>
+        <item name="colorPrimaryVariant">#001F29</item>
+        <item name="colorOnPrimary">#003333</item>
         <item name="colorSecondary">@color/teal_200</item>
         <item name="colorSecondaryVariant">@color/teal_700</item>
         <item name="colorOnSecondary">@color/black</item>

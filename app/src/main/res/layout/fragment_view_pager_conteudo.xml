@@ -85,18 +85,18 @@
                             app:layout_constraintTop_toTopOf="@+id/btnVamosLa"/>
 
                     <TextView
-                            android:id="@+id/textView3"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="16dp"
-                            android:drawableTop="@drawable/ic_baseline_cast_24"
-                            android:text="transmita"
-                            android:textColor="@color/white"
-                            android:textColorHint="@color/cor_tema_claro"
-                            android:textSize="16sp"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toEndOf="@+id/btnVamosLa"
-                            app:layout_constraintTop_toTopOf="@+id/btnVamosLa"/>
+                        android:id="@+id/btnStory"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:drawableTop="@drawable/baseline_shopping_cart_24"
+                        android:text="Loja"
+                        android:textColor="@color/white"
+                        android:textColorHint="@color/cor_tema_claro"
+                        android:textSize="16sp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/btnVamosLa"
+                        app:layout_constraintTop_toTopOf="@+id/btnVamosLa" />
 
 
                 </androidx.constraintlayout.widget.ConstraintLayout>

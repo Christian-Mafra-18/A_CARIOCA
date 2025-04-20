@@ -14,6 +14,7 @@ import android.widget.TextView;
 
 import com.boss.analyticsacademy.R;
 import com.boss.analyticsacademy.activitys.ShortBookActivity;
+import com.boss.analyticsacademy.activitys.StoryActivity;
 import com.boss.analyticsacademy.adapter.AdapterCartazHorizontal;
 import com.boss.analyticsacademy.adapter.AdapterCartazVertical;
 import com.boss.analyticsacademy.model.CartazHorizontalModel;
@@ -37,7 +38,7 @@ public class ViewPagerConteudoFragment extends Fragment {
     private List<CartazVerticalModel> listacartazVerticalModels = new ArrayList<>();
     private List<CartazHorizontalModel> listcartazHorizontalModels = new ArrayList<>();
     //private List<ContinueEstudandoModel> continueEstudando = new ArrayList<>();
-    private TextView tbnShortBook;
+    private TextView tbnShortBook, btnStory;
     boolean isOpen = false;
     private AdView mAdView;
 
@@ -91,6 +92,16 @@ public class ViewPagerConteudoFragment extends Fragment {
 
             }
         });*/
+
+        btnStory = view.findViewById(R.id.btnStory);
+        btnStory.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                getContext().startActivity(new Intent(getContext(), StoryActivity.class));
+            }
+        });
+
+
         tbnShortBook = view.findViewById(R.id.tbnShortBook);
         tbnShortBook.setOnClickListener(new View.OnClickListener() {
             @Override
