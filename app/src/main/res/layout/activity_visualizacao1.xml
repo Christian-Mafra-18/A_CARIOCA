@@ -8,15 +8,15 @@
     android:background="@color/cor_tema"
     tools:context=".fragments.ViewPagerConteudoFragment">
 
-
-    <ScrollView
-        android:layout_width="wrap_content"
-        android:layout_height="match_parent"
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:ignore="SpeakableTextPresentCheck">
+        app:layout_constraintTop_toTopOf="parent">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -44,7 +44,7 @@
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintHorizontal_bias="1.0"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"/>
+                        app:layout_constraintTop_toTopOf="parent" />
 
                     <ImageView
                         android:id="@+id/imageView2"
@@ -53,7 +53,7 @@
                         android:src="@drawable/preto_transparente"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"/>
+                        app:layout_constraintTop_toTopOf="parent" />
 
                     <Button
                         android:id="@+id/btnVamosLa"
@@ -83,7 +83,7 @@
                         app:layout_constraintEnd_toStartOf="@+id/btnStory"
                         app:layout_constraintHorizontal_bias="0.5"
                         app:layout_constraintStart_toEndOf="@+id/btnVamosLa"
-                        app:layout_constraintTop_toTopOf="@+id/btnVamosLa"/>
+                        app:layout_constraintTop_toTopOf="@+id/btnVamosLa" />
 
                     <TextView
                         android:id="@+id/btnStory"
@@ -98,7 +98,7 @@
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintHorizontal_bias="0.5"
                         app:layout_constraintStart_toEndOf="@+id/textView"
-                        app:layout_constraintTop_toTopOf="@+id/btnVamosLa"/>
+                        app:layout_constraintTop_toTopOf="@+id/btnVamosLa" />
 
                     <TextView
                         android:id="@+id/txtNomeConteudo"
@@ -107,6 +107,7 @@
                         android:layout_marginStart="16dp"
                         android:layout_marginEnd="16dp"
                         android:layout_marginBottom="8dp"
+                        android:fontFamily="@font/copse"
                         android:singleLine="false"
                         android:text="Nome do conteúdo"
                         android:textColor="@color/white"
@@ -114,8 +115,7 @@
                         android:textStyle="bold"
                         app:layout_constraintBottom_toTopOf="@+id/textView7"
                         app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="@+id/imgVisualizacao"
-                        android:fontFamily="@font/copse"/>
+                        app:layout_constraintStart_toStartOf="@+id/imgVisualizacao" />
 
                     <TextView
                         android:id="@+id/textView7"
@@ -128,7 +128,7 @@
                         android:textSize="18sp"
                         android:textStyle="bold"
                         app:layout_constraintBottom_toTopOf="@+id/btnVamosLa"
-                        app:layout_constraintStart_toStartOf="@+id/txtNomeConteudo"/>
+                        app:layout_constraintStart_toStartOf="@+id/txtNomeConteudo" />
 
                     <TextView
                         android:id="@+id/txtDescConteudo"
@@ -143,7 +143,7 @@
                         android:textSize="14sp"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"/>
+                        app:layout_constraintStart_toStartOf="parent" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </androidx.cardview.widget.CardView>
@@ -179,16 +179,16 @@
                 app:stl_titleOffset="24dp"
                 app:stl_underlineColor="#E8E8E8"
                 app:stl_underlineThickness="2dp"
-                tools:ignore="SpeakableTextPresentCheck,SpeakableTextPresentCheck"/>
+                tools:ignore="SpeakableTextPresentCheck,SpeakableTextPresentCheck" />
 
             <androidx.viewpager.widget.ViewPager
                 android:id="@+id/viewpager"
                 android:layout_width="match_parent"
                 android:layout_height="925dp"
                 android:layout_below="@id/viewpagertab"
-                tools:ignore="SpeakableTextPresentCheck"/>
+                tools:ignore="SpeakableTextPresentCheck" />
 
         </LinearLayout>
-    </ScrollView>
+    </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

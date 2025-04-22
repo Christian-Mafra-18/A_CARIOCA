@@ -14,7 +14,6 @@ import com.boss.analyticsacademy.model.Store_Produtos_Carrinho_Model;
 import com.bumptech.glide.Glide;
 
 import java.util.List;
-
 public class Store_carrinho_Produto_Adapter extends RecyclerView.Adapter<Store_carrinho_Produto_Adapter.CartViewHolder> {
 
     private List<Store_Produtos_Carrinho_Model> cartList;

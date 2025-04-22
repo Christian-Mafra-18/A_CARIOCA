@@ -2,21 +2,21 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
+        android:id="@+id/action_search"
+        android:icon="@drawable/store_lupa"
+        android:title="Search"
+        app:actionViewClass="androidx.appcompat.widget.SearchView"
+        app:showAsAction="ifRoom|collapseActionView" />
+    <item
         android:id="@+id/action_cart"
         android:title="Carrinho"
-        android:icon="@drawable/store_cariinho_de_compras"
+        android:icon="@drawable/store_sacola"
         app:showAsAction="ifRoom" />
 
     <item
         android:id="@+id/action_profile"
-        android:icon="@drawable/ic_baseline_account_circle_24"
+        android:icon="@drawable/store_account"
         android:title="Perfil"
         app:showAsAction="ifRoom" />
 
-    <item
-        android:id="@+id/action_search"
-        android:icon="?android:attr/actionModeWebSearchDrawable"
-        android:title="Search"
-        app:actionViewClass="androidx.appcompat.widget.SearchView"
-        app:showAsAction="ifRoom|collapseActionView" />
 </menu>

@@ -12,7 +12,7 @@
         app:cardMaxElevation="0dp">
 
     <ImageView
-            android:id="@+id/imageViewCartazVertical"
+            android:id="@+id/image_foto_produto"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:scaleType="centerCrop"

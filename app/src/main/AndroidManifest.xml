@@ -13,7 +13,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Analytics">
         <activity
-            android:name=".activitys.StoryActivity"
+            android:name=".activitys.StoreActivity"
             android:exported="false" />
         <activity
             android:name=".activitys.NovoExperimentoActivity"

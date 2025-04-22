@@ -14,12 +14,11 @@ import android.widget.TextView;
 
 import com.boss.analyticsacademy.R;
 import com.boss.analyticsacademy.activitys.ShortBookActivity;
-import com.boss.analyticsacademy.activitys.StoryActivity;
+import com.boss.analyticsacademy.activitys.StoreActivity;
 import com.boss.analyticsacademy.adapter.AdapterCartazHorizontal;
 import com.boss.analyticsacademy.adapter.AdapterCartazVertical;
 import com.boss.analyticsacademy.model.CartazHorizontalModel;
 import com.boss.analyticsacademy.model.CartazVerticalModel;
-import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
@@ -97,7 +96,7 @@ public class ViewPagerConteudoFragment extends Fragment {
         btnStory.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                getContext().startActivity(new Intent(getContext(), StoryActivity.class));
+                getContext().startActivity(new Intent(getContext(), StoreActivity.class));
             }
         });
 

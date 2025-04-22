@@ -21,24 +21,35 @@ import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.GridLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.boss.analyticsacademy.R;
+import com.boss.analyticsacademy.adapter.AdapterProdutos;
 
-public class StoryActivity extends AppCompatActivity {
+import com.denzcoskun.imageslider.ImageSlider;
+import com.denzcoskun.imageslider.constants.ScaleTypes;
+import com.denzcoskun.imageslider.models.SlideModel;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class StoreActivity extends AppCompatActivity {
+    private RecyclerView recyclerProduto;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this); // Habilita o modo EdgeToEdge para tela cheia
-        setContentView(R.layout.activity_story);
+        setContentView(R.layout.activity_store);
 
-        if(Build.VERSION.SDK_INT>=19 && Build.VERSION.SDK_INT<2){
+        if(Build.VERSION.SDK_INT>=19 && Build.VERSION.SDK_INT<21){
             setWindowsFlag(this, WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS, true);
         }
         if(Build.VERSION.SDK_INT>=19){
             getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
         }
-        if(Build.VERSION.SDK_INT<2){
+        if(Build.VERSION.SDK_INT<21){
             setWindowsFlag(this,WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS,false);
             getWindow().setStatusBarColor(Color.TRANSPARENT);
         }
@@ -49,7 +60,9 @@ public class StoryActivity extends AppCompatActivity {
 
         // Configura a Toolbar como a ActionBar
         Toolbar toolbar = findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar); // Configura a Toolbar como ActionBar
+        setSupportActionBar(toolbar);
+
+
 
         // Ajusta o padding para acomodar as barras do sistema
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
@@ -57,6 +70,40 @@ public class StoryActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        //        ImageSlider imageSlider = findViewById(R.id.slider);
+        //        List<SlideModel> slideModels = new ArrayList<>();
+        //        slideModels.add(new SlideModel(R.drawable.spider, ScaleTypes.FIT));
+        //        slideModels.add(new SlideModel(R.drawable.jack, ScaleTypes.FIT));
+        //        slideModels.add(new SlideModel(R.drawable.ozark, ScaleTypes.FIT));
+        //        slideModels.add(new SlideModel(R.drawable.retro, ScaleTypes.FIT));
+
+        List<SlideModel> imageList = new ArrayList<>(); // Create image list
+
+        // imageList.add(SlideModel("String Url" or R.drawable)
+        // imageList.add(SlideModel("String Url" or R.drawable, "title") You can add title
+        imageList.add(new SlideModel(R.drawable.banner_ifrj_promocao, ScaleTypes.FIT));
+        imageList.add(new SlideModel(R.drawable.anion, "Obrigado Deus", ScaleTypes.FIT));
+        imageList.add(new SlideModel(R.drawable.aniong5, "Leve o laboratório para sua casa", ScaleTypes.FIT));
+        imageList.add(new SlideModel(R.drawable.kps, "Produto de Solubilidade", ScaleTypes.FIT));
+        imageList.add(new SlideModel(R.drawable.image1, "Mas e a Quimioluminescência...?", ScaleTypes.FIT));
+        ImageSlider imageSlider = findViewById(R.id.slider);
+        imageSlider.setImageList(imageList);
+
+        // Configura o RecyclerView
+        recyclerProduto = findViewById(R.id.recyclerProdutos);
+
+        // Configurar adapter
+        AdapterProdutos adapter = new AdapterProdutos();
+
+        // Configura o RecyclerView com duas colunas
+        RecyclerView.LayoutManager layoutManager = new GridLayoutManager(getApplicationContext(), 2);
+        recyclerProduto.setLayoutManager(layoutManager);
+        recyclerProduto.setHasFixedSize(true);
+        recyclerProduto.setAdapter(adapter);
+
+
+
     }
 
     // Infla o menu na Toolbar

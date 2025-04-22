@@ -68,7 +68,7 @@ public class AdapterCartazVerticalMaisConteudo extends RecyclerView.Adapter<Adap
 
         public MyViewHolder( View itemView) {
             super(itemView);
-            imageView  = itemView.findViewById(R.id.imageViewCartazVertical);
+            imageView  = itemView.findViewById(R.id.image_foto_produto);
             txt  = itemView.findViewById(R.id.txtNomeConteudo);
         }
 
