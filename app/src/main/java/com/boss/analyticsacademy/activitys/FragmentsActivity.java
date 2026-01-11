@@ -12,17 +12,17 @@ import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 
+import com.boss.analyticsacademy.MeusAnunciosFragment;
 import com.boss.analyticsacademy.R;
 import com.boss.analyticsacademy.fragments.*;
 
 public class FragmentsActivity extends AppCompatActivity {
     private LoginFragment loginFragment;
-    private LoginOuCadastroFragment loginOuCadastroFragment;
     private QuemSomosFragment quemSomosFragment;
     private ViewPagerExperimentosFragment viewPagerExperimentosFragment;
     private FluxogramaInterativoFragment fluxogramaInterativoFragment;
     private EmbreveFragment embreveFragment;
-    private Store_Carrinho_Fragment storeCarrinhoFragment;
+    private MeusAnunciosFragment meusAnunciosFragment;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,24 +48,24 @@ public class FragmentsActivity extends AppCompatActivity {
         FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
 
         if (numero == 1) {
-            getWindow().setStatusBarColor(ContextCompat.getColor(getApplicationContext(), R.color.transparente));
-            loginOuCadastroFragment = new LoginOuCadastroFragment();
-            transaction.replace(R.id.frameConteudo2, loginOuCadastroFragment);
+//            getWindow().setStatusBarColor(ContextCompat.getColor(getApplicationContext(), R.color.transparente));
+//            loginOuCadastroFragment = new LoginOuCadastroFragment();
+//            transaction.replace(R.id.frameConteudo2, loginOuCadastroFragment);
         } else if (numero == 2) {
             getWindow().setNavigationBarColor(ContextCompat.getColor(getApplicationContext(), R.color.cor_tema_claro));
             getWindow().setStatusBarColor(ContextCompat.getColor(getApplicationContext(), R.color.transparente));
             viewPagerExperimentosFragment = new ViewPagerExperimentosFragment();
             transaction.replace(R.id.frameConteudo2, viewPagerExperimentosFragment);
         } else if (numero == 3) {
-            getWindow().setNavigationBarColor(ContextCompat.getColor(getApplicationContext(), R.color.laranja));
+            getWindow().setNavigationBarColor(ContextCompat.getColor(getApplicationContext(),R.color.gray));
             getWindow().setStatusBarColor(ContextCompat.getColor(getApplicationContext(), R.color.cor_tema_escuro));
             loginFragment = new LoginFragment();
             transaction.replace(R.id.constraint, loginFragment);
         } else if (numero == 4) {
-            getWindow().setNavigationBarColor(ContextCompat.getColor(getApplicationContext(), R.color.gray));
-            getWindow().setStatusBarColor(ContextCompat.getColor(getApplicationContext(), R.color.transparente));
-            storeCarrinhoFragment = new Store_Carrinho_Fragment();
-            transaction.replace(R.id.constraint, storeCarrinhoFragment);
+//            getWindow().setNavigationBarColor(ContextCompat.getColor(getApplicationContext(), R.color.gray));
+//            getWindow().setStatusBarColor(ContextCompat.getColor(getApplicationContext(), R.color.azul));
+//            storeCarrinhoFragment = new Store_Carrinho_Fragment();
+//            transaction.replace(R.id.constraint, storeCarrinhoFragment);
         } else if (numero == 6) {
             getWindow().setNavigationBarColor(ContextCompat.getColor(getApplicationContext(), R.color.black));
             getWindow().setStatusBarColor(ContextCompat.getColor(getApplicationContext(), R.color.transparente));
@@ -81,6 +81,11 @@ public class FragmentsActivity extends AppCompatActivity {
             getWindow().setStatusBarColor(ContextCompat.getColor(getApplicationContext(), R.color.transparente));
             embreveFragment = new EmbreveFragment();
             transaction.replace(R.id.frameConteudo2, embreveFragment);
+        } else if (numero == 9) {
+             getWindow().setNavigationBarColor(ContextCompat.getColor(getApplicationContext(), R.color.gray));
+            getWindow().setStatusBarColor(ContextCompat.getColor(getApplicationContext(), R.color.transparente));
+            meusAnunciosFragment = new MeusAnunciosFragment();
+            transaction.replace(R.id.frameConteudo2, meusAnunciosFragment);
         }
 
         transaction.commit();

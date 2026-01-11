@@ -1,12 +1,27 @@
 package com.boss.analyticsacademy.configFirebase;
 
+import com.google.android.gms.auth.api.signin.internal.Storage;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.storage.FirebaseStorage;
+import com.google.firebase.storage.StorageReference;
 
 public class ConfiguracaoFirebase {
     private static FirebaseAuth auth;
     private static DatabaseReference firebase;
+    private static StorageReference storage;
+
+    public static String getIdUsuario() {
+        FirebaseAuth autenticacao = getFirebaseAutentificacao();
+        return autenticacao.getCurrentUser().getUid();
+    }
+    public static StorageReference getStorage() {
+        if(storage == null){
+            storage = FirebaseStorage.getInstance().getReference();
+        }
+        return storage;
+    }
 
     //retorna a instancia do firebaseDatabase
     public static DatabaseReference getFirebaseDatabase(){

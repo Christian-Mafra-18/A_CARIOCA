@@ -28,7 +28,7 @@
                 android:fontFamily="@font/copse"
                 android:gravity="start"
                 android:singleLine="false"
-                android:text="elementos"
+                android:text="elementoModels"
                 android:textColor="@color/cor_tema"
                 android:textSize="18sp"
                 app:layout_constraintBottom_toBottomOf="parent"

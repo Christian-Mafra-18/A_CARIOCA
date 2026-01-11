@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -21,13 +20,12 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:orientation="vertical"
-            android:paddingBottom="10dp">
+            android:orientation="vertical">
 
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="620dp"
-                app:cardBackgroundColor="@color/cor_tema"
+                app:cardBackgroundColor="@color/transparente"
                 app:cardElevation="0dp"
                 app:cardMaxElevation="0dp">
 
@@ -40,7 +38,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="550dp"
                         android:scaleType="centerCrop"
-                        android:src="@drawable/background_btnprox"
+                        android:src="@drawable/atomo_de_enxofre"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintHorizontal_bias="1.0"
                         app:layout_constraintStart_toStartOf="parent"
@@ -56,7 +54,7 @@
                         app:layout_constraintTop_toTopOf="parent" />
 
                     <Button
-                        android:id="@+id/btnVamosLa"
+                        android:id="@+id/btn_prin_3"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="16dp"
@@ -82,8 +80,8 @@
                         android:textSize="14sp"
                         app:layout_constraintEnd_toStartOf="@+id/btnStory"
                         app:layout_constraintHorizontal_bias="0.5"
-                        app:layout_constraintStart_toEndOf="@+id/btnVamosLa"
-                        app:layout_constraintTop_toTopOf="@+id/btnVamosLa" />
+                        app:layout_constraintStart_toEndOf="@+id/btn_prin_3"
+                        app:layout_constraintTop_toTopOf="@+id/btn_prin_3" />
 
                     <TextView
                         android:id="@+id/btnStory"
@@ -98,7 +96,7 @@
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintHorizontal_bias="0.5"
                         app:layout_constraintStart_toEndOf="@+id/textView"
-                        app:layout_constraintTop_toTopOf="@+id/btnVamosLa" />
+                        app:layout_constraintTop_toTopOf="@+id/btn_prin_3" />
 
                     <TextView
                         android:id="@+id/txtNomeConteudo"
@@ -111,7 +109,6 @@
                         android:singleLine="false"
                         android:text="Nome do conteúdo"
                         android:textColor="@color/white"
-                        android:textSize="30sp"
                         android:textStyle="bold"
                         app:layout_constraintBottom_toTopOf="@+id/textView7"
                         app:layout_constraintEnd_toEndOf="parent"
@@ -121,13 +118,13 @@
                         android:id="@+id/textView7"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="24dp"
+                        android:layout_marginBottom="8dp"
                         android:fontFamily="@font/copse"
                         android:text="Analytics"
                         android:textColor="#FF9800"
                         android:textSize="18sp"
                         android:textStyle="bold"
-                        app:layout_constraintBottom_toTopOf="@+id/btnVamosLa"
+                        app:layout_constraintBottom_toTopOf="@+id/btn_prin_3"
                         app:layout_constraintStart_toStartOf="@+id/txtNomeConteudo" />
 
                     <TextView
@@ -174,7 +171,7 @@
                 app:stl_indicatorThickness="5dp"
                 app:stl_indicatorWidth="auto"
                 app:stl_indicatorWithoutPadding="false"
-                app:stl_overlineColor="@color/cor_tema_claro"
+                app:stl_overlineColor="@color/dourado"
                 app:stl_overlineThickness="2dp"
                 app:stl_titleOffset="24dp"
                 app:stl_underlineColor="#E8E8E8"
@@ -184,7 +181,7 @@
             <androidx.viewpager.widget.ViewPager
                 android:id="@+id/viewpager"
                 android:layout_width="match_parent"
-                android:layout_height="925dp"
+                android:layout_height="780dp"
                 android:layout_below="@id/viewpagertab"
                 tools:ignore="SpeakableTextPresentCheck" />
 

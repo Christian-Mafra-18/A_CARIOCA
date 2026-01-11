@@ -16,6 +16,7 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+
 import com.boss.analyticsacademy.R;
 import com.boss.analyticsacademy.fragments.VisuConteudoFragment;
 import com.boss.analyticsacademy.fragments.VisuDetalhesFragment;
@@ -30,7 +31,6 @@ public class Visualizacao1Activity extends AppCompatActivity {
     private TextView txtNomeConteudo;
     private TextView txtDescConteudo;
     private Button btnVamosLa;
-
 
 
     @Override
@@ -74,7 +74,7 @@ public class Visualizacao1Activity extends AppCompatActivity {
         SmartTabLayout viewPagerTab = (SmartTabLayout) findViewById(R.id.viewpagertab);
         viewPagerTab.setViewPager(viewPager);
 
-        btnVamosLa = findViewById(R.id.btnVamosLa);
+        btnVamosLa = findViewById(R.id.btn_prin_3);
         btnVamosLa.setOnClickListener(new View.OnClickListener() {
             private String idVideo = getIntent().getStringExtra("idVideo");
             private String a1 = getIntent().getStringExtra("desc");

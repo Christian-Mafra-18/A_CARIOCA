@@ -57,12 +57,12 @@ public class AdapterQuemSomos extends RecyclerView.Adapter<AdapterQuemSomos.MyVi
 
         public MyViewHolder(@NonNull View itemView) {
             super(itemView);
-            imageViewFoto = itemView.findViewById(R.id.imageViewFoto);
+            imageViewFoto = itemView.findViewById(R.id.imageViewFotoOuro);
             textViewNomeQuemSomos = itemView.findViewById(R.id.textViewNomeQuemSomos);
             info1QuemSomos = itemView.findViewById(R.id.info1QuemSomos);
             info2QuemSomos = itemView.findViewById(R.id.info2QuemSomos);
             info3QuemSomos = itemView.findViewById(R.id.info3QuemSomos);
-            cardViewQuemSomos = itemView.findViewById(R.id.cardViewQuemSomos);
+            cardViewQuemSomos = itemView.findViewById(R.id.cardViewOuro);
 
         }
     }

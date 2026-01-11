@@ -28,8 +28,9 @@ import com.google.firebase.auth.FirebaseAuthInvalidUserException;
 public class LoginFragment extends Fragment {
     private Button buttonEntrar, buttonCadastrar;
     private EditText txtEmail, txtSenha;
-    private UsuarioModel usuario;
+    private UsuarioModel usuarioModel;
     private FirebaseAuth auth;
+
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -46,9 +47,9 @@ public class LoginFragment extends Fragment {
 
                 if(!email.isEmpty()){
                     if(!senha.isEmpty()){
-                        usuario = new UsuarioModel();
-                        usuario.setEmail(email);
-                        usuario.setSenha(senha);
+                        usuarioModel = new UsuarioModel();
+                        usuarioModel.setEmail(email);
+                        usuarioModel.setSenha(senha);
                         //validarLogin(usuario);
                         abrirTelaPrincipal();
                     }else{
@@ -79,7 +80,7 @@ public class LoginFragment extends Fragment {
         txtSenha = view.findViewById(R.id.txtSenha);
     }
 
-    /*
+
     public void validarLogin(UsuarioModel usuario){
         auth = ConfiguracaoFirebase.getFirebaseAutentificacao();
         auth.signInWithEmailAndPassword(usuario.getEmail(),usuario.getSenha()).addOnCompleteListener(getActivity(), new OnCompleteListener<AuthResult>() {
@@ -104,7 +105,7 @@ public class LoginFragment extends Fragment {
                 }
             }
         });
-    }/*/
+    }
 
     public void abrirTelaPrincipal(){
         startActivity(new Intent(getContext(), PrincipalActivity.class));

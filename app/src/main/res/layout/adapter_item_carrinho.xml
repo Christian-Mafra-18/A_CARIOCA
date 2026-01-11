@@ -1,84 +1,140 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/panel"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_marginEnd="4dp"
-    android:elevation="6dp"
-    android:padding="8dp">
+    android:layout_height="100dp"
+    android:layout_margin="6dp"
+    android:background="@drawable/background_gray">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="130dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
+    <CheckBox
+        android:id="@+id/checkBox"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:buttonTint="#0989E4"
+        android:checked="true"
+        android:clickable="true"
+        android:contextClickable="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:useMaterialThemeColors="true" />
 
-        <com.google.android.material.imageview.ShapeableImageView
-            android:id="@+id/imgProduto"
-            android:layout_width="110dp"
-            android:layout_height="match_parent"
-            android:layout_marginStart="4dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginBottom="10dp"
-            android:elevation="5dp"
-            android:outlineAmbientShadowColor="#DE4E4E"
-            android:outlineSpotShadowColor="#8B62D1"
-            android:scaleType="centerCrop"
-            android:src="@drawable/image2"
-            app:shapeAppearanceOverlay="@style/item_do_carrinho_Rounded" />
+    <View
+        android:id="@+id/view"
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:background="@drawable/background_circle_white"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/checkBox"
+        app:layout_constraintTop_toTopOf="parent" />
 
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:paddingHorizontal="8dp">
+    <TextView
+        android:id="@+id/txtNomeProduto"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="8dp"
+        android:text="Nome do Produto"
+        android:textColor="#020202"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@+id/constraintLayout2"
+        app:layout_constraintEnd_toStartOf="@+id/txtTotalItem"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toEndOf="@+id/view"
+        app:layout_constraintTop_toTopOf="@+id/view"
+        app:layout_constraintVertical_bias="1.0" />
 
-            <TextView
-                android:id="@+id/txtNomeProduto"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Nome do Produto"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/imgProduto"
+        android:layout_width="65dp"
+        android:layout_height="65dp"
+        android:elevation="5dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/image2"
+        app:layout_constraintBottom_toBottomOf="@+id/view"
+        app:layout_constraintEnd_toEndOf="@+id/view"
+        app:layout_constraintStart_toStartOf="@+id/view"
+        app:layout_constraintTop_toTopOf="@+id/view"
+        app:shapeAppearanceOverlay="@style/item_do_carrinho_Rounded" />
 
-            <TextView
-                android:id="@+id/txtPrecoProduto"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="R$ 0,00"
-                android:textSize="14sp" />
+    <TextView
+        android:id="@+id/txtPrecoProduto"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="R$ 0,00"
+        android:textColor="#DC0000"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="@+id/view"
+        app:layout_constraintStart_toStartOf="@+id/txtNomeProduto" />
 
-            <TextView
-                android:id="@+id/txtQuantidadeProduto"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Qtd: 1"
-                android:textSize="14sp" />
-        </LinearLayout>
+    <TextView
+        android:id="@+id/txtTotalItem"
+        android:layout_width="wrap_content"
+        android:layout_height="28dp"
+        android:layout_marginEnd="8dp"
+        android:gravity="center"
+        android:text="0"
+        android:textColor="#000000"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/txtNomeProduto" />
 
-        <LinearLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constraintLayout2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/background_gray_border"
+        android:padding="2dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:id="@+id/btnDiminuirQtd"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:background="@drawable/background_oval_white"
+            android:gravity="center"
+            android:text="-"
+            android:textColor="#000000"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/btnAumentarQtd"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:background="@drawable/background_oval_white"
+            android:gravity="center"
+            android:text="+"
+            android:textColor="#000000"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/txtQuantidadeProduto"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:text="0"
+            android:textColor="@color/black"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/btnAumentarQtd"
+            app:layout_constraintStart_toEndOf="@+id/btnDiminuirQtd"
+            app:layout_constraintTop_toTopOf="parent" />
 
-            <Button
-                android:id="@+id/btnAumentarQtd"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:text="+" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <Button
-                android:id="@+id/btnDiminuirQtd"
-                android:layout_width="40dp"
-                android:layout_height="70dp"
-                android:text="-" />
-
-            <Button
-                android:id="@+id/btnRemoverProduto"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:text="X" />
-        </LinearLayout>
-    </LinearLayout>
-</androidx.cardview.widget.CardView>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -8,6 +8,14 @@ public class UsuarioModel {
     private String nome;
     private String email;
     private String senha;
+    private String telefone;
+
+    public UsuarioModel(String nome, String email, String senha, String telefone) {
+        this.nome = nome;
+        this.email = email;
+        this.senha = senha;
+        this.telefone = telefone;
+    }
 
     public UsuarioModel() {
     }
@@ -20,7 +28,12 @@ public class UsuarioModel {
                 .setValue(this);
 
     }
-
+    public String getTelefone(){
+            return this.telefone;
+    }
+    public void setTelefone(String telefone){
+        this.telefone = telefone;
+    }
     //@Exclude
     public String getIdUsuario() {
         return idUsuario;

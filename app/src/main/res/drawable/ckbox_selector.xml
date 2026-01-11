@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Estado marcado: fundo azul + check branco -->
+    <item android:state_checked="true">
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <size android:width="22dp" android:height="22dp" />
+                    <solid android:color="@color/azul" />
+                    <corners android:radius="4dp" />
+                </shape>
+            </item>
+            <item
+                android:gravity="center"
+                android:drawable="@drawable/ic_check_branco" />
+        </layer-list>
+    </item>
+
+    <!-- Estado desmarcado: fundo transparente com borda azul -->
+    <item>
+        <shape android:shape="rectangle">
+            <size android:width="22dp" android:height="22dp" />
+            <solid android:color="@android:color/transparent" />
+            <stroke android:width="2dp" android:color="@color/azul" />
+            <corners android:radius="4dp" />
+        </shape>
+    </item>
+
+</selector>

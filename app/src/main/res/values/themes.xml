@@ -13,6 +13,9 @@
         <item name="android:windowContentOverlay">@null</item>
         <item name="android:fitsSystemWindows">false</item>
 
+<!--        <item name="colorControlActivated">@color/azul</item>   &lt;!&ndash; fundo azul quando marcado &ndash;&gt;-->
+<!--        <item name="colorOnSurface">#035A97</item> &lt;!&ndash; borda azul quando desmarcado &ndash;&gt;-->
+
     </style>
 
 
@@ -20,6 +23,26 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
     </style>
+
     <style name="Theme.Analytics.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
+
     <style name="Theme.Analytics.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
+
+    <style name="textStyle16" parent="Widget.AppCompat.TextView">
+        <item name="android:textColor">@color/black</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="textStyle18Bold" parent="Widget.AppCompat.TextView">
+        <item name="android:textColor">@color/black</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <!-- Base application theme. -->
+    <style name="Base.Theme.Analytics" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    </style>
+
+
 </resources>

@@ -24,10 +24,10 @@
                 app:cardBackgroundColor="#EDEDED"
                 app:cardCornerRadius="15dp"
                 app:cardElevation="10dp"
-                app:layout_constraintBottom_toBottomOf="@+id/cardViewQuemSomos"
+                app:layout_constraintBottom_toBottomOf="@+id/cardViewOuro"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="@+id/cardViewQuemSomos"
-                app:layout_constraintTop_toTopOf="@+id/cardViewQuemSomos">
+                app:layout_constraintStart_toStartOf="@+id/cardViewOuro"
+                app:layout_constraintTop_toTopOf="@+id/cardViewOuro">
 
             <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
@@ -75,7 +75,7 @@
         </androidx.cardview.widget.CardView>
 
         <androidx.cardview.widget.CardView
-                android:id="@+id/cardViewQuemSomos"
+                android:id="@+id/cardViewOuro"
                 android:layout_width="150dp"
                 android:layout_height="150dp"
                 android:layout_marginStart="8dp"
@@ -112,7 +112,7 @@
                             android:layout_height="match_parent">
 
                         <ImageView
-                                android:id="@+id/imageViewFoto"
+                                android:id="@+id/imageViewFotoOuro"
                                 android:layout_width="0dp"
                                 android:layout_height="0dp"
                                 android:scaleType="centerCrop"

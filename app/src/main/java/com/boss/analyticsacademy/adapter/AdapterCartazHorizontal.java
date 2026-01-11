@@ -38,9 +38,9 @@ public class AdapterCartazHorizontal extends RecyclerView.Adapter<AdapterCartazH
             public void onClick(View v) {
                 Intent intent = new Intent(context.getApplicationContext(), Visualizacao1Activity.class);
                 intent.putExtra("foto",horizontalModel.getFoto());
-                intent.putExtra("nome",""+horizontalModel.getNome());
-                intent.putExtra("desc",""+horizontalModel.getDesc());
-                intent.putExtra("idVideo", ""+horizontalModel.getIdVideo());
+                intent.putExtra("nome",horizontalModel.getNome());
+                intent.putExtra("desc",horizontalModel.getDesc());
+                intent.putExtra("idVideo", horizontalModel.getIdVideo());
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 context.startActivity(intent);
             }
@@ -58,7 +58,7 @@ public class AdapterCartazHorizontal extends RecyclerView.Adapter<AdapterCartazH
 
         public MyViewHolder(@NonNull View itemView) {
             super(itemView);
-            imageHorizontal = itemView.findViewById(R.id.imageViewCartazHorizontal);
+            imageHorizontal = itemView.findViewById(R.id.imageViewHanking);
         }
     }
 }

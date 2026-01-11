@@ -53,7 +53,6 @@ public class PerfilFragment extends Fragment {
                         auth = ConfiguracaoFirebase.getFirebaseAutentificacao();
                         auth.signOut();
                         getActivity().finish();
-                        Intent intent = new Intent(getContext(), LoginOuCadastroFragment.class);
                         getContext().startActivity(new Intent(getContext(), MainActivity.class));
                     }
                 });

@@ -10,7 +10,7 @@ import android.widget.TextView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.boss.analyticsacademy.R;
-import com.boss.analyticsacademy.activitys.Visualizacao1Activity;
+import com.boss.analyticsacademy.activitys.GameActivity_new;
 import com.boss.analyticsacademy.model.CartazVerticalModel;
 
 import java.util.List;
@@ -39,7 +39,7 @@ public class AdapterCartazVertical extends RecyclerView.Adapter<AdapterCartazVer
         holder.imageView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(context.getApplicationContext(), Visualizacao1Activity.class);
+                Intent intent = new Intent(context.getApplicationContext(), GameActivity_new.class);
                 intent.putExtra("foto",cartazVerticalModela.getFoto());
                 intent.putExtra("nome",""+cartazVerticalModela.getNome());
                 intent.putExtra("desc",""+cartazVerticalModela.getDesc());

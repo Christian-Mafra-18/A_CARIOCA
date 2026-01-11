@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "750700108307",
+    "firebase_url": "https://analyticsacademy-53039e0f-default-rtdb.firebaseio.com",
+    "project_id": "analyticsacademy-53039e0f",
+    "storage_bucket": "analyticsacademy-53039e0f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:750700108307:android:f091ca149324d219bbfde6",
+        "android_client_info": {
+          "package_name": "com.boss.analyticsacademy"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBdX0mV5xSCjIykiKo-16xsl0ZHe7F5sNU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -24,7 +24,6 @@ public class ShortBookActivity extends AppCompatActivity {
     private RecyclerView recyclerViewShortBook;
     private List<ShortbookModel> listashortbook = new ArrayList<>();
 
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Círculo branco maior -->
+    <item>
+        <shape android:shape="oval">
+            <size
+                android:width="48dp"
+                android:height="48dp" />
+            <solid android:color="@android:color/white"/>
+        </shape>
+    </item>
+
+    <!-- Ícone centralizado -->
+    <!-- Ícone por cima -->
+    <item
+        android:drawable="@drawable/icons8_carrinho_de_compras_carregado_60"
+        android:gravity="center"
+        android:width="30dp"
+        android:height="30dp"/>
+</layer-list>

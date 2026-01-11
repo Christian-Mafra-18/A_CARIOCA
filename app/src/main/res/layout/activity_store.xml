@@ -5,97 +5,724 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="#FF9800"
+    android:background="@color/azul"
     android:elevation="20dp"
     android:orientation="vertical">
+
+
+    <!--app:logo="@drawable/baseline_shopping_cart_24"-->
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/laranja"
-        android:elevation="4dp"
+        android:background="@color/azul"
         android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
         app:title="Shopping Analytics"
         app:titleTextAppearance="@style/Toolbar_Titulo_Customizado"
-        app:titleTextColor="@color/cor_tema" />
-    <!--app:logo="@drawable/baseline_shopping_cart_24"-->
+        app:titleTextColor="@color/white"
+        app:menu="@menu/toolbar_menu_store"/>
 
-
-    <EditText
-        android:id="@+id/search_bar"
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="8dp"
-        android:background="@android:drawable/edit_text"
-        android:drawableLeft="@android:drawable/ic_menu_search"
-        android:hint="Search" />
+        android:layout_height="match_parent"
+        android:elevation="0dp">
+
+        <EditText
+            android:id="@+id/search_bar"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/background_avaliation_product_sotre"
+            android:drawableLeft="@drawable/store_lupa"
+            android:drawablePadding="2dp"
+            android:drawableTint="#000000"
+            android:elevation="4dp"
+            android:hint="Encontre aqui"
+            android:paddingStart="4dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
+            android:textColor="@color/black"
+            android:textColorHint="#A2A2A2"
+            android:textColorLink="@color/cor_tema"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="#EBEBEB"
-        android:backgroundTint="#E2E2E2"
-        android:fillViewport="true"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        android:layout_height="match_parent"
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical" >
 
-            <!-- Search bar -->
-
-            <!-- Categorias horizontais -->
             <HorizontalScrollView
+                android:id="@+id/horizontalScrollView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="16dp"
+                android:background="@color/azul"
+                android:contentDescription="categorias"
                 android:scrollbars="none">
 
-                <LinearLayout
-                    android:layout_width="wrap_content"
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-                    <!-- Botões de categoria aqui -->
-                </LinearLayout>
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp">
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cardView40"
+                        android:layout_width="90dp"
+                        android:layout_height="90dp"
+                        android:background="@color/transparente"
+                        app:cardBackgroundColor="@color/transparente"
+                        app:cardCornerRadius="8dp"
+                        app:cardElevation="0dp"
+                        app:cardMaxElevation="0dp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@color/transparente">
+
+                            <ImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:srcCompat="@drawable/btn_epi_gpt" />
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center"
+                        android:text="EPIs"
+                        android:textColor="#FFFFFF"
+                        app:layout_constraintEnd_toEndOf="@+id/cardView40"
+                        app:layout_constraintStart_toStartOf="@+id/cardView40"
+                        app:layout_constraintTop_toBottomOf="@+id/cardView40" />
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cardView41"
+                        android:layout_width="90dp"
+                        android:layout_height="0dp"
+                        android:layout_marginStart="8dp"
+                        app:cardBackgroundColor="@color/transparente"
+                        app:cardCornerRadius="8dp"
+                        app:cardElevation="0dp"
+                        app:cardMaxElevation="0dp"
+                        app:layout_constraintBottom_toBottomOf="@+id/cardView40"
+                        app:layout_constraintStart_toEndOf="@+id/cardView40"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@color/transparente">
+
+                            <ImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:srcCompat="@drawable/btn_vidrarias_gpt" />
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:id="@+id/textView120"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center"
+                        android:text="Vidrarias"
+                        android:textColor="#FFFFFF"
+                        app:layout_constraintEnd_toEndOf="@+id/cardView41"
+                        app:layout_constraintStart_toStartOf="@+id/cardView41"
+                        app:layout_constraintTop_toBottomOf="@+id/cardView41" />
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cardView42"
+                        android:layout_width="90dp"
+                        android:layout_height="0dp"
+                        android:layout_marginStart="8dp"
+                        app:cardBackgroundColor="@color/transparente"
+                        app:cardCornerRadius="8dp"
+                        app:cardElevation="0dp"
+                        app:cardMaxElevation="0dp"
+                        app:layout_constraintBottom_toBottomOf="@+id/cardView41"
+                        app:layout_constraintStart_toEndOf="@+id/cardView41"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@color/transparente">
+
+                            <ImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintHorizontal_bias="0.54"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:srcCompat="@drawable/btn_livros_btn" />
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center"
+                        android:text="Livros"
+                        android:textColor="#FFFFFF"
+                        app:layout_constraintEnd_toEndOf="@+id/cardView42"
+                        app:layout_constraintStart_toStartOf="@+id/cardView42"
+                        app:layout_constraintTop_toBottomOf="@+id/cardView42" />
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cardView43"
+                        android:layout_width="90dp"
+                        android:layout_height="0dp"
+                        android:layout_marginStart="8dp"
+                        app:cardBackgroundColor="@color/transparente"
+                        app:cardCornerRadius="8dp"
+                        app:cardElevation="0dp"
+                        app:cardMaxElevation="0dp"
+                        app:layout_constraintBottom_toBottomOf="@+id/cardView42"
+                        app:layout_constraintStart_toEndOf="@+id/cardView42"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@color/transparente">
+
+                            <ImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:srcCompat="@drawable/btn_jalocos_jalecos" />
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center"
+                        android:text="Jelecos"
+                        android:textColor="#FFFFFF"
+                        app:layout_constraintEnd_toEndOf="@+id/cardView43"
+                        app:layout_constraintStart_toStartOf="@+id/cardView43"
+                        app:layout_constraintTop_toBottomOf="@+id/cardView43" />
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cardView44"
+                        android:layout_width="90dp"
+                        android:layout_height="0dp"
+                        android:layout_marginStart="8dp"
+                        app:cardBackgroundColor="@color/transparente"
+                        app:cardCornerRadius="8dp"
+                        app:cardElevation="0dp"
+                        app:cardMaxElevation="0dp"
+                        app:layout_constraintBottom_toBottomOf="@+id/cardView43"
+                        app:layout_constraintStart_toEndOf="@+id/cardView43"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@color/transparente">
+
+                            <ImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:srcCompat="@drawable/btn_laboratotia_gpt" />
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center"
+                        android:text="Laboratório"
+                        android:textColor="#FFFFFF"
+                        app:layout_constraintEnd_toEndOf="@+id/cardView44"
+                        app:layout_constraintStart_toStartOf="@+id/cardView44"
+                        app:layout_constraintTop_toBottomOf="@+id/cardView44" />
+
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cardView45"
+                        android:layout_width="90dp"
+                        android:layout_height="0dp"
+                        android:layout_marginStart="8dp"
+                        app:cardBackgroundColor="@color/transparente"
+                        app:cardCornerRadius="8dp"
+                        app:cardElevation="0dp"
+                        app:cardMaxElevation="0dp"
+                        app:layout_constraintBottom_toBottomOf="@+id/cardView44"
+                        app:layout_constraintStart_toEndOf="@+id/cardView44"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@color/transparente">
+
+                            <ImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="match_parent"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent"
+                                app:srcCompat="@drawable/btn_kit_lab_gpt" />
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center"
+                        android:text="Kit Lab"
+                        android:textColor="#FFFFFF"
+                        app:layout_constraintEnd_toEndOf="@+id/cardView45"
+                        app:layout_constraintStart_toStartOf="@+id/cardView45"
+                        app:layout_constraintTop_toBottomOf="@+id/cardView45" />
+
+                    <LinearLayout
+                        android:id="@+id/linearLayout6"
+                        android:layout_width="80dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="8dp"
+                        android:foregroundGravity="top"
+                        android:gravity="center|top"
+                        android:orientation="vertical"
+                        android:visibility="gone"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnEPI"
+                            android:layout_width="wrap_content"
+                            android:layout_height="70dp"
+                            android:layout_marginStart="2dp"
+                            android:layout_marginEnd="2dp"
+                            android:layout_marginRight="2dp"
+                            android:contentDescription="botao de categoria 1"
+                            android:fontFamily="@font/alexandria_medium"
+                            android:foregroundGravity="top"
+                            android:paddingTop="10dp"
+                            android:shadowRadius="80"
+                            app:backgroundTint="@android:color/holo_blue_bright"
+                            app:cornerRadius="13dp"
+                            app:elevation="8dp"
+                            app:icon="@drawable/safety_glasses"
+                            app:iconGravity="textTop"
+                            app:iconSize="40dp"
+                            app:iconTint="@color/azul_escuro" />
+
+
+                        <TextView
+                            android:id="@+id/textView90"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:outlineAmbientShadowColor="#8BC34A"
+                            android:outlineSpotShadowColor="#E91E63"
+                            android:shadowColor="@color/black"
+                            android:text="EPIs"
+                            android:textColor="@color/black" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/linearLayout5"
+                        android:layout_width="80dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="8dp"
+                        android:foregroundGravity="center"
+                        android:gravity="top"
+                        android:orientation="vertical"
+                        android:visibility="gone"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/linearLayout6"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnVid"
+                            android:layout_width="wrap_content"
+                            android:layout_height="70dp"
+                            android:layout_marginStart="2dp"
+                            android:layout_marginEnd="2dp"
+                            android:layout_marginRight="2dp"
+                            android:autoText="false"
+                            android:contentDescription="butao de categoria 2"
+                            android:fontFamily="@font/alexandria_medium"
+                            android:foregroundGravity="top"
+                            android:paddingTop="10dp"
+                            android:shadowRadius="80"
+                            android:textSize="13sp"
+                            app:backgroundTint="@android:color/holo_blue_bright"
+                            app:cornerRadius="13dp"
+                            app:elevation="8dp"
+                            app:icon="@drawable/potion_bottle"
+                            app:iconGravity="textTop"
+                            app:iconSize="40dp"
+                            app:iconTint="@color/azul_escuro"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/textView91"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:outlineAmbientShadowColor="#8BC34A"
+                            android:outlineSpotShadowColor="#E91E63"
+                            android:shadowColor="@color/black"
+                            android:text="Vidrarias"
+                            android:textColor="@color/black" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/linearLayout3"
+                        android:layout_width="80dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="8dp"
+                        android:foregroundGravity="center"
+                        android:gravity="top"
+                        android:orientation="vertical"
+                        android:visibility="gone"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/linearLayout5"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnLiv"
+                            android:layout_width="wrap_content"
+                            android:layout_height="70dp"
+                            android:layout_marginStart="2dp"
+                            android:layout_marginEnd="2dp"
+                            android:layout_marginRight="2dp"
+                            android:autoText="false"
+                            android:contentDescription="butao de categoria 3"
+                            android:fontFamily="@font/alexandria_medium"
+                            android:foregroundGravity="top"
+                            android:paddingTop="10dp"
+                            android:shadowRadius="80"
+                            app:backgroundTint="@android:color/holo_blue_bright"
+                            app:cornerRadius="13dp"
+                            app:elevation="8dp"
+                            app:icon="@drawable/physics"
+                            app:iconGravity="textTop"
+                            app:iconSize="40dp"
+                            app:iconTint="@color/azul_escuro"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/textView88"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:outlineAmbientShadowColor="#8BC34A"
+                            android:outlineSpotShadowColor="#E91E63"
+                            android:shadowColor="@color/black"
+                            android:text="Livros"
+                            android:textColor="@color/black" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/linearLayout4"
+                        android:layout_width="80dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="8dp"
+                        android:foregroundGravity="center"
+                        android:gravity="top"
+                        android:orientation="vertical"
+                        android:visibility="gone"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/linearLayout3"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnJal"
+                            android:layout_width="wrap_content"
+                            android:layout_height="70dp"
+                            android:layout_marginStart="2dp"
+                            android:layout_marginEnd="2dp"
+                            android:layout_marginRight="2dp"
+                            android:autoText="false"
+                            android:contentDescription="butao de categoria 4"
+                            android:foregroundGravity="top"
+                            android:gravity="center"
+                            android:paddingTop="10dp"
+                            android:shadowDy="1"
+                            android:shadowRadius="80"
+                            app:backgroundTint="@android:color/holo_blue_bright"
+                            app:cornerRadius="13dp"
+                            app:elevation="8dp"
+                            app:icon="@drawable/lab_coat2"
+                            app:iconGravity="textTop"
+                            app:iconSize="40dp"
+                            app:iconTint="@color/azul_escuro"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/textView93"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:outlineAmbientShadowColor="#8BC34A"
+                            android:outlineSpotShadowColor="#E91E63"
+                            android:shadowColor="@color/black"
+                            android:text="Jalecos"
+                            android:textColor="@color/black" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/linearLayout2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="8dp"
+                        android:foregroundGravity="center"
+                        android:gravity="top"
+                        android:orientation="vertical"
+                        android:visibility="gone"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/linearLayout4"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnLab"
+                            android:layout_width="match_parent"
+                            android:layout_height="70dp"
+                            android:layout_marginStart="2dp"
+                            android:layout_marginEnd="2dp"
+                            android:layout_marginRight="2dp"
+                            android:autoText="false"
+                            android:contentDescription="butao de categoria 4"
+                            android:foregroundGravity="top"
+                            android:gravity="center"
+                            android:paddingTop="10dp"
+                            android:shadowDy="1"
+                            android:shadowRadius="80"
+                            app:backgroundTint="@android:color/holo_blue_bright"
+                            app:cornerRadius="13dp"
+                            app:elevation="8dp"
+                            app:icon="@drawable/microscope"
+                            app:iconGravity="textTop"
+                            app:iconSize="40dp"
+                            app:iconTint="@color/azul_escuro"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/textView89"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:outlineAmbientShadowColor="#8BC34A"
+                            android:outlineSpotShadowColor="#E91E63"
+                            android:shadowColor="@color/black"
+                            android:text="Laboratórios"
+                            android:textColor="@color/black" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/linearLayout"
+                        android:layout_width="80dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="8dp"
+                        android:foregroundGravity="center"
+                        android:gravity="top"
+                        android:orientation="vertical"
+                        android:visibility="gone"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toEndOf="@+id/linearLayout2"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnKit"
+                            android:layout_width="wrap_content"
+                            android:layout_height="70dp"
+                            android:layout_marginStart="2dp"
+                            android:layout_marginEnd="2dp"
+                            android:layout_marginRight="2dp"
+                            android:autoText="false"
+                            android:contentDescription="butao de categoria 6"
+                            android:fontFamily="@font/alexandria_medium"
+                            android:foregroundGravity="top"
+                            android:paddingTop="10dp"
+                            android:shadowRadius="80"
+                            android:textColor="@color/cor_tema"
+                            android:textSize="13sp"
+                            app:backgroundTint="@android:color/holo_blue_bright"
+                            app:cornerRadius="13dp"
+                            app:elevation="8dp"
+                            app:icon="@drawable/experiment"
+                            app:iconGravity="textTop"
+                            app:iconSize="40dp"
+                            app:iconTint="@color/azul_escuro"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/textView85"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="2dp"
+                            android:layout_marginEnd="2dp"
+                            android:layout_marginRight="2dp"
+                            android:foregroundTint="#0F0F0F"
+                            android:gravity="center"
+                            android:outlineAmbientShadowColor="#8BC34A"
+                            android:outlineSpotShadowColor="#E91E63"
+                            android:shadowColor="@color/black"
+                            android:text="Kits IF"
+                            android:textColor="@color/black" />
+                    </LinearLayout>
+
+                    <!-- Botão: Inorgânica -->
+
+                    <!-- Botão: Acessórios -->
+
+                    <!-- Botão: Livros -->
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
             </HorizontalScrollView>
 
-            <com.denzcoskun.imageslider.ImageSlider
-                android:layout_width="match_parent"
-                android:layout_height="200dp"
-                android:background="@color/black"
-                app:iss_auto_cycle="true"
-                app:iss_delay="0"
-                app:iss_text_align="CENTER"
-                app:iss_period="3000"
-                app:iss_placeholder="@color/black"
-                app:iss_error_image="@color/purple_700"
-                android:id="@+id/slider"
-                app:iss_corner_radius="0"
-                />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="Destaques"
-                android:textColor="@color/cor_tema_claro"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recyclerProdutos"
+            <androidx.core.widget.NestedScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:clipToPadding="false"
-                android:nestedScrollingEnabled="false"
-                android:paddingBottom="32dp" />
+                android:background="#FFFFFF"
+                android:fillViewport="true"
+                app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- 🔸 AppBar com Toolbar e SearchView colapsável -->
+
+                    <!-- Search bar -->
+
+                    <!-- Categorias horizontais -->
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/background_azul_to_branco">
+
+                        <androidx.cardview.widget.CardView
+                            android:layout_width="match_parent"
+                            android:layout_height="180dp"
+                            android:layout_marginHorizontal="8dp"
+                            android:layout_marginStart="8dp"
+                            android:layout_marginEnd="8dp"
+                            app:cardBackgroundColor="#000000"
+                            app:cardCornerRadius="8dp"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent">
+
+                            <androidx.constraintlayout.widget.ConstraintLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent">
+
+                                <com.denzcoskun.imageslider.ImageSlider
+                                    android:id="@+id/slider"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="300dp"
+                                    app:iss_auto_cycle="true"
+                                    app:iss_corner_radius="0"
+                                    app:iss_delay="0"
+                                    app:iss_error_image="@color/purple_700"
+                                    app:iss_period="3000"
+                                    app:iss_placeholder="@color/black"
+                                    app:iss_text_align="CENTER"
+                                    app:layout_constraintBottom_toBottomOf="parent"
+                                    app:layout_constraintEnd_toEndOf="parent"
+                                    app:layout_constraintStart_toStartOf="parent"
+                                    app:layout_constraintTop_toTopOf="parent">
+
+                                </com.denzcoskun.imageslider.ImageSlider>
+                            </androidx.constraintlayout.widget.ConstraintLayout>
+                        </androidx.cardview.widget.CardView>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/recyclerTrioCategorias"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginBottom="16dp"
+                        android:text="@string/destaques_produtos"
+                        android:textColor="#005276"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/recyclerAnuncios"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:textAlignment="center" />
+
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
-    <!-- Campo de busca -->
 
-
-    <!-- Botões de categorias -->
 </LinearLayout>

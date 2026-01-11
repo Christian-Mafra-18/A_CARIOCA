@@ -1,183 +1,235 @@
 package com.boss.analyticsacademy.activitys;
 
-import android.app.Activity;
 import android.content.Intent;
-import android.graphics.Color;
-import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
-import androidx.appcompat.widget.SearchView;
 
 import android.view.View;
-import android.view.Window;
-import android.view.WindowManager;
-import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.ContextCompat;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
 
 import com.boss.analyticsacademy.R;
 import com.boss.analyticsacademy.adapter.AdapterProdutos;
 
+import com.boss.analyticsacademy.adapter.GridSpacingItemDecoration;
+import com.boss.analyticsacademy.configFirebase.ConfiguracaoFirebase;
+import com.boss.analyticsacademy.model.AnuncioModel;
+import com.boss.analyticsacademy.model.Trio_catalogo_model;
 import com.denzcoskun.imageslider.ImageSlider;
 import com.denzcoskun.imageslider.constants.ScaleTypes;
 import com.denzcoskun.imageslider.models.SlideModel;
+import com.google.android.material.button.MaterialButton;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
+import dmax.dialog.SpotsDialog;
+
 public class StoreActivity extends AppCompatActivity {
-    private RecyclerView recyclerProduto;
+
+    private AdapterProdutos adapterAnuncios;
+    private final List<AnuncioModel> ListaAnuncios = new ArrayList<>();
+    private final List<Trio_catalogo_model> trioCatalogoModels = new ArrayList<>();
+    private List<String> listaURLFotos = new ArrayList<>();
+    private MaterialButton categoria_1, categoria_2, categoria_3, categoria_4, categoria_5, categoria_6;
+    private RecyclerView recyclerAnuncios;//, recyclerTrioCategorias;
+
+    private DatabaseReference anunciosPublicosRef;
+    private Toolbar toolbar;
+    private android.app.AlertDialog dialog;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this); // Habilita o modo EdgeToEdge para tela cheia
+        dialog = new SpotsDialog.Builder()
+                .setContext(this)
+                .setMessage("Carregtando Anúncios")
+                .setCancelable(false)
+                .build();
+        dialog.show();
+
         setContentView(R.layout.activity_store);
 
-        if(Build.VERSION.SDK_INT>=19 && Build.VERSION.SDK_INT<21){
-            setWindowsFlag(this, WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS, true);
-        }
-        if(Build.VERSION.SDK_INT>=19){
-            getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
-        }
-        if(Build.VERSION.SDK_INT<21){
-            setWindowsFlag(this,WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS,false);
-            getWindow().setStatusBarColor(Color.TRANSPARENT);
-        }
-        getWindow().setStatusBarColor(ContextCompat.getColor(getApplicationContext(), R.color.laranja));
-        getWindow().setNavigationBarColor(ContextCompat.getColor(getApplicationContext(),R.color.cor_tema_escuro));
+        inicializacao();
+        configuracao_navegationbar_statusbar();
+
+        //recuperandoAnunciosPublicos();
+        configurandoRecyclerAnuncios();
+
+        configurandoSlidePromocional();
 
 
 
-        // Configura a Toolbar como a ActionBar
-        Toolbar toolbar = findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
+//        preparaCatalogoTriplo();
+//        AdapterTrioCategorias adapter2 = new AdapterTrioCategorias(trioCatalogoModels);
+//        // Configura o RecyclerView
+//        RecyclerView.LayoutManager layoutManager2 = new LinearLayoutManager(getApplicationContext(), LinearLayoutManager.VERTICAL, false);
+//        recyclerTrioCategorias.setLayoutManager(layoutManager2);
+//        recyclerTrioCategorias.setHasFixedSize(true);
+//        recyclerTrioCategorias.setAdapter(adapter2);
+
+    }
+
+    private void inicializacao() {
+        toolbar = findViewById(R.id.toolbar);
+        categoria_1 = findViewById(R.id.btnEPI);
+        categoria_2 = findViewById(R.id.btnVid);
+        categoria_3 = findViewById(R.id.btnLiv);
+        categoria_4 = findViewById(R.id.btnJal);
+        categoria_5 = findViewById(R.id.btnLab);
+        categoria_6 = findViewById(R.id.btnKit);
+        //recyclerTrioCategorias = findViewById(R.id.recyclerTrioCategorias);
+        recyclerAnuncios = findViewById(R.id.recyclerAnuncios);
+
+    }
+    private void configurandoRecyclerAnuncios() {
+
+        RecyclerView.LayoutManager layoutManager = new GridLayoutManager(getApplicationContext(), 2);
+        int spacingInPixels = getResources().getDimensionPixelSize(R .dimen.spacing_16); // defina isso no dimens.xml
+        recyclerAnuncios.addItemDecoration(new GridSpacingItemDecoration(2, spacingInPixels, true));
+        recyclerAnuncios.setLayoutManager(layoutManager);
+        recyclerAnuncios.setHasFixedSize(true);
+        adapterAnuncios = new AdapterProdutos(ListaAnuncios, this);
+        recyclerAnuncios.setAdapter(adapterAnuncios);
+
+        recuperarProdutosFirebase();
+    }
+
+    private void recuperarProdutosFirebase() {
 
 
+        anunciosPublicosRef = ConfiguracaoFirebase.getFirebaseDatabase()
+                .child("anuncios");
 
-        // Ajusta o padding para acomodar as barras do sistema
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+        anunciosPublicosRef.addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                ListaAnuncios.clear();
+                for (DataSnapshot estados : snapshot.getChildren()){
+                    for(DataSnapshot categorias : estados.getChildren()){
+                        for(DataSnapshot anuncios : categorias.getChildren()){
+                            AnuncioModel anuncio = anuncios.getValue(AnuncioModel.class);
+                            ListaAnuncios.add(anuncio);
+
+                        }
+                    }
+                }
+                // Exibir do mais novo para o mais antigo
+                Collections.reverse(ListaAnuncios);
+                adapterAnuncios.notifyDataSetChanged();
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                Log.e("FIREBASE", "Erro ao ler produtos: " + error.getMessage());
+            }
         });
-
-        //        ImageSlider imageSlider = findViewById(R.id.slider);
-        //        List<SlideModel> slideModels = new ArrayList<>();
-        //        slideModels.add(new SlideModel(R.drawable.spider, ScaleTypes.FIT));
-        //        slideModels.add(new SlideModel(R.drawable.jack, ScaleTypes.FIT));
-        //        slideModels.add(new SlideModel(R.drawable.ozark, ScaleTypes.FIT));
-        //        slideModels.add(new SlideModel(R.drawable.retro, ScaleTypes.FIT));
-
+        dialog.dismiss();
+    }
+    private void configurandoSlidePromocional() {
+   //     DatabaseReference promocoes = ConfiguracaoFirebase.getFirebaseDatabase().child("promocoes");
         List<SlideModel> imageList = new ArrayList<>(); // Create image list
 
-        // imageList.add(SlideModel("String Url" or R.drawable)
-        // imageList.add(SlideModel("String Url" or R.drawable, "title") You can add title
-        imageList.add(new SlideModel(R.drawable.banner_ifrj_promocao, ScaleTypes.FIT));
-        imageList.add(new SlideModel(R.drawable.anion, "Obrigado Deus", ScaleTypes.FIT));
-        imageList.add(new SlideModel(R.drawable.aniong5, "Leve o laboratório para sua casa", ScaleTypes.FIT));
-        imageList.add(new SlideModel(R.drawable.kps, "Produto de Solubilidade", ScaleTypes.FIT));
-        imageList.add(new SlideModel(R.drawable.image1, "Mas e a Quimioluminescência...?", ScaleTypes.FIT));
+//        promocoes.addValueEventListener(new ValueEventListener() {
+//            @Override
+//            public void onDataChange(@NonNull DataSnapshot snapshot) {
+//                Log.i("FIREBASE", snapshot.getValue().toString());
+//                PromocoesModel promocoes = snapshot.getValue(PromocoesModel.class);
+//
+//                Toast.makeText(getApplicationContext(),snapshot.getValue().toString(),Toast.LENGTH_LONG );
+//            }
+//
+//            @Override
+//            public void onCancelled(@NonNull DatabaseError error) {
+//
+//            }
+//        });
+
+        imageList.add(new SlideModel(R.drawable.jogo_02, ScaleTypes.FIT));
+        imageList.add(new SlideModel(R.drawable.anuncio_net_lab, ScaleTypes.FIT));
+        imageList.add(new SlideModel(R.drawable.hans, ScaleTypes.FIT));
+        imageList.add(new SlideModel(R.drawable.diagramadetopo2, ScaleTypes.FIT));
+//        imageList.add(new SlideModel(R.drawable.anuncio_net_lab, "", ScaleTypes.FIT));
         ImageSlider imageSlider = findViewById(R.id.slider);
         imageSlider.setImageList(imageList);
 
-        // Configura o RecyclerView
-        recyclerProduto = findViewById(R.id.recyclerProdutos);
-
-        // Configurar adapter
-        AdapterProdutos adapter = new AdapterProdutos();
-
-        // Configura o RecyclerView com duas colunas
-        RecyclerView.LayoutManager layoutManager = new GridLayoutManager(getApplicationContext(), 2);
-        recyclerProduto.setLayoutManager(layoutManager);
-        recyclerProduto.setHasFixedSize(true);
-        recyclerProduto.setAdapter(adapter);
-
-
-
     }
-
-    // Infla o menu na Toolbar
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.toolbar_menu_store, menu); // Infla o arquivo de menu
-        return true;
-    }
 
-
-    // Configura o SearchView
-    @Override
-    public boolean onPrepareOptionsMenu(Menu menu) {
-        SearchView searchView = (SearchView) menu.findItem(R.id.action_search).getActionView();
-
-        // Define o listener para o SearchView
-        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+        // Obter o item do carrinho
+        MenuItem cartItem = menu.findItem(R.id.action_cart);
+        View cartView = cartItem.getActionView();  // Obter o view customizado do item
+        cartView.setOnClickListener(new View.OnClickListener() {
             @Override
-            public boolean onQueryTextSubmit(String query) {
-                // Lógica para quando o usuário envia a pesquisa
-                // Exemplo: buscar produtos
-                return true;
-            }
-
-            @Override
-            public boolean onQueryTextChange(String newText) {
-                // Lógica de autocomplete ou filtragem enquanto o usuário digita
-                return true;
+            public void onClick(View v) {
+                // Ação para o carrinho (exemplo: abrir uma nova Activity ou Fragment)
+                abrirCarrinho();
             }
         });
 
-        return super.onPrepareOptionsMenu(menu);
+        // Obter o item do perfil
+        MenuItem profileItem = menu.findItem(R.id.action_profile);
+        View profileView = profileItem.getActionView();  // Obter o view customizado do item
+        profileView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // Ação para o perfil (exemplo: abrir uma nova Activity ou Fragment)
+                abrirPerfil();
+            }
+        });
+
+        return true;
     }
+//    @Override
+//    public boolean onOptionsItemSelected(MenuItem item) {
+//        int id = item.getItemId();
+//
+//        if (id == R.id.action_cart) {
+//            abrirCarrinho();
+//            return true;
+//        } else if (id == R.id.action_profile) {
+//            abrirPerfil();
+//            return true;
+//        }
+//        return super.onOptionsItemSelected(item);
+//    }
 
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        int id = item.getItemId();
-
-        if (id == R.id.action_cart) {
-            abrirCarrinho();
-            return true;
-        } else if (id == R.id.action_profile) {
-            abrirPerfil();
-            return true;
-        }
-
-
-        return super.onOptionsItemSelected(item);
+    private void configuracao_navegationbar_statusbar() {
+        getWindow().setStatusBarColor(ContextCompat.getColor(getApplicationContext(), R.color.azul));
+        getWindow().setNavigationBarColor(ContextCompat.getColor(getApplicationContext(),R.color.gray));
+        setSupportActionBar(toolbar);
     }
 
     private void abrirCarrinho() {
-        // Aqui você pode iniciar uma nova activity, por exemplo:
-        // startActivity(new Intent(this, CarrinhoActivity.class));
-        // Por enquanto, vamos apenas mostrar um toast:
-        Toast.makeText(this, "Abrindo carrinho...", Toast.LENGTH_SHORT).show();
-        Intent intent = new Intent(getApplicationContext(), FragmentsActivity.class);
-        intent.putExtra("fragments",4);
+        Intent intent = new Intent(getApplicationContext(), MeuCarrinhoActivity.class);
         startActivity(intent);
     }
 
     private void abrirPerfil() {
-        // Aqui você pode iniciar uma nova activity de perfil, ex:
-        // startActivity(new Intent(this, PerfilActivity.class));
-        Toast.makeText(this, "Abrindo perfil...", Toast.LENGTH_SHORT).show();
+        Intent intent = new Intent(getApplicationContext(), AreaVendasActivity.class);
+        startActivity(intent);
     }
+//    private void preparaCatalogoTriplo() {
+//        Trio_catalogo_model g = new Trio_catalogo_model("Com base em suas buscas","Beaker","Tubos de ensaios", "Vidro de Relógio", "50,99","32,99", "123,99",R.drawable.aniong2707,R.drawable.aniong4,R.drawable.centrifuga);
+//        trioCatalogoModels.add(g);
+//        g = new Trio_catalogo_model("Encontre seu KitLab ideal","Fis-Qui","Inorganic", "Spot Teste", "50,99","32,99", "123,99",R.drawable.dicrtomatodechumbo,R.drawable.teamwork,R.drawable.anion707);
+//        trioCatalogoModels.add(g);
+//    }
 
-    private static void setWindowsFlag(Activity activity, final int Bits, boolean on) {
-        Window win = activity.getWindow();
-        WindowManager.LayoutParams winParms = win.getAttributes();
-        if (on) {
-            winParms.flags |= Bits;
-        } else {
-            winParms.flags &= ~Bits;
-        }
-        win.setAttributes(winParms);
-    }
 }

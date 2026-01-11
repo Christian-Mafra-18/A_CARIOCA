@@ -2,6 +2,7 @@ package com.boss.analyticsacademy.model;
 
 public abstract class AbstractPost {
     protected int foto;
+    protected int foto2;
     protected String nome;
     protected String desc;
     protected String idVideo;
@@ -13,12 +14,24 @@ public abstract class AbstractPost {
         this.idVideo = idVideo;
     }
 
+    public AbstractPost(int foto, int foto2) {
+        this.foto = foto;
+        this.foto2 = foto2;
+    }
+
     public int getFoto() {
         return foto;
     }
 
     public void setFoto(int foto) {
         this.foto = foto;
+    }
+    public int getFoto2() {
+        return foto2;
+    }
+
+    public void setFoto2(int foto2) {
+        this.foto2 = foto2;
     }
 
     public String getNome() {

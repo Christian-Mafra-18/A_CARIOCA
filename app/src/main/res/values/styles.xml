@@ -21,7 +21,61 @@
         <item name="cornerSize">8dp</item> <!-- Ajuste conforme quiser -->
     </style>
     <style name="Toolbar_Titulo_Customizado" parent="TextAppearance.Widget.AppCompat.Toolbar.Title">
-        <item name="android:fontFamily">@font/copse</item>
+        <!-- font <item name="android:fontFamily">@font/copse</item>-->
         <item name="android:textSize">20sp</item> <!-- Opcional -->
     </style>
+    <string-array name="estados">
+        <item>Estado</item>
+        <item>AC</item>
+        <item>AL</item>
+        <item>AP</item>
+        <item>AM</item>
+        <item>BA</item>
+        <item>CE</item>
+        <item>ES</item>
+        <item>GO</item>
+        <item>MA</item>
+        <item>MT</item>
+        <item>MS</item>
+        <item>MG</item>
+        <item>PA</item>
+        <item>PB</item>
+        <item>PR</item>
+        <item>PE</item>
+        <item>PI</item>
+        <item>RJ</item>
+        <item>RN</item>
+        <item>RS</item>
+        <item>RO</item>
+        <item>RR</item>
+        <item>SC</item>
+        <item>SP</item>
+        <item>SE</item>
+        <item>TO</item>
+    </string-array>
+    <string-array name="categorias">
+        <item>Categoria</item>
+        <item>EPIs</item>
+        <item>Vidrarías</item>
+        <item>Livros</item>
+        <item>Vestuário</item>
+        <item>Artigos para laboratórios</item>
+        <item>Artigos de papelaria</item>
+        <item>Kit para laboratório</item>
+    </string-array>
+
+    <style name="ShapeAppearance.RoundedBottomCorners" parent="ShapeAppearance.MaterialComponents.LargeComponent">
+        <!-- Cantos Superiores: Sem arredondamento (raio 0) -->
+        <item name="cornerFamilyTopLeft">rounded</item>
+        <item name="cornerFamilyTopRight">rounded</item>
+        <item name="cornerSizeTopLeft">0dp</item>
+        <item name="cornerSizeTopRight">0dp</item>
+
+        <!-- Cantos Inferiores: Arredondamento desejado (ex: 12dp) -->
+        <item name="cornerFamilyBottomLeft">rounded</item>
+        <item name="cornerFamilyBottomRight">rounded</item>
+        <item name="cornerSizeBottomLeft">30dp</item>
+        <item name="cornerSizeBottomRight">30dp</item>
+    </style>
+
 </resources>

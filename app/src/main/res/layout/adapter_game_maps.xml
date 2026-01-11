@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- MAPA DE FUNDO -->
+
+    <!-- GUIDELINES DE BIÁ -->
+
+    <ImageView
+        android:id="@+id/imageViewCenario"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="centerCrop"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.0"
+        app:srcCompat="@drawable/panteom_fundo_leucipo" />
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardBaloes"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        app:cardBackgroundColor="@color/transparente"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="50dp"
+        app:layout_constraintBottom_toTopOf="@+id/imgTail"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/balao_base"
+            android:padding="10dp"
+            android:paddingTop="12dp">
+
+            <TextView
+                android:id="@+id/txtBalaoDeFala"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="Acreditamos que o mundo não é obra do acaso ou capricho dos deuses. Ele é feito por causa e necessidade. Por isso, concluí que tudo é composto de pequenas partes indivisíveis."
+                android:textColor="@color/black"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.cardview.widget.CardView>
+
+    <ImageView
+        android:id="@+id/imgTail"
+        android:layout_width="150dp"
+        android:layout_height="20dp"
+        android:layout_gravity="bottom|left"
+
+        android:layout_marginBottom="16dp"
+        android:rotationY="360"
+        android:scaleType="centerCrop"
+        android:src="@drawable/tail2"
+        app:layout_constraintBottom_toTopOf="@+id/guidelineHorzTopPersonagens"
+        app:layout_constraintStart_toStartOf="@+id/guidelineVertPers2" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guidelineHorzTopPersonagens"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.5" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guidelineHorzBottonPersonagens"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="1.0" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guidelineVertBia"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.62" />
+
+    <!-- BIÁ -->
+    <ImageView
+        android:id="@+id/imageViewPersonagemDireita"
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/guidelineHorzBottonPersonagens"
+        app:layout_constraintEnd_toStartOf="@id/guidelineVertBia"
+        app:layout_constraintStart_toStartOf="@id/guidelineVertBia"
+        app:layout_constraintTop_toTopOf="@id/guidelineHorzTopPersonagens"
+        app:srcCompat="@drawable/bia5" />
+
+    <!-- PERSONAGEM 1 - LEUCIPO -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guidelineVertPers1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.73" />
+
+    <ImageView
+        android:id="@+id/imageViewPersonagemEsquerda1"
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
+        android:visibility="visible"
+        app:layout_constraintBottom_toTopOf="@+id/guidelineHorzBottonPersonagens"
+        app:layout_constraintEnd_toStartOf="@id/guidelineVertPers1"
+        app:layout_constraintStart_toStartOf="@id/guidelineVertPers1"
+        app:layout_constraintTop_toTopOf="@+id/guidelineHorizPers1"
+        app:srcCompat="@drawable/leucipo" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guidelineVertPers2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.29" />
+
+    <ImageView
+        android:id="@+id/imageViewPersonagemEsquerda2"
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
+        android:visibility="visible"
+        app:layout_constraintBottom_toTopOf="@+id/guidelineHorzBottonPersonagens"
+        app:layout_constraintEnd_toStartOf="@id/guidelineVertPers2"
+        app:layout_constraintStart_toStartOf="@id/guidelineVertPers2"
+        app:layout_constraintTop_toTopOf="@+id/guidelineHorzTopPersonagens"
+        app:srcCompat="@drawable/democrito" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guidelineHorizPers1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.48" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <Button
+            android:id="@+id/btnVoltar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:backgroundTint="@color/white"
+            android:drawableLeft="@drawable/baseline_navigate_before_24"
+            android:elevation="12dp"
+            android:text="Voltar"
+            android:textColor="@color/cor_tema"
+            app:cornerRadius="26dp"
+            app:iconPadding="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/btnAvancar"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.0" />
+
+        <Button
+            android:id="@+id/btnAvancar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:backgroundTint="@color/white"
+            android:drawableEnd="@drawable/baseline_navigate_next_24"
+            android:elevation="12dp"
+            android:text="Avançar"
+            android:textColor="@color/cor_tema"
+            app:cornerRadius="26dp"
+            app:iconPadding="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.0" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- PERSONAGEM 2 - DEMÓCRITO -->
+
+
+    <!-- CARD DOS BALÕES DE FALA -->
+
+</androidx.constraintlayout.widget.ConstraintLayout>

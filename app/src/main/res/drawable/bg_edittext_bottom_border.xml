@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Fundo -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#F6F6F6"/>
+        </shape>
+    </item>
+
+    <!-- Borda inferior -->
+    <item
+        android:left="0dp"
+        android:top="0dp"
+        android:right="0dp"
+        android:bottom="0dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/transparent"/>
+            <stroke
+                android:width="0.dp"
+                android:color="#BDBDBD"/>
+            <padding
+                android:left="0dp"
+                android:top="0dp"
+                android:right="0dp"
+                android:bottom="1dp"/>
+        </shape>
+    </item>
+
+</layer-list>
