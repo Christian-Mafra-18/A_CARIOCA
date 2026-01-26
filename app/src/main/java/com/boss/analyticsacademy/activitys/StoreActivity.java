@@ -86,12 +86,12 @@ public class StoreActivity extends AppCompatActivity {
 
     private void inicializacao() {
         toolbar = findViewById(R.id.toolbar);
-        categoria_1 = findViewById(R.id.btnEPI);
-        categoria_2 = findViewById(R.id.btnVid);
-        categoria_3 = findViewById(R.id.btnLiv);
-        categoria_4 = findViewById(R.id.btnJal);
-        categoria_5 = findViewById(R.id.btnLab);
-        categoria_6 = findViewById(R.id.btnKit);
+//        categoria_1 = findViewById(R.id.btnKit);
+//        categoria_2 = findViewById(R.id.btnEPI);
+//        categoria_3 = findViewById(R.id.btnVid);
+//        categoria_4 = findViewById(R.id.btnLiv);
+//        categoria_5 = findViewById(R.id.btnJal);
+//        categoria_6 = findViewById(R.id.btnLab);
         //recyclerTrioCategorias = findViewById(R.id.recyclerTrioCategorias);
         recyclerAnuncios = findViewById(R.id.recyclerAnuncios);
 

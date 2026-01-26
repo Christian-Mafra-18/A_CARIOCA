@@ -34,5 +34,7 @@
     <color name="escuro_nav_bar">#F3000000</color>
     <color name="azul_bebe">#67B8F2</color>
     <color name="branco_claro">#F8F8F8</color>
+    <color name="nav_bar_calculadora">#BD7B00</color>
+
 
 </resources>

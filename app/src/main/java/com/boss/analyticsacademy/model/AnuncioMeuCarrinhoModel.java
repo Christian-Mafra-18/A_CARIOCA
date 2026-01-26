@@ -17,6 +17,7 @@ public class AnuncioMeuCarrinhoModel {
     private String categoria;
     private int totalItem;
     private String contrato;
+    private Double peso;
 
     public AnuncioMeuCarrinhoModel() {
         DatabaseReference anuncioMeuCarrionhoRef = ConfiguracaoFirebase.getFirebaseDatabase()
@@ -47,10 +48,16 @@ public class AnuncioMeuCarrinhoModel {
         carrinhoRef.removeValue();
     }
 
+
+    public Double getPeso() {
+        return peso;
+    }
+    public void setPeso(Double peso) {
+        this.peso = peso;
+    }
     public String getIdAnuncio() {
         return idAnuncio;
     }
-
     public void setIdAnuncio(String idAnuncio) {
         this.idAnuncio = idAnuncio;
     }

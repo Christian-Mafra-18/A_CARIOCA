@@ -66,7 +66,7 @@ public class CadastroActivity extends AppCompatActivity {
                             if(!txtSenha.getText().toString().isEmpty()){
                                 if(txtConfirmeSenha.getText().toString().equals(txtConfirmeSenha.getText().toString())){
                                     if(txtSenha.getText().toString().equals(txtConfirmeSenha.getText().toString())){
-                                        cadastrarUsuario(new UsuarioModel(txtNome.getText().toString(), txtEmail.getText().toString(), txtSenha.getText().toString(), txtTelefone.getText().toString()));
+                                        cadastrarUsuario(new UsuarioModel(txtNome.getText().toString(), txtEmail.getText().toString(), txtSenha.getText().toString(), txtTelefone.getText().toString(), false));
                                     }else{
                                         Toast.makeText(getApplicationContext(), "Senhas incompatíveis", Toast.LENGTH_SHORT).show();
                                     }
@@ -132,8 +132,8 @@ public class CadastroActivity extends AppCompatActivity {
                     @Override
                     public void onComplete(@NonNull Task<AuthResult> task) {
                         if(task.isSuccessful()){
-                            String idUsuario = Base64Custom.codificarBase64(novoCadastro.getEmail());
-                            novoCadastro.setIdUsuario(idUsuario);
+                            String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+                            novoCadastro.setIdUsuario(uid);
                             novoCadastro.salvar();
                             finish();
                             abrirTelaPrincipal();

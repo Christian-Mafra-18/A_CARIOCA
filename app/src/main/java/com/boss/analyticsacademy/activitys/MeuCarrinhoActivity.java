@@ -7,16 +7,25 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.DisplayMetrics;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.RadioButton;
 import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+import com.boss.analyticsacademy.FreteApi;
+import com.boss.analyticsacademy.adapter.AdapterEnderecos;
+import com.boss.analyticsacademy.model.EnderecoModel;
+import com.boss.analyticsacademy.model.FreteRequestModel;
+import com.boss.analyticsacademy.model.FreteResponseModel;
+import com.boss.analyticsacademy.model.UsuarioModel;
+import com.boss.analyticsacademy.utils.RetrofitClient;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import androidx.annotation.NonNull;
@@ -40,44 +49,61 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
-
 import dmax.dialog.SpotsDialog;
 import kotlin.Pair;
-
 import com.stripe.android.PaymentConfiguration;
 import com.stripe.android.paymentsheet.*;
-
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import okhttp3.Call;
+
+
+
+import retrofit2.Call;
+
+
 import okhttp3.Callback;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
-import okhttp3.Response;
+
+
+
 
 
 public class MeuCarrinhoActivity extends AppCompatActivity {
 
     private ImageView imgPaymentMethod;
-    private ConstraintLayout btnAdress, btnPaymentMethod, btnFrete;
-    private RecyclerView recyclerView;
-    private TextView textTotal, txtTotalOrdem, txtDelivery, txtPaymentMethod, txtEndereco, nome, telefone, cep, estado_cidade, bairro, rua, numero, complemento;
+    private ConstraintLayout btnAdress, btnPaymentMethod, btnNovoEndereco;
+    private RecyclerView recyclerView, recyclerViewOpcaoEnvio, recyclerVIewEnderecos;
+    private EditText nome, telefone, cep, estado_cidade, bairro, rua, numero, complemento;
+    private TextView textTotal, txtTotalOrdem, txtDelivery, txtPaymentMethod, txtEndereco, btnEnvio, btnRetirada, txtDescFormaEnvio;
     private Switch switchSalvar;
-    private Button btnFinalizar, btnCancelar, btnSalvar;
+    private Button btnEfetuarCompra, btnCancelar, btnSalvar, btnCancelarLocal, btnConfirmarLocal;
     private Toolbar toolbar;
     private List<AnuncioMeuCarrinhoModel> anuncios_no_carrinho;
+    private List<EnderecoModel> listaEnderecos;
     private AdapterCarrinhoProduto adapter;
-    private DatabaseReference meuCarrinhoUsuarioRef, usuarioRef;
+    private AdapterEnderecos adapterEndereco;
+    private DatabaseReference meuCarrinhoUsuarioRef, usuarioRef, enderecosUsuarioRef;
     private android.app.AlertDialog dialog;
     private PaymentSheet paymentSheet;
     private String paymentIntentClientSecret, ufJson, cidadeJson, bairroJson, ruaJson;
     private PaymentSheet.CustomerConfiguration customerConfig;
     private long totalOrdemCentavos = 0;
+    private long deliveryCentavos = 0;
     private BottomSheetDialog bottomSheetDialogAdress;
     private enum PaymentMethod {PIX, CARTAO, BOLETO}
-
+    private EnderecoModel enderecoPadraoCache;
     private PaymentMethod paymentMethodSelecionado = PaymentMethod.PIX; // padrão
+    private String enderecoPadraoId;
+    private String cepUsuario;
+    private double pesoTotalCarrinho;
+    private enum FormaEnvio { ENTREGA, RETIRADA }
+    private FormaEnvio formaEnvioSelecionada = null;
+    private static final long TAXA_RETIRADA_IFRJ = 1599;
+    private static final long SEM_FRETE = 0;
+    private boolean freteCalculado = false;
+
 
 
     @Override
@@ -85,41 +111,138 @@ public class MeuCarrinhoActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_store_carrinho);
 
-        meuCarrinhoUsuarioRef = ConfiguracaoFirebase.getFirebaseDatabase()
-                .child("meu_carrinho")
-                .child(ConfiguracaoFirebase.getIdUsuario());
-
         inicializacao();
+
+        deliveryCentavos = SEM_FRETE;
+        formaEnvioSelecionada = null;
+
+        configurandoBotoes();
+
+        configurarReferenciasFirebase();
         configuracao_navegationbar_statusbar();
         configurarRecyclerView();
+
         atualizarTotal();
 
+        preparandoDialogAdress();
+        preparandoDialogPayment();
 
-        btnFrete.setOnClickListener(v -> {
-            mostrar_bottom_dialog_frete_selector();
+        paymentSheet = new PaymentSheet.Builder(this::onPaymentSheetResult).build(this);
+    }
+
+
+    private void calcularFrete() {
+
+        if (enderecoPadraoCache == null) return;
+
+        double pesoTotal = calcularPesoTotal();
+        if (pesoTotal <= 0) pesoTotal = 1;
+
+        // Monta o objeto de requisição
+        FreteRequestModel request = new FreteRequestModel(
+                "23059317", // CEP origem (pode vir do Firebase depois)
+                enderecoPadraoCache.getCep().replace("-", ""), // CEP destino
+                pesoTotal,
+                20,  // comprimento (cm)
+                10,  // altura (cm)
+                15,  // largura (cm)
+                totalOrdemCentavos / 100.0, // valor do pedido
+                "PAC" // serviço
+        );
+
+        FreteApi api = RetrofitClient.getInstance().create(FreteApi.class);
+
+        api.calcularFrete(request).enqueue(new retrofit2.Callback<FreteResponseModel>() {
+            @Override
+            public void onResponse(Call<FreteResponseModel> call, retrofit2.Response<FreteResponseModel> response) {
+
+                if (response.isSuccessful() && response.body() != null) {
+                    deliveryCentavos = (long) (response.body().getValor() * 100);
+                    freteCalculado = true;
+                    atualizarTotal();
+                } else {
+                    freteCalculado = false;
+                    txtDelivery.setText("Frete indisponível");
+                }
+            }
+
+            @Override
+            public void onFailure(Call<FreteResponseModel> call, Throwable t) {
+                freteCalculado = false;
+                txtDelivery.setText("Erro no frete");
+            }
         });
+    }
+
+    private double calcularPesoTotal() {
+        double peso = 0;
+        for (AnuncioMeuCarrinhoModel item : anuncios_no_carrinho) {
+            if (item.getCheckedCarrinho()) {
+                Double itemPeso = item.getPeso();
+                int quantidade = item.getTotalItem();
+
+                // Se peso for null ou 0, considerar mínimo de 1 (kg ou g, dependendo da API)
+                if (itemPeso == null || itemPeso == 0) {
+                    itemPeso = 1.0; // peso mínimo
+                }
+
+                peso += itemPeso * quantidade;
+            }
+        }
+        return peso;
+    }
+
+
+    private void marcarEnderecoPadraoNaLista() {
+        if (enderecoPadraoId == null) return;
+
+        for (EnderecoModel e : listaEnderecos) {
+            e.setCheckedAdress(e.getEnderecoId().equals(enderecoPadraoId));
+        }
+        adapterEndereco.notifyDataSetChanged();
+    }
+    private void preparandoDialogAdress() {
+        carregarEnderecoPadrao();
         btnAdress.setOnClickListener(v -> {
             mostrar_bottom_dialog_adress_choise();
         });
-
+    }
+    private void preparandoDialogPayment() {
         btnPaymentMethod.setOnClickListener(v -> {
             mostrar_bottom_dialog_payment_method();
         });
+    }
+    private void carregarEnderecoPadrao() {
+        UsuarioModel usuario = new UsuarioModel(ConfiguracaoFirebase.getIdUsuario());
 
-        btnFinalizar.setOnClickListener(v -> {
-            if (totalOrdemCentavos <= 0) {
-                Toast.makeText(this,
-                        "Inclua pelo menos um item ao carrinho",
-                        Toast.LENGTH_SHORT).show();
-                return;
+        usuario.buscarEnderecoPadrao(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+
+                if (!snapshot.exists()) return;
+
+                EnderecoModel endereco = snapshot.getValue(EnderecoModel.class);
+                if (endereco == null) return;
+
+                enderecoPadraoId = snapshot.getKey();
+                enderecoPadraoCache = endereco;
+
+                if (listaEnderecos != null && adapterEndereco != null) {
+                    marcarEnderecoPadraoNaLista();
+                }
+
+                txtEndereco.setText(
+                        endereco.getRua() + "; " +
+                                endereco.getNumero() + "; " +
+                                endereco.getBairro()
+                );
             }
 
-            getDetailsPayment(totalOrdemCentavos);
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+
+            }
         });
-
-
-        paymentSheet = new PaymentSheet.Builder(this::onPaymentSheetResult).build(this);
-
     }
 
     // ================================
@@ -173,8 +296,6 @@ public class MeuCarrinhoActivity extends AppCompatActivity {
                     }
                 });
     }
-
-
     private void showStripePaymentSheet(){
         final PaymentSheet.Configuration configuration = new PaymentSheet.Configuration.Builder("Analytics Academy, Inc.")
                 .customer(customerConfig)
@@ -196,13 +317,11 @@ public class MeuCarrinhoActivity extends AppCompatActivity {
         }
     }
 
-
     // ================================
     // Configura RecyclerView
     // ================================
     private void configurarRecyclerView() {
         anuncios_no_carrinho = new ArrayList<>();
-
         adapter = new AdapterCarrinhoProduto(
                 anuncios_no_carrinho,
                 new AdapterCarrinhoProduto.OnCartItemChangeListener() {
@@ -221,10 +340,39 @@ public class MeuCarrinhoActivity extends AppCompatActivity {
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setHasFixedSize(true);
         recyclerView.setAdapter(adapter);
-
         recuperarProdutosFirebase();
     }
+    private void configurar_recycler_enderecos(View view) {
 
+        RecyclerView recyclerViewEnderecos =
+                view.findViewById(R.id.recyclerVIewSeusEnderecos);
+
+        listaEnderecos = new ArrayList<>();
+
+        adapterEndereco = new AdapterEnderecos(listaEnderecos,enderecoSelecionado -> {
+
+                    // Endereco mostrado nas informações
+                    txtEndereco.setText(enderecoSelecionado.getRua() + "; " + enderecoSelecionado.getNumero() + "; " + enderecoSelecionado.getBairro() + ";" +enderecoSelecionado.getCidade()+ ";" +enderecoSelecionado.getEstado() + "...");
+
+                    enderecoPadraoCache = enderecoSelecionado;
+
+                    if (formaEnvioSelecionada == FormaEnvio.ENTREGA) {
+                        txtDelivery.setText("Calculando...");
+                        calcularFrete();
+                    }
+
+                    if (bottomSheetDialogAdress != null) {
+                        bottomSheetDialogAdress.dismiss();
+                    }
+                }
+        );
+
+        recyclerViewEnderecos.setLayoutManager(new LinearLayoutManager(this));
+        recyclerViewEnderecos.setHasFixedSize(true);
+        recyclerViewEnderecos.setAdapter(adapterEndereco);
+
+        recuperarEnderecosFirebase();
+    }
     private void recuperarProdutosFirebase() {
 
         dialog = new SpotsDialog.Builder()
@@ -235,7 +383,7 @@ public class MeuCarrinhoActivity extends AppCompatActivity {
 
         dialog.show();
 
-        meuCarrinhoUsuarioRef.addValueEventListener(new ValueEventListener() {
+        meuCarrinhoUsuarioRef.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
 
@@ -268,30 +416,121 @@ public class MeuCarrinhoActivity extends AppCompatActivity {
             }
         });
     }
+    private void recuperarEnderecosFirebase() {
 
+        dialog = new SpotsDialog.Builder()
+                .setContext(this)
+                .setMessage("Recuperando seus dados")
+                .setCancelable(false)
+                .build();
+
+        dialog.show();
+
+
+        enderecosUsuarioRef.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+
+                listaEnderecos.clear();
+                for (DataSnapshot ds : snapshot.getChildren()) {
+                    EnderecoModel endereco = ds.getValue(EnderecoModel.class);
+                    if (endereco != null) {
+                        endereco.setEnderecoId(ds.getKey());
+
+                        if (enderecoPadraoId != null &&
+                                enderecoPadraoId.equals(endereco.getEnderecoId())) {
+                            endereco.setCheckedAdress(true);
+                        } else {
+                            endereco.setCheckedAdress(false);
+                        }
+
+                        listaEnderecos.add(endereco);
+                    }
+                }
+
+                if (enderecoPadraoId != null) {
+                    marcarEnderecoPadraoNaLista();
+                }
+
+                adapterEndereco.notifyDataSetChanged();
+
+                Collections.reverse(listaEnderecos);
+
+                if (dialog != null && dialog.isShowing()) {
+                    dialog.dismiss();
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                if (dialog != null && dialog.isShowing()) {
+                    dialog.dismiss();
+                }
+
+                Toast.makeText(
+                        MeuCarrinhoActivity.this,
+                        "Erro ao carregar endereços",
+                        Toast.LENGTH_SHORT
+                ).show();
+            }
+        });
+    }
 
     // ================================
     // Atualiza valores do carrinho
     // ================================
     private void atualizarTotal() {
-
         long totalCentavos = 0;
-        long deliveryCentavos = 0;
-        long taxasCentavos = 0;
+        double pesoTotalCarrinho = 0;
 
+        // Calcula total e peso do carrinho
         for (AnuncioMeuCarrinhoModel item : anuncios_no_carrinho) {
             if (item.getCheckedCarrinho()) {
                 totalCentavos += item.getValorCentavos() * item.getTotalItem();
+
+                Double itemPeso = item.getPeso();
+                if (itemPeso == null || itemPeso == 0) {
+                    itemPeso = 1.0; // peso mínimo para cálculo de frete
+                }
+                pesoTotalCarrinho += itemPeso * item.getTotalItem();
             }
         }
 
-        this.totalOrdemCentavos = totalCentavos + deliveryCentavos + taxasCentavos;
-
         textTotal.setText(formatarMoeda(totalCentavos));
-        txtTotalOrdem.setText(formatarMoeda(this.totalOrdemCentavos));
-        txtDelivery.setText(
-                deliveryCentavos == 0 ? "Frete grátis" : formatarMoeda(deliveryCentavos)
-        );
+
+        // Se nenhuma forma de envio selecionada
+        if (formaEnvioSelecionada == null) {
+            txtDelivery.setText("Selecione a forma de entrega");
+            txtTotalOrdem.setText(formatarMoeda(totalCentavos));
+            this.pesoTotalCarrinho = pesoTotalCarrinho; // salva peso total
+            btnEfetuarCompra.setEnabled(false);
+            return;
+        }
+
+        // Salva peso total no objeto
+        this.pesoTotalCarrinho = pesoTotalCarrinho;
+
+        // Calcula total com delivery
+        totalOrdemCentavos = totalCentavos + deliveryCentavos;
+        txtTotalOrdem.setText(formatarMoeda(totalOrdemCentavos));
+
+        // Atualiza exibição do delivery
+        if (formaEnvioSelecionada == FormaEnvio.RETIRADA) {
+            txtDelivery.setText(formatarMoeda(deliveryCentavos));
+        } else { // ENTREGA
+            if (deliveryCentavos == 0) {
+                txtDelivery.setText(
+                        pesoTotalCarrinho == 0
+                                ? "Frete não calculado (peso do carrinho zerado)"
+                                : "Frete grátis"
+                );
+            } else {
+                txtDelivery.setText(formatarMoeda(deliveryCentavos));
+            }
+        }
+
+        // Habilita botão de compra apenas se forma de envio selecionada
+        btnEfetuarCompra.setEnabled(formaEnvioSelecionada != null && totalCentavos > 0);
     }
 
 
@@ -304,7 +543,6 @@ public class MeuCarrinhoActivity extends AppCompatActivity {
                 .getCurrencyInstance(new Locale("pt", "BR"))
                 .format(valor);
     }
-
     // ==============================
     // Configurando retorno para tela principal
     //===============================
@@ -313,35 +551,6 @@ public class MeuCarrinhoActivity extends AppCompatActivity {
         finish(); // volta para a activity anterior
         return true;
     }
-
-    @Override
-    protected void onDestroy() {
-        if (dialog != null && dialog.isShowing()) {
-            dialog.dismiss();
-        }
-        super.onDestroy();
-    }
-
-    // ================================
-    // StatusBar e Toolbar
-    // ================================
-    private void configuracao_navegationbar_statusbar() {
-        getWindow().setStatusBarColor(
-                ContextCompat.getColor(this, R.color.azul)
-        );
-
-        getWindow().setNavigationBarColor(
-                ContextCompat.getColor(this, R.color.gray)
-        );
-
-        setSupportActionBar(toolbar);
-
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setDisplayShowHomeEnabled(true);
-        }
-    }
-
     private void mostrar_bottom_dialog_payment_method() {
 
         BottomSheetDialog bottomSheetDialog = new BottomSheetDialog(this);
@@ -442,42 +651,67 @@ public class MeuCarrinhoActivity extends AppCompatActivity {
 
         bottomSheetDialog.show();
     }
+    private void mostrar_bottom_dialog_adress_choise() {
+
+        BottomSheetDialog bottomSheetDialogFrete = new BottomSheetDialog(this);
+        View view = LayoutInflater.from(this)
+                .inflate(R.layout.fragment_bottom_sheet_dialog_adress_choise_first, null);
+
+        bottomSheetDialogFrete.setContentView(view);
+
+        configurar_recycler_enderecos(view);
+
+        btnConfirmarLocal = view.findViewById(R.id.btnConfirmarLocal);
+        btnCancelarLocal = view.findViewById(R.id.btnCancelarLocal);
+        btnNovoEndereco = view.findViewById(R.id.constraintLayoutNovoEndereco);
+
+        btnNovoEndereco.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                mostrar_bottom_dialog_novo_endereco_choise();
+            }
+        });
+
+        btnConfirmarLocal.setOnClickListener(v -> {
+            if (enderecoPadraoCache == null) {
+                Toast.makeText(this, "Selecione um endereço", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            txtEndereco.setText(
+                    enderecoPadraoCache.getRua() + ", " +
+                            enderecoPadraoCache.getNumero() + "; " +
+                            enderecoPadraoCache.getCidade() + "- " +
+                            enderecoPadraoCache.getEstado()
+
+            );
+
+            bottomSheetDialogFrete.dismiss();
+        });
+
+        btnCancelarLocal.setOnClickListener(v -> bottomSheetDialogFrete.dismiss());
+
+        // Agora sim o BottomSheet existe internamente
+        View bottomSheetInternal = bottomSheetDialogFrete
+                .findViewById(com.google.android.material.R.id.design_bottom_sheet);
 
 
-
-
-    private void mostrar_bottom_dialog_frete_selector() {
-        BottomSheetDialog bottomSheetDialog = new BottomSheetDialog(this);
-        View view = LayoutInflater.from(this).inflate(R.layout.fragment_bottom_sheet_dialog_frete_selector, null);
-        bottomSheetDialog.setContentView(view);
-
-        View bottomSheetInternal = bottomSheetDialog.getDelegate().findViewById(com.google.android.material.R.id.design_bottom_sheet);
         if (bottomSheetInternal != null) {
             BottomSheetBehavior<View> behavior = BottomSheetBehavior.from(bottomSheetInternal);
-
-            DisplayMetrics displayMetrics = new DisplayMetrics();
-            this.getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
-            int screenHeight = displayMetrics.heightPixels;
-
-            ViewGroup.LayoutParams layoutParams = bottomSheetInternal.getLayoutParams();
-            layoutParams.height = (int) (screenHeight * 8.5 / 10.0);
-            bottomSheetInternal.setLayoutParams(layoutParams);
-
             behavior.setState(BottomSheetBehavior.STATE_EXPANDED);
-        } else {
-            this.getWindow().setNavigationBarColor(ContextCompat.getColor(this.getApplicationContext(), R.color.escuro_nav_bar));
         }
-        bottomSheetDialog.show();
+        if (enderecoPadraoCache != null) {
+            preencherCamposEndereco(enderecoPadraoCache);
+        }
+        bottomSheetDialogFrete.show();
     }
-
-    private void mostrar_bottom_dialog_adress_choise() {
+    private void mostrar_bottom_dialog_novo_endereco_choise() {
 
         bottomSheetDialogAdress = new BottomSheetDialog(MeuCarrinhoActivity.this);
 
         View view = LayoutInflater.from(this)
                 .inflate(R.layout.fragment_bottom_sheet_dialog_adress_choise, null);
 
-        // 🔹 setContentView PRIMEIRO
         bottomSheetDialogAdress.setContentView(view);
 
         // 🔹 Depois faz os findViewById
@@ -494,21 +728,19 @@ public class MeuCarrinhoActivity extends AppCompatActivity {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
         });
-
         estado_cidade = view.findViewById(R.id.txtEstadoCidade);
         bairro = view.findViewById(R.id.txtBairro);
         rua = view.findViewById(R.id.txtNomeRua);
         numero = view.findViewById(R.id.txtNumero);
         complemento = view.findViewById(R.id.txtComplemento);
         switchSalvar = view.findViewById(R.id.switchSalvarEndereço);
-        btnSalvar = view.findViewById(R.id.btnSalvar);
+        btnSalvar = view.findViewById(R.id.btnSalvarEndereco);
         btnCancelar = view.findViewById(R.id.btnCancelar);
 
         btnSalvar.setOnClickListener(v -> validarEndereco());
 
         btnCancelar.setOnClickListener(v -> bottomSheetDialogAdress.dismiss());
 
-        // 🔹 Agora sim o BottomSheet existe internamente
         View bottomSheetInternal = bottomSheetDialogAdress
                 .findViewById(com.google.android.material.R.id.design_bottom_sheet);
 
@@ -516,44 +748,80 @@ public class MeuCarrinhoActivity extends AppCompatActivity {
             BottomSheetBehavior<View> behavior = BottomSheetBehavior.from(bottomSheetInternal);
             behavior.setState(BottomSheetBehavior.STATE_EXPANDED);
         }
-
+        if (enderecoPadraoCache != null) {
+            preencherCamposEndereco(enderecoPadraoCache);
+        }
         bottomSheetDialogAdress.show();
     }
-
     private void validarEndereco() {
-        if (!nome.getText().isEmpty()) {
-            if (!telefone.getText().isEmpty() && telefone.getText().length() == 15) {
-                if (!cep.getText().isEmpty()) { //ValidarCEP
-                    if (!estado_cidade.getText().isEmpty()) {
-                        if (!bairro.getText().isEmpty()) {
-                            if (!rua.getText().isEmpty()) {
-                                if (!numero.getText().isEmpty()) {
 
-                                    txtEndereco.setText(ruaJson + "; " + numero.getText().toString() + "; " + bairroJson);
-                                    bottomSheetDialogAdress.cancel();
-                                } else {
-                                    numero.setError("Campo obrigatório");
-                                }
-                            } else {
-                                rua.setError("Campo obrigatório");
-                            }
-                        } else {
-                            bairro.setError("Campo obrigatório");
-                        }
-                    } else {
-                        estado_cidade.setError("Campo obrigatório");
-                    }
-                } else {
-                    cep.setError("Campo obrigatório");
-                }
-            } else {
-                telefone.setError("Campo obrigatório");
-            }
-        } else {
+        if (nome.getText().toString().trim().isEmpty()) {
             nome.setError("Campo obrigatório");
+            return;
         }
-    }
 
+        if (telefone.getText().toString().trim().length() != 15) {
+            telefone.setError("Telefone inválido");
+            return;
+        }
+
+        if (cep.getText().toString().trim().isEmpty()) {
+            cep.setError("Campo obrigatório");
+            return;
+        }
+
+        if (estado_cidade.getText().toString().trim().isEmpty()) {
+            estado_cidade.setError("Campo obrigatório");
+            return;
+        }
+
+        if (bairro.getText().toString().trim().isEmpty()) {
+            bairro.setError("Campo obrigatório");
+            return;
+        }
+
+        if (rua.getText().toString().trim().isEmpty()) {
+            rua.setError("Campo obrigatório");
+            return;
+        }
+
+        if (numero.getText().toString().trim().isEmpty()) {
+            numero.setError("Campo obrigatório");
+            return;
+        }
+
+        UsuarioModel usuario = new UsuarioModel(ConfiguracaoFirebase.getIdUsuario());
+
+        EnderecoModel endereco = new EnderecoModel(nome.getText().toString(), cep.getText().toString(), ufJson, cidadeJson, bairro.getText().toString(), rua.getText().toString(), numero.getText().toString(), complemento.getText().toString(), telefone.getText().toString());
+
+        usuario.salvarEndereco(endereco, switchSalvar.isChecked());
+
+        txtEndereco.setText(
+                ruaJson + "; " +
+                        numero.getText().toString() + "; " +
+                        bairroJson
+        );
+
+        bottomSheetDialogAdress.dismiss();
+    }
+    private void preencherCamposEndereco(EnderecoModel endereco) {
+
+        enderecoPadraoCache = endereco;
+
+        // Só preenche se o BottomSheet estiver aberto
+        if (nome == null) return;
+
+        nome.setText(endereco.getRemetente());
+        telefone.setText(endereco.getTelefone());
+        cep.setText(endereco.getCep());
+        estado_cidade.setText(
+                endereco.getEstado() + " - " + endereco.getCidade()
+        );
+        bairro.setText(endereco.getBairro());
+        rua.setText(endereco.getRua());
+        numero.setText(endereco.getNumero());
+        complemento.setText(endereco.getComplemento());
+    }
     private void buscarCep(String cepDigitado) {
 
         OkHttpClient client = new OkHttpClient();
@@ -563,20 +831,18 @@ public class MeuCarrinhoActivity extends AppCompatActivity {
                 .build();
 
         client.newCall(request).enqueue(new Callback() {
-            @Override
-            public void onFailure(Call call, IOException e) {
-                runOnUiThread(() ->
-                        cep.setError("Erro ao buscar CEP")
-                );
-            }
 
             @Override
-            public void onResponse(Call call, Response response) throws IOException {
-
+            public void onResponse(@NonNull okhttp3.Call call, @NonNull okhttp3.Response response) throws IOException {
                 if (!response.isSuccessful()) return;
 
                 try {
                     JSONObject json = new JSONObject(response.body().string());
+
+                    if (json.has("erro")) {
+                        runOnUiThread(() -> cep.setError("CEP inválido"));
+                        return;
+                    }
 
                     ufJson = json.getString("uf");
                     cidadeJson = json.getString("localidade");
@@ -589,11 +855,118 @@ public class MeuCarrinhoActivity extends AppCompatActivity {
                         rua.setText(ruaJson);
                     });
 
+
                 } catch (JSONException e) {
                     e.printStackTrace();
                 }
             }
+
+            @Override
+            public void onFailure(@NonNull okhttp3.Call call, @NonNull IOException e) {
+                runOnUiThread(() ->
+                        cep.setError("Erro ao buscar CEP")
+                );
+            }
+
         });
+
+    }
+    private void configurarReferenciasFirebase() {
+        meuCarrinhoUsuarioRef = ConfiguracaoFirebase.getFirebaseDatabase()
+                .child("meu_carrinho")
+                .child(ConfiguracaoFirebase.getIdUsuario());
+
+        usuarioRef = ConfiguracaoFirebase.getFirebaseDatabase()
+                .child("usuarios")
+                .child(ConfiguracaoFirebase.getIdUsuario());
+
+        enderecosUsuarioRef = ConfiguracaoFirebase.getFirebaseDatabase()
+                .child("usuarios")
+                .child(ConfiguracaoFirebase.getIdUsuario())
+                .child("enderecos");
+    }
+    private void configurandoBotoes() {
+        // Pagamento
+        btnEfetuarCompra.setOnClickListener(v -> {
+
+            if (totalOrdemCentavos <= 0) {
+                Toast.makeText(this,
+                        "Inclua pelo menos um item ao carrinho",
+                        Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            if (formaEnvioSelecionada == null) {
+                Toast.makeText(this,
+                        "Selecione a forma de entrega ou retirada",
+                        Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            getDetailsPayment(totalOrdemCentavos);
+        });
+
+        // Opção de ENVIO
+        btnEnvio.setOnClickListener(v -> {
+
+            if (enderecoPadraoCache == null) {
+                Toast.makeText(this, "Selecione um endereço", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            formaEnvioSelecionada = FormaEnvio.ENTREGA;
+
+            freteCalculado = false;
+            deliveryCentavos = 2890;
+//            deliveryCentavos = SEM_FRETE;
+
+            btnEnvio.setBackgroundResource(R.drawable.background_gray_border_blue);
+            btnRetirada.setBackgroundResource(R.drawable.background_gray_border);
+
+            txtDescFormaEnvio.setText(
+                    "Entrega no endereço informado, conforme disponibilidade de frete."
+            );
+
+//            txtDelivery.setText("Calculando...");
+            txtDelivery.setText("R% 28,90");
+//            calcularFrete();
+            atualizarTotal();
+        });
+
+
+        // Opção de RETIRADA
+        btnRetirada.setOnClickListener(v -> {
+            formaEnvioSelecionada = FormaEnvio.RETIRADA;
+
+            btnRetirada.setBackgroundResource(R.drawable.background_gray_border_blue);
+            btnEnvio.setBackgroundResource(R.drawable.background_gray_border);
+
+            deliveryCentavos = TAXA_RETIRADA_IFRJ;
+
+            txtDescFormaEnvio.setText(
+                    "Retirada em ponto estratégico no IFRJ.\n" +
+                    "A taxa cobre logística e organização da entrega."
+            );
+
+            atualizarTotal();
+        });
+
+    }
+    private void configuracao_navegationbar_statusbar() {
+        getWindow().setStatusBarColor(
+                ContextCompat.getColor(this, R.color.azul)
+        );
+
+        getWindow().setNavigationBarColor(
+                ContextCompat.getColor(this, R.color.gray)
+        );
+
+        setSupportActionBar(toolbar);
+
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+            getSupportActionBar().setDisplayShowHomeEnabled(true);
+        }
     }
 
     // ================================
@@ -603,16 +976,25 @@ public class MeuCarrinhoActivity extends AppCompatActivity {
         recyclerView = findViewById(R.id.recyclerCarrinho);
         textTotal = findViewById(R.id.textTotal);
         txtTotalOrdem = findViewById(R.id.txtTotalOrdem);
-        btnFinalizar = findViewById(R.id.btnSalvar);
+        btnEfetuarCompra = findViewById(R.id.btnConfirmar);
         toolbar = findViewById(R.id.toolbar4);
         txtDelivery = findViewById(R.id.txtDelivery);
-        txtDelivery = findViewById(R.id.txtDelivery);
         btnPaymentMethod = findViewById(R.id.btnPaymentMethod);
-        btnAdress  = findViewById(R.id.btnAdress);
-        btnFrete  = findViewById(R.id.btnFrete);
-        txtPaymentMethod  = findViewById(R.id.txtPaymentMethod);
-        imgPaymentMethod  = findViewById(R.id.imgPaymentMethod);
-        txtEndereco  = findViewById(R.id.txtEndereco);
+        btnAdress = findViewById(R.id.btnAdress);
+        txtPaymentMethod = findViewById(R.id.txtPaymentMethod);
+        imgPaymentMethod = findViewById(R.id.imgPaymentMethod);
+        txtEndereco = findViewById(R.id.txtEndereco);
+        recyclerViewOpcaoEnvio = findViewById(R.id.recyclerViewOpcaoEnvio);
+        btnEnvio = findViewById(R.id.btnEnvio);
+        btnRetirada = findViewById(R.id.btnRetirada);
+        txtDescFormaEnvio = findViewById(R.id.txtDescFormaEnvio);
+    }
 
+    @Override
+    protected void onDestroy() {
+        if (dialog != null && dialog.isShowing()) {
+            dialog.dismiss();
+        }
+        super.onDestroy();
     }
 }

@@ -1,5 +1,7 @@
 package com.boss.analyticsacademy.activitys;
 
+import static android.view.View.INVISIBLE;
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -136,7 +138,11 @@ public class VisualizacaoProdutosActivity extends AppCompatActivity {
                 // Nome e preço (caso queira garantir)
                 txtNomeProduto.setText(anuncio.getTitulo());
                 txtPrecoVisualizacao.setText(String.valueOf(anuncio.getValorString()));
+
+
+                txtAvaliacao.setVisibility(View.VISIBLE);
                 txtAvaliacao.setText(Double.toString(anuncio.getAvaliacao()));
+                if (anuncio.getAvaliacao() < 2.4) txtAvaliacao.setVisibility(View.GONE);
 
 
                 // SLIDER DE IMAGENS
@@ -150,6 +156,7 @@ public class VisualizacaoProdutosActivity extends AppCompatActivity {
 
                 ImageSlider imageSlider = findViewById(R.id.sliderProdutos);
                 imageSlider.setImageList(imageList);
+                //imageSlider.setsceType;
             }
 
 

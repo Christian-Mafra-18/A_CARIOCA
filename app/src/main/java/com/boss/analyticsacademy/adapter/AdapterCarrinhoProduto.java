@@ -3,9 +3,7 @@ package com.boss.analyticsacademy.adapter;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
-import android.content.DialogInterface;
 import android.content.Intent;
-import android.net.Uri;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -50,13 +48,13 @@ public class AdapterCarrinhoProduto extends RecyclerView.Adapter<AdapterCarrinho
 
         public CartViewHolder(View itemView) {
             super(itemView);
-            nome = itemView.findViewById(R.id.txtNomeProduto);
-            preco = itemView.findViewById(R.id.txtPrecoProduto);
+            nome = itemView.findViewById(R.id.txtRemetente);
+            preco = itemView.findViewById(R.id.txtEnderecoAdapter);
             quantidade = itemView.findViewById(R.id.txtQuantidadeProduto);
             imagem = itemView.findViewById(R.id.imgProduto);
             btnPlus = itemView.findViewById(R.id.btnAumentarQtd);
             btnMinus = itemView.findViewById(R.id.btnDiminuirQtd);
-            txtTotalItem = itemView.findViewById(R.id.txtTotalItem);
+            txtTotalItem = itemView.findViewById(R.id.txtEditar);
             panel = itemView.findViewById(R.id.panel);
             checkBox = itemView.findViewById(R.id.checkBox);
         }

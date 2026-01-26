@@ -7,7 +7,7 @@
 
     <!-- Título -->
     <TextView
-        android:id="@+id/textView100"
+        android:id="@+id/textView85"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
@@ -24,10 +24,11 @@
         android:id="@+id/radioGroupPagamento"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
         android:orientation="vertical"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/textView100">
+        app:layout_constraintTop_toBottomOf="@+id/textView85">
 
         <!-- PIX -->
         <androidx.constraintlayout.widget.ConstraintLayout
@@ -56,7 +57,7 @@
                 android:id="@+id/radioPix"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:buttonTint="@color/azul_escuro"
+                android:buttonTint="@color/azul"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -94,7 +95,7 @@
                 android:id="@+id/radioCartao"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:buttonTint="@color/azul_escuro"
+                android:buttonTint="@color/azul"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -132,7 +133,7 @@
                 android:id="@+id/radioBoleto"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:buttonTint="@color/azul_escuro"
+                android:buttonTint="@color/azul"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />

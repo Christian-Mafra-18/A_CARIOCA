@@ -1,16 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
-<menu xmlns:android="http://schemas.android.com/apk/res/android">
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
         android:id="@+id/nav_conteudo"
         android:icon="@drawable/ic_baseline_video_library_24"
+        app:showAsAction="always"
         android:title="" />
 
     <item
         android:id="@+id/nav_tabela_periodica"
         android:icon="@drawable/ic_periodic_table2"
+        app:showAsAction="always"
         android:title="" />
 
+    <item
+        android:id="@+id/nav_calculadora"
+        android:icon="@drawable/icons8_calculadora_24"
+        app:showAsAction="always"
+        android:title="" />
+
+    <item
+        android:id="@+id/nav_loja"
+        android:icon="@drawable/icons8_carrinho_de_compras_carregado_60"
+        app:showAsAction="always"
+        android:title="" />
+
+    <!--
     <item
         android:id="@+id/nav_ranking"
         android:icon="@drawable/ic_trofeu"
@@ -20,6 +36,8 @@
         android:id="@+id/nav_perfil"
         android:icon="@drawable/ic_baseline_account_circle_24"
         android:title="" />
+
+    -->
 
 </menu>
 

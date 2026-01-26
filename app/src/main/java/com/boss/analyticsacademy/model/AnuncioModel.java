@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 public class AnuncioModel implements Serializable {
-    private Double avaliacao;
+    private int avaliacao;
     private String idAnuncio;
     private String estado;
     private String categoria;
@@ -84,11 +84,11 @@ public class AnuncioModel implements Serializable {
 //    }
 
 
-    public Double getAvaliacao() {
+    public int getAvaliacao() {
         return avaliacao;
     }
 
-    public void setAvaliacao(Double avaliacao) {
+    public void setAvaliacao(int avaliacao) {
         this.avaliacao = avaliacao;
     }
 

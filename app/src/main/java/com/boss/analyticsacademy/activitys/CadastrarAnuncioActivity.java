@@ -168,7 +168,7 @@ public class CadastrarAnuncioActivity extends AppCompatActivity {
         String descricao = campoDescricao.getText().toString();
         int estoque = Integer.parseInt(campoEstoque.getText().toString());
 
-        // 🔹 Valor
+        // Valor
         long valorEmCentavos = campoValor.getRawValue(); // ex: 12345
 
         BigDecimal valorDecimal = BigDecimal
@@ -186,8 +186,9 @@ public class CadastrarAnuncioActivity extends AppCompatActivity {
         anuncio.setDescricao(descricao);
         anuncio.setEstoque(estoque);
         anuncio.setVendidos(0);
+        anuncio.setAvaliacao(0);
 
-        // ✅ SALVA OS DOIS
+        // SALVA OS DOIS
         anuncio.setValor(valorFormatado, valorEmCentavos);
 
         return anuncio;
@@ -320,7 +321,7 @@ public class CadastrarAnuncioActivity extends AppCompatActivity {
     }
 
     private void inicializacao(){
-        btnCadastrarAnuncio = findViewById(R.id.btnSalvar);
+        btnCadastrarAnuncio = findViewById(R.id.btnConfirmarLocal);
         toolbar = findViewById(R.id.toolbar3);
         campoCategorias = findViewById(R.id.spinner_categoria);
         campoEstado = findViewById(R.id.spinner_estado);

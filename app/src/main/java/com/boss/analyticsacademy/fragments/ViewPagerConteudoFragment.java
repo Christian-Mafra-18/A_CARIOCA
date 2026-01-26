@@ -28,6 +28,8 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import com.boss.analyticsacademy.R;
 import com.boss.analyticsacademy.activitys.CadastrarAnuncioActivity;
+import com.boss.analyticsacademy.activitys.CalculadoraActivity;
+import com.boss.analyticsacademy.activitys.PrincipalActivity;
 import com.boss.analyticsacademy.activitys.ShortBookActivity;
 import com.boss.analyticsacademy.activitys.StoreActivity;
 import com.boss.analyticsacademy.adapter.AdapterCartazVertical;
@@ -264,29 +266,61 @@ public class ViewPagerConteudoFragment extends Fragment {
     }
 
     private void mostrar_bottom_dialog() {
-        BottomSheetDialog bottomSheetDialog = new BottomSheetDialog(getContext());
-        View view = LayoutInflater.from(getContext()).inflate(R.layout.fragment_bottom_sheet_dialog_calculator, null);
+
+        Context context = getContext();
+        if (context == null) return;
+
+        BottomSheetDialog bottomSheetDialog = new BottomSheetDialog(context);
+
+        View view = LayoutInflater.from(getContext())
+                .inflate(R.layout.fragment_bottom_sheet_dialog_calculator, null);
+
         bottomSheetDialog.setContentView(view);
 
-        View bottomSheetInternal = bottomSheetDialog.getDelegate().findViewById(com.google.android.material.R.id.design_bottom_sheet);
+        CardView cardViewBtnConvertCalc = view.findViewById(R.id.cardViewBtnConvertCalc);
+        cardViewBtnConvertCalc.setOnClickListener(v -> {
+            startActivity(new Intent(requireContext(), CalculadoraActivity.class));
+            bottomSheetDialog.dismiss();
+        });
+
+
+
+        View bottomSheetInternal = bottomSheetDialog.findViewById(
+                com.google.android.material.R.id.design_bottom_sheet
+        );
+
         if (bottomSheetInternal != null) {
-            BottomSheetBehavior<View> behavior = BottomSheetBehavior.from(bottomSheetInternal);
+            BottomSheetBehavior<View> behavior =
+                    BottomSheetBehavior.from(bottomSheetInternal);
 
-            DisplayMetrics displayMetrics = new DisplayMetrics();
-            requireActivity().getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
-            int screenHeight = displayMetrics.heightPixels;
-
-            ViewGroup.LayoutParams layoutParams = bottomSheetInternal.getLayoutParams();
-            layoutParams.height = (int) (screenHeight * 8.5 / 10.0);
-            bottomSheetInternal.setLayoutParams(layoutParams);
+//                DisplayMetrics displayMetrics = new DisplayMetrics();
+//                requireActivity().getWindowManager()
+//                        .getDefaultDisplay().getMetrics(displayMetrics);
+//
+//                int screenHeight = displayMetrics.heightPixels;
+//
+//                ViewGroup.LayoutParams layoutParams =
+//                        bottomSheetInternal.getLayoutParams();
+//
+//                layoutParams.height = screenHeight;
+//                bottomSheetInternal.setLayoutParams(layoutParams);
 
             behavior.setState(BottomSheetBehavior.STATE_EXPANDED);
-        } else {
-            getActivity().getWindow().setNavigationBarColor(ContextCompat.getColor(getActivity().getApplicationContext(), R.color.escuro_nav_bar));
+        }
+
+        //  MUDA A NAVIGATION BAR DO DIALOG
+        if (bottomSheetDialog.getWindow() != null) {
+            bottomSheetDialog.getWindow().setNavigationBarColor(
+                    ContextCompat.getColor(
+                            requireContext(),
+                            com.google.android.material.R.color.material_dynamic_primary10
+                    )
+            );
         }
 
         bottomSheetDialog.show();
     }
+
 
     private void configuraRecycleViewHistoria(){
         //Configurando RecyclerView Game

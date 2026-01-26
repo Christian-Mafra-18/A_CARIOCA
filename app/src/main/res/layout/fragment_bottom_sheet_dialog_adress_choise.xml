@@ -8,31 +8,9 @@
     android:padding="8dp">
 
     <!-- Título -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnCadastrarAnuncio2"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="18dp"
-        android:paddingLeft="10dp"
-        android:paddingTop="8dp"
-        android:paddingRight="10dp"
-        android:paddingBottom="8dp"
-        android:text="Salvar endereço"
-        android:textAllCaps="false"
-        android:textColor="@color/button_text_selector"
-        android:textSize="18sp"
-
-        app:backgroundTint="@color/button_bg_selector"
-        app:cornerRadius="5dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-
-        app:layout_constraintTop_toBottomOf="@+id/switchSalvarEndereço"
-        app:strokeColor="#2A92DC"
-        app:strokeWidth="1.5dp" />
 
     <TextView
-        android:id="@+id/textView100"
+        android:id="@+id/textView89"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
@@ -53,14 +31,14 @@
         android:layout_marginTop="24dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView100">
+        app:layout_constraintTop_toBottomOf="@+id/textView89">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/txtNome"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@drawable/background_gray"
-            android:hint="Nome completo"
+            android:hint="Nome do remetente"
             android:singleLine="true" />
     </com.google.android.material.textfield.TextInputLayout>
 
@@ -118,9 +96,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@drawable/background_gray"
-            android:enabled="false"
             android:hint="Estado - Cidade"
-            android:singleLine="true" />
+            android:singleLine="true"
+            android:enabled="false"
+            android:focusable="false"
+            android:clickable="false"/>
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
@@ -137,9 +117,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@drawable/background_gray"
-            android:enabled="false"
             android:hint="Bairro"
-            android:singleLine="true" />
+            android:singleLine="true"
+            android:enabled="false"
+            android:focusable="false"
+            android:clickable="false"/>
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
@@ -157,9 +139,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@drawable/background_gray"
-            android:enabled="false"
             android:hint="Nome da rua"
-            android:singleLine="true" />
+            android:singleLine="true"
+            android:enabled="false"
+            android:focusable="false"
+            android:clickable="false"/>
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
@@ -221,7 +205,7 @@
 
 
     <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnSalvar"
+        android:id="@+id/btnSalvarEndereco"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="18dp"
@@ -263,7 +247,7 @@
         app:elevation="0dp"
 
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/btnSalvar"
+        app:layout_constraintEnd_toStartOf="@+id/btnSalvarEndereco"
         app:layout_constraintTop_toBottomOf="@+id/switchSalvarEndereço"
         app:layout_constraintVertical_bias="1.0"
         app:strokeColor="#2A92DC"

@@ -1,0 +1,537 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/material_dynamic_primary10"
+    android:orientation="vertical">
+
+    <!-- DISPLAY -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:cardBackgroundColor="@color/material_dynamic_primary10"
+        app:cardCornerRadius="12dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/teal_700">
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardView36"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="8dp"
+                android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="#1E1E1E"
+                app:cardCornerRadius="15dp"
+                app:layout_constraintBottom_toTopOf="@+id/cardView37"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.0">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/constrainLayoutDisplay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="#1E1E1E"
+                    android:paddingEnd="16dp"
+                    android:visibility="visible">
+
+                    <TextView
+                        android:id="@+id/textView124"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="32dp"
+                        android:text="RAD"
+                        android:textColor="@color/gray"
+                        android:textSize="10sp"
+                        app:layout_constraintStart_toEndOf="@+id/textView123"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/txtDisplayResultados"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:background="#1E1E1E"
+                        android:ellipsize="start"
+                        android:gravity="end|center_vertical"
+                        android:maxLines="1"
+                        android:padding="8dp"
+                        android:singleLine="false"
+                        android:text="0."
+                        android:textColor="#FFFFFF"
+                        android:textSize="28sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@+id/txtDisplayX10"
+                        app:layout_constraintHorizontal_bias="0.5"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/txtDisplayInput" />
+
+                    <TextView
+                        android:id="@+id/txtDisplayX10"
+                        android:layout_width="wrap_content"
+                        android:layout_height="0dp"
+                        android:background="#1E1E1E"
+                        android:ellipsize="start"
+                        android:gravity="end|center_vertical"
+                        android:maxLines="1"
+                        android:singleLine="false"
+                        android:text="x10"
+                        android:textColor="#FFFFFF"
+                        android:textSize="10sp"
+                        android:visibility="gone"
+                        app:layout_constraintBottom_toBottomOf="@+id/txtDisplayResultados"
+                        app:layout_constraintEnd_toStartOf="@+id/txtDisplayBase10"
+                        app:layout_constraintTop_toTopOf="@+id/txtDisplayResultados" />
+
+                    <TextView
+                        android:id="@+id/txtDisplayBase10"
+                        android:layout_width="wrap_content"
+                        android:layout_height="0dp"
+                        android:background="#1E1E1E"
+                        android:ellipsize="start"
+                        android:gravity="start|top"
+                        android:maxLines="1"
+                        android:padding="4dp"
+                        android:singleLine="false"
+                        android:text="00"
+                        android:textColor="#FFFFFF"
+                        android:textSize="18sp"
+                        android:visibility="gone"
+                        app:layout_constraintBottom_toBottomOf="@+id/txtDisplayResultados"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="@+id/txtDisplayX10" />
+
+                    <EditText
+
+                        android:id="@+id/txtDisplayInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="#1E1E1E"
+                        android:cursorVisible="true"
+                        android:ellipsize="start"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:focusedByDefault="true"
+                        android:foregroundGravity="bottom"
+                        android:importantForAccessibility="yes"
+                        android:maxLines="1"
+                        android:paddingStart="16dp"
+                        android:paddingTop="16dp"
+                        android:paddingEnd="8dp"
+                        android:paddingBottom="8dp"
+                        android:singleLine="false"
+                        android:textAlignment="viewStart"
+                        android:textColor="#FFFFFF"
+                        android:textCursorDrawable="@drawable/cursor_customizado"
+                        android:textSize="32sp"
+                        app:layout_constraintBottom_toTopOf="@+id/txtDisplayResultados"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0.5"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/textView123"
+                        tools:ignore="SpeakableTextPresentCheck" />
+
+                    <TextView
+                        android:id="@+id/textView123"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="32dp"
+                        android:text="Norm"
+                        android:textColor="@color/gray"
+                        android:textSize="10sp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/constrainLayoutMode"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/txtModOp1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Fix"
+                        android:textColor="#FFFFFF"
+                        android:textSize="20sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@+id/txtModOp2"
+                        app:layout_constraintHorizontal_bias="0.5"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/txtModOp2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Sci"
+                        android:textColor="#FFFFFF"
+                        android:textSize="20sp"
+                        app:layout_constraintEnd_toStartOf="@+id/txtModOp3"
+                        app:layout_constraintHorizontal_bias="0.5"
+                        app:layout_constraintStart_toEndOf="@+id/txtModOp1"
+                        app:layout_constraintTop_toTopOf="@+id/txtModOp1" />
+
+                    <TextView
+                        android:id="@+id/txtModOp3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Norm"
+                        android:textColor="#FFFFFF"
+                        android:textSize="20sp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0.5"
+                        app:layout_constraintStart_toEndOf="@+id/txtModOp2"
+                        app:layout_constraintTop_toTopOf="@+id/txtModOp2" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.cardview.widget.CardView>
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardView37"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginEnd="8dp"
+                android:layout_marginBottom="16dp"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@color/material_dynamic_primary10"
+                app:cardCornerRadius="12dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="6dp">
+
+                    <GridLayout
+                        android:id="@+id/gridLayout_direito"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="2dp"
+                        android:layout_marginEnd="2dp"
+                        android:layout_marginBottom="8dp"
+                        android:alignmentMode="alignBounds"
+                        android:columnCount="5"
+                        android:foregroundGravity="center"
+                        android:rowCount="4"
+                        android:useDefaultMargins="true"
+                        app:layout_constraintBottom_toTopOf="@+id/gridLayout"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_clear"
+                            style="@style/BtnCtrl"
+                            android:text="C"
+                            android:textSize="19sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_anotation_mode"
+                            style="@style/BtnModeCinza"
+                            android:text="Sci"
+                            android:textSize="18sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_angle_mode"
+                            style="@style/BtnModeCinza"
+                            android:layout_gravity="top"
+                            android:padding="0dp"
+                            android:text="∡θ"
+                            android:textSize="19sp"
+                            app:iconPadding="0dp" />
+
+
+                        <ImageButton
+                            android:id="@+id/ImgBtnEsquerda"
+                            android:layout_width="wrap_content"
+                            android:layout_height="64dp"
+                            android:layout_gravity="center"
+                            android:backgroundTint="@color/azul_escuro"
+                            android:contentDescription="btnEsquerda"
+                            android:minHeight="48dp"
+                            android:rotationY="180"
+                            android:scaleType="fitXY"
+                            app:layout_constraintBottom_toTopOf="@+id/gridLayout_direito"
+                            app:layout_constraintEnd_toStartOf="@+id/ImgBtnDireita"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:srcCompat="@drawable/icons8_right_48" />
+
+                        <ImageButton
+                            android:id="@+id/ImgBtnDireita"
+                            android:layout_width="wrap_content"
+                            android:layout_height="64dp"
+                            android:layout_gravity="center"
+                            android:backgroundTint="@color/azul_escuro"
+                            android:contentDescription="btnDireita"
+                            android:minHeight="48dp"
+                            android:scaleType="fitXY"
+                            app:layout_constraintBottom_toTopOf="@+id/gridLayout_direito"
+                            app:srcCompat="@drawable/icons8_right_48" />
+
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_e_pow_x"
+                            style="@style/BtnSci"
+                            android:shadowDx="0"
+                            android:shadowDy="5"
+                            android:shadowRadius="4"
+                            android:text="eˣ" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnEuler"
+                            style="@style/BtnSci"
+                            android:text="e" />
+
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnLn"
+                            style="@style/BtnSci"
+                            android:text="ln" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnLog"
+                            style="@style/BtnSci"
+                            android:text="log" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnTenPowX"
+                            style="@style/BtnSci"
+                            android:text="×10ˣ" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnNthRoot"
+                            style="@style/BtnSci"
+                            android:text="ˣ√(" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnPow2"
+                            style="@style/BtnSci"
+                            android:text="x²" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnPi"
+                            style="@style/BtnSci"
+                            android:text="π" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnSqrt"
+                            style="@style/BtnSci"
+                            android:text="√" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnPow"
+                            style="@style/BtnSci"
+                            android:fontFamily="@font/alexandria_medium"
+                            android:text="^"
+                            android:textSize="20sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnSin"
+                            style="@style/BtnSci"
+                            android:text="sin" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnCos"
+                            style="@style/BtnSci"
+                            android:text="cos" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnTan"
+                            style="@style/BtnSci"
+                            android:text="tan" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnOpenKey"
+                            style="@style/BtnSci"
+                            android:text="(" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnCloseKey"
+                            style="@style/BtnSci"
+                            android:text=")" />
+
+                    </GridLayout>
+
+                    <GridLayout
+                        android:id="@+id/gridLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="2dp"
+                        android:layout_marginEnd="2dp"
+                        android:layout_marginBottom="8dp"
+                        android:alignmentMode="alignMargins"
+                        android:columnCount="5"
+                        android:rowCount="4"
+                        android:useDefaultMargins="true"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent">
+
+                        <!-- LINHA 1 - CIENTÍFICAS -->
+
+                        <!-- LINHA 2 -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn7"
+                            style="@style/BtnNum"
+                            android:text="7"
+                            android:textSize="20sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn8"
+                            style="@style/BtnNum"
+                            android:text="8"
+                            android:textSize="20sp"
+                            app:strokeColor="#C3BDBD" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn9"
+                            style="@style/BtnNum"
+                            android:text="9"
+                            android:textSize="20sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnDel"
+                            style="@style/BtnOp"
+                            android:text="DEL"
+                            android:textColor="#6D0404"
+                            android:textSize="16sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnAc"
+                            style="@style/BtnOp"
+                            android:text="AC"
+                            android:textColor="#6D0404"
+                            android:textSize="16sp" />
+
+                        <!-- LINHA 3 -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn4"
+                            style="@style/BtnNum"
+                            android:text="4"
+                            android:textSize="20sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn5"
+                            style="@style/BtnNum"
+                            android:text="5"
+                            android:textSize="20sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn6"
+                            style="@style/BtnNum"
+                            android:text="6"
+                            android:textSize="20sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnMultiply"
+                            style="@style/BtnOp"
+                            android:text="×"
+                            android:textSize="20sp" />
+
+                        <!-- LINHA 4 -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnDivide"
+                            style="@style/BtnOp"
+                            android:text="÷"
+                            android:textSize="20sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn1"
+                            style="@style/BtnNum"
+                            android:text="1"
+                            android:textSize="20sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn2"
+                            style="@style/BtnNum"
+                            android:text="2"
+                            android:textSize="20sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn3"
+                            style="@style/BtnNum"
+                            android:text="3"
+                            android:textSize="20sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnAdd"
+                            style="@style/BtnOp"
+                            android:text="+"
+                            android:textSize="20sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnSubtract"
+                            style="@style/BtnOp"
+                            android:text="−" />
+
+                        <!-- LINHA 5 -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn0"
+                            style="@style/BtnNum"
+                            android:text="0"
+                            android:textSize="20sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnPoint"
+                            style="@style/BtnNum"
+                            android:text="." />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnExp"
+                            style="@style/BtnNum"
+                            android:text="EXP"
+                            android:textSize="16sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnAns"
+                            style="@style/BtnOp"
+                            android:text="Ans"
+                            android:textSize="16sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnEquals"
+                            style="@style/BtnEquals"
+                            android:text="="
+                            android:textSize="20sp" />
+
+                    </GridLayout>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.cardview.widget.CardView>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    </androidx.cardview.widget.CardView>
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline33"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="411dp"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintGuide_end="630dp"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

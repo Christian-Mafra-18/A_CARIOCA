@@ -12,7 +12,7 @@ import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 
-import com.boss.analyticsacademy.MeusAnunciosFragment;
+import com.boss.analyticsacademy.fragments.MeusAnunciosFragment;
 import com.boss.analyticsacademy.R;
 import com.boss.analyticsacademy.fragments.*;
 

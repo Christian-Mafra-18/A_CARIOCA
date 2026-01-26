@@ -1,6 +1,7 @@
 package com.boss.analyticsacademy.activitys;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
@@ -13,6 +14,7 @@ import androidx.fragment.app.Fragment;
 
 import com.boss.analyticsacademy.R;
 import com.boss.analyticsacademy.fragments.PerfilFragment;
+import com.boss.analyticsacademy.fragments.ViewPagerCalculadoraFragment;
 import com.boss.analyticsacademy.fragments.ViewPagerRankingFragment;
 import com.boss.analyticsacademy.fragments.ViewPagerConteudoFragment;
 import com.boss.analyticsacademy.fragments.ViewPagerPeriodicTableFragment;
@@ -40,6 +42,7 @@ public class PrincipalActivity extends AppCompatActivity {
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
         //getWindow().setStatusBarColor(ContextCompat.getColor(getApplicationContext(), R.color.laranja_claro));
         getWindow().setNavigationBarColor(ContextCompat.getColor(getApplicationContext(),R.color.cor_tema));
+        getWindow().setNavigationBarContrastEnforced(true);
         // Configura a Toolbar como a ActionBar
         setSupportActionBar(toolbar);
     }
@@ -67,12 +70,19 @@ public class PrincipalActivity extends AppCompatActivity {
             } else if (id == R.id.nav_tabela_periodica) {
                 fragment = new ViewPagerPeriodicTableFragment();
 
-            } else if (id == R.id.nav_ranking) {
-                fragment = new ViewPagerRankingFragment();
+            } else if (id == R.id.nav_calculadora) {
+                fragment = new ViewPagerCalculadoraFragment();
+//                startActivity(new Intent(getApplicationContext(), CalculadoraActivity.class));
 
-            } else if (id == R.id.nav_perfil) {
-                fragment = new PerfilFragment();
+            } else if (id == R.id.nav_loja) {
+                startActivity(new Intent(getApplicationContext(), StoreActivity.class));
             }
+//            } else if (id == R.id.nav_ranking) {
+//                fragment = new ViewPagerRankingFragment();
+//
+//            } else if (id == R.id.nav_perfil) {
+//                fragment = new PerfilFragment();
+//            }
 
             return loadFragment(fragment);
         });

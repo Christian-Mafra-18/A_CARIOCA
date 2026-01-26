@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/panel_endereco_adapter"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="6dp"
+    android:background="@drawable/background_gray"
+    android:padding="8dp">
+
+    <TextView
+        android:id="@+id/txtRemetente"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:text="Remetente"
+        android:textColor="#020202"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/txtEnderecoAdapter"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="16dp"
+        android:text="Rua José, 15, Inhoaiba, RJ, Rio de Janeiro, 23059-317"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toStartOf="@+id/txtEditar"
+        app:layout_constraintStart_toStartOf="@+id/txtRemetente"
+        app:layout_constraintTop_toBottomOf="@+id/txtRemetente" />
+
+    <TextView
+        android:id="@+id/txtEditar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp"
+        android:gravity="center"
+        android:padding="2dp"
+        android:text="Editar"
+        android:textColor="#000000"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/txtRemetente" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constraintLayoutPadrao"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/background_gray_border"
+        android:padding="2dp"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="@+id/txtEnderecoAdapter"
+        app:layout_constraintTop_toBottomOf="@+id/txtEnderecoAdapter">
+
+        <TextView
+            android:id="@+id/btnAumentarQtd"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:gravity="center"
+            android:paddingHorizontal="4dp"
+            android:text="Padrão"
+            android:textColor="@color/azul"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <TextView
+        android:id="@+id/textView104"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:text="|"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toBottomOf="@+id/txtRemetente"
+        app:layout_constraintStart_toEndOf="@+id/txtRemetente"
+        app:layout_constraintTop_toTopOf="@+id/txtRemetente" />
+
+    <TextView
+        android:id="@+id/txtNumeroRemetente"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:text="(+55) 21 97738-6828"
+        app:layout_constraintBottom_toBottomOf="@+id/txtRemetente"
+        app:layout_constraintEnd_toStartOf="@+id/txtEditar"
+        app:layout_constraintStart_toEndOf="@+id/textView104"
+        app:layout_constraintTop_toTopOf="@+id/txtRemetente" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

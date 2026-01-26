@@ -3,15 +3,16 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/black"
+    android:layout_height="wrap_content"
+    android:background="@color/material_dynamic_primary10"
     android:orientation="vertical">
 
 
     <androidx.cardview.widget.CardView
         android:id="@+id/cardAzul"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="@color/material_dynamic_primary10"
         app:cardCornerRadius="12dp"
         app:cardElevation="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -23,8 +24,8 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/constraintLayoutFora"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@drawable/background_card_amarelo">
+            android:layout_height="wrap_content"
+            android:background="@color/teal_700">
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardView9"
@@ -34,7 +35,7 @@
                 android:layout_marginTop="16dp"
                 android:layout_marginEnd="8dp"
                 android:layout_marginBottom="8dp"
-                app:cardBackgroundColor="@color/azul_escuro"
+                app:cardBackgroundColor="@color/material_dynamic_primary10"
                 app:cardCornerRadius="15dp"
                 app:cardElevation="0dp"
                 app:layout_constraintBottom_toTopOf="@+id/cardView8"
@@ -53,7 +54,7 @@
                         android:layout_height="0dp"
                         android:fontFamily="@font/alexandria_medium"
                         android:gravity="center|right"
-                        android:text="340.10-5 mol.L-1"
+                        android:text="Calculadora Mágica"
                         android:textColor="@color/cinza_funda_de_tela_store"
                         android:textSize="24sp"
                         app:layout_constraintBottom_toBottomOf="parent"
@@ -66,12 +67,13 @@
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardView8"
                 android:layout_width="0dp"
-                android:layout_height="0dp"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_marginTop="5dp"
                 android:layout_marginEnd="8dp"
                 android:layout_marginBottom="8dp"
                 android:padding="8dp"
+                app:cardBackgroundColor="@color/azul_escuro"
                 app:cardCornerRadius="15dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -81,7 +83,333 @@
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:background="@color/azul_escuro" />
+                    android:background="@color/material_dynamic_primary10"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="8dp"
+                    android:paddingTop="8dp">
+
+                    <TextView
+                        android:id="@+id/textView119"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginTop="16dp"
+                        android:text="Conversões"
+                        android:textColor="@color/white"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/cardViewBtnConvertCalc" />
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cardViewBtnConvertVol"
+                        android:layout_width="0dp"
+                        android:layout_height="70dp"
+                        android:layout_marginTop="16dp"
+                        app:cardBackgroundColor="@color/material_dynamic_primary10"
+                        app:cardCornerRadius="15dp"
+                        app:cardElevation="10dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="@+id/cardViewBtnConvertMas"
+                        app:layout_constraintTop_toBottomOf="@+id/textView119">
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/background_btn_conversoes_volume">
+
+                            <TextView
+                                android:id="@+id/textView16"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginHorizontal="16dp"
+                                android:layout_marginTop="10dp"
+                                android:fontFamily="sans-serif"
+                                android:shadowColor="#80000000"
+                                android:shadowDx="0"
+                                android:shadowDy="5"
+                                android:shadowRadius="4"
+
+                                android:text="Volume"
+                                android:textColor="@color/white"
+                                android:textSize="20sp"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <TextView
+                                android:id="@+id/textView94"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="8dp"
+                                android:fontFamily="@font/lemon"
+                                android:text="L -> mL -> cm"
+                                android:textColor="#78BCF2"
+                                android:textSize="22sp"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toStartOf="@+id/textView122" />
+
+                            <TextView
+                                android:id="@+id/textView122"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="8dp"
+                                android:fontFamily="@font/lemon"
+                                android:text="3"
+                                android:textColor="#78BCF2"
+                                android:textSize="22sp"
+                                app:layout_constraintBottom_toTopOf="@+id/textView94"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintTop_toTopOf="@+id/textView94" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cardViewBtnConvertMas"
+                        android:layout_width="0dp"
+                        android:layout_height="70dp"
+                        android:layout_marginTop="8dp"
+                        app:cardBackgroundColor="@color/material_dynamic_primary10"
+                        app:cardCornerRadius="15dp"
+                        app:cardElevation="10dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0.5"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/cardViewBtnConvertVol">
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/background_btn_conversoes_massa">
+
+                            <TextView
+                                android:id="@+id/textView15"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginHorizontal="16dp"
+                                android:layout_marginTop="10dp"
+                                android:fontFamily="sans-serif"
+                                android:shadowColor="#80000000"
+                                android:shadowDx="0"
+                                android:shadowDy="5"
+                                android:shadowRadius="4"
+
+                                android:text="Massa"
+                                android:textColor="@color/white"
+                                android:textSize="20sp"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <TextView
+                                android:id="@+id/textView93"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="8dp"
+                                android:layout_marginBottom="8dp"
+                                android:fontFamily="@font/lemon"
+                                android:text="g -> mol"
+                                android:textColor="#A9743F"
+                                android:textSize="22sp"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cardViewBtnConvertTemp"
+                        android:layout_width="0dp"
+                        android:layout_height="70dp"
+                        android:layout_marginTop="8dp"
+                        app:cardBackgroundColor="@color/material_dynamic_primary10"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0.5"
+                        app:layout_constraintStart_toStartOf="@+id/cardViewBtnConvertVol"
+                        app:layout_constraintTop_toBottomOf="@+id/cardViewBtnConvertMas">
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/background_btn_conversoes_temperatura">
+
+                            <TextView
+                                android:id="@+id/textView109"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginHorizontal="16dp"
+                                android:layout_marginTop="10dp"
+                                android:fontFamily="sans-serif"
+                                android:shadowColor="#80000000"
+                                android:shadowDx="0"
+                                android:shadowDy="5"
+                                android:shadowRadius="4"
+
+                                android:text="Temperatura"
+                                android:textColor="@color/white"
+                                android:textSize="20sp"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                            <TextView
+                                android:id="@+id/textView106"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="8dp"
+                                android:layout_marginBottom="8dp"
+                                android:fontFamily="@font/lemon"
+                                android:text="ºC -> K"
+                                android:textColor="#F6BA80"
+                                android:textSize="22sp"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent" />
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+                    </androidx.cardview.widget.CardView>
+
+                    <TextView
+                        android:id="@+id/textView121"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginTop="16dp"
+                        android:text="Diluições"
+                        android:textColor="@color/white"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/cardViewBtnConvertTemp" />
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cardViewBtnConvertDilu"
+                        android:layout_width="0dp"
+                        android:layout_height="70dp"
+                        android:layout_marginTop="16dp"
+                        app:cardBackgroundColor="@color/material_dynamic_primary10"
+                        app:cardCornerRadius="15dp"
+                        app:cardElevation="10dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0.5"
+                        app:layout_constraintStart_toStartOf="@+id/cardViewBtnConvertTemp"
+                        app:layout_constraintTop_toBottomOf="@+id/textView121">
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/background_btn_calculadora_diluicoes_e_concentracoes">
+
+                            <ImageView
+                                android:id="@+id/imageView38"
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:layout_marginBottom="4dp"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:srcCompat="@drawable/icons8_chemistry" />
+
+                            <ImageView
+                                android:id="@+id/imageView37"
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:layout_marginEnd="20dp"
+                                android:layout_marginBottom="4dp"
+                                android:alpha="0.8"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="@+id/imageView38"
+                                app:srcCompat="@drawable/icons8_chemistry" />
+
+                            <ImageView
+                                android:id="@+id/imageView47"
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:layout_marginEnd="40dp"
+                                android:layout_marginBottom="4dp"
+                                android:alpha="0.6"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="@+id/imageView38"
+                                app:srcCompat="@drawable/icons8_chemistry" />
+
+                            <TextView
+                                android:id="@+id/textView91"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginHorizontal="16dp"
+                                android:layout_marginTop="10dp"
+                                android:fontFamily="sans-serif"
+                                android:shadowColor="#80000000"
+                                android:shadowDx="0"
+                                android:shadowDy="5"
+                                android:shadowRadius="4"
+                                android:text="Diluição e concentração"
+                                android:textColor="@color/white"
+
+                                android:textSize="20sp"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    </androidx.cardview.widget.CardView>
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cardViewBtnConvertCalc"
+                        android:layout_width="0dp"
+                        android:layout_height="70dp"
+                        app:cardBackgroundColor="@color/material_dynamic_primary10"
+                        app:cardCornerRadius="15dp"
+                        app:cardElevation="10dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHorizontal_bias="0.5"
+                        app:layout_constraintStart_toStartOf="@+id/cardViewBtnConvertTemp"
+                        app:layout_constraintTop_toTopOf="parent">
+
+                        <androidx.constraintlayout.widget.ConstraintLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/background_btn_calculadora_cientifica">
+
+                            <TextView
+                                android:id="@+id/textView115"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="8dp"
+                                android:layout_marginBottom="8dp"
+                                android:fontFamily="@font/lemon"
+                                android:text="+ - × ÷  ="
+                                android:textColor="#78BCF2"
+                                android:textSize="25sp"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginHorizontal="16dp"
+                                android:layout_marginTop="10dp"
+                                android:fontFamily="sans-serif"
+                                android:shadowColor="#80000000"
+                                android:shadowDx="0"
+                                android:shadowDy="5"
+                                android:shadowRadius="4"
+                                android:text="Calculadora Científica"
+                                android:textColor="@color/white"
+
+                                android:textSize="20sp"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toTopOf="parent" />
+
+                        </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    </androidx.cardview.widget.CardView>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
             </androidx.cardview.widget.CardView>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
