@@ -1,0 +1,73 @@
+[
+  {
+    "type": "chapter",
+    "title": "Fundamentos da Química"
+  },
+  {
+    "type": "unit",
+    "unit_number": 1,
+    "unit_title": "Fundamentos da Química",
+    "stages": [
+      {
+        "stage_id": "stage_1_1",
+        "title": "Conceitos Básicos",
+        "status": "completed",
+        "icon": "icon_completed_stage"
+      },
+      {
+        "stage_id": "stage_1_2",
+        "title": "Matéria e Energia",
+        "status": "completed",
+        "icon": "icon_current_stage"
+      },
+      {
+        "stage_id": "stage_1_3",
+        "title": "Estados Físicos",
+        "status": "completed",
+        "icon": "icon_locked_stage"
+      },
+      {
+        "stage_id": "stage_1_4",
+        "title": "Estados Físicos",
+        "status": "completed",
+        "icon": "icon_locked_stage"
+      },
+      {
+        "stage_id": "stage_1_5",
+        "title": "Estados Físicos",
+        "status": "current",
+        "icon": "icon_locked_stage"
+      },
+      {
+        "stage_id": "stage_1_6",
+        "title": "Estados Físicos",
+        "status": "locked",
+        "icon": "icon_locked_stage"
+      }
+    ]
+  },
+  {
+    "type": "chapter",
+    "title": "Funções Inorgânicas"
+  },
+  {
+    "type": "unit",
+    "unit_number": 2,
+    "unit_title": "Funções Inorgânicas",
+    "stages": [
+      {
+        "stage_id": "stage_2_1",
+        "title": "Ácidos e Bases",
+        "status": "locked",
+        "icon": "icon_locked_stage"
+      },
+      {
+        "stage_id": "stage_2_2",
+        "title": "Sais e Óxidos",
+        "status": "locked",
+        "icon": "icon_locked_stage"
+      }
+    ]
+  }
+]
+
