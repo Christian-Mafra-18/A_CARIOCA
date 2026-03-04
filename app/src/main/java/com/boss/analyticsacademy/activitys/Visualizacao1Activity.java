@@ -77,8 +77,8 @@ public class Visualizacao1Activity extends AppCompatActivity {
         btnVamosLa = findViewById(R.id.btn_prin_3);
         btnVamosLa.setOnClickListener(new View.OnClickListener() {
             private String idVideo = getIntent().getStringExtra("idVideo");
-            private String a1 = getIntent().getStringExtra("desc");
-            private String a2 = "Em breve";
+            private String descricao = getIntent().getStringExtra("desc");
+
             @Override
             public void onClick(View v) {
                 if(!Objects.equals(idVideo, "")){
@@ -87,14 +87,14 @@ public class Visualizacao1Activity extends AppCompatActivity {
                     startActivity(intent);
                 }
                 else {
-                    if (!a1.equals(a2)) {
-                        Intent intent = new Intent(getApplicationContext(), PDFActivity.class);
-                        startActivity(intent);
-                    } else {
-                        finish();
+                    if (descricao.equals("Em breve")) {
                         Intent intent = new Intent(getApplicationContext(), FragmentsActivity.class);
                         intent.putExtra("fragments", 8);
                         startActivity(intent);
+                    } else {
+                        Intent intent = new Intent(getApplicationContext(), PDFActivity.class);
+                        startActivity(intent);
+                        //finish();
                     }
                 }
             }

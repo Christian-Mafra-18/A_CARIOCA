@@ -156,6 +156,7 @@
                         </androidx.cardview.widget.CardView>
 
                         <androidx.cardview.widget.CardView
+                            android:visibility="gone"
                             android:id="@+id/cardView28"
                             android:layout_width="0dp"
                             android:layout_height="60dp"
@@ -192,6 +193,7 @@
                         </androidx.cardview.widget.CardView>
 
                         <ImageView
+                            android:visibility="gone"
                             android:id="@+id/imageFritz"
                             android:layout_width="60dp"
                             android:layout_height="76dp"
@@ -230,39 +232,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@+id/constraintLayout4" />
 
-    <TextView
-        android:id="@+id/textViewFalaCientista"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="70dp"
-        android:layout_marginEnd="20dp"
-        android:layout_marginBottom="86dp"
-        android:background="@drawable/bg_balao_fala"
-        android:padding="10dp"
-        android:paddingStart="30dp"
-        android:text="Vamos fazer ciência hoje?"
-        android:textColor="#000000"
-        android:textSize="12sp"
-        android:textStyle="italic"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="@+id/constraintLayout4" />
 
-    <TextView
-        android:id="@+id/txtFechar"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:background="@drawable/bg_balao_fala_fechar"
-        android:backgroundTintMode="add"
-        android:foregroundGravity="center_vertical|center|center_horizontal"
-        android:gravity="center"
-        android:paddingStart="10dp"
-        android:paddingEnd="10dp"
-        android:text="X"
-        android:textColor="#000000"
-        app:layout_constraintBottom_toTopOf="@+id/textViewFalaCientista"
-        app:layout_constraintEnd_toEndOf="@+id/textViewFalaCientista"
-        app:layout_constraintStart_toEndOf="@+id/textViewFalaCientista"
-        app:layout_constraintTop_toTopOf="@+id/textViewFalaCientista" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

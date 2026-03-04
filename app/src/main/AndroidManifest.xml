@@ -19,6 +19,25 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Analytics">
         <activity
+            android:name=".activitys.MinhasCategoriasActivity"
+            android:exported="false"
+            android:parentActivityName=".activitys.AreaVendasActivity"  />
+        <activity
+            android:name=".activitys.CadastrarCategoriasActivity"
+            android:exported="false"
+            android:parentActivityName=".activitys.AreaVendasActivity"  />
+        <activity
+            android:name=".activitys.MeusBannersActivity"
+            android:exported="false"
+            android:parentActivityName=".activitys.AreaVendasActivity" />
+        <activity
+            android:name=".activitys.CadastrarBannersActivity"
+            android:exported="false"
+            android:parentActivityName=".activitys.AreaVendasActivity" />
+        <activity
+            android:name=".activitys.EmbreveActivity"
+            android:exported="false" />
+        <activity
             android:name=".activitys.CalculadoraActivity"
             android:exported="false" />
         <activity

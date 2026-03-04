@@ -229,7 +229,7 @@ public class CadastrarAnuncioActivity extends AppCompatActivity {
         });
     }
 
-    private void exibirMensagemErro(String mensagem){
+    public void exibirMensagemErro(String mensagem){
         Toast.makeText(this, mensagem, Toast.LENGTH_SHORT).show();
     }
     private void carregarDadosSpinner() {
@@ -325,7 +325,7 @@ public class CadastrarAnuncioActivity extends AppCompatActivity {
         toolbar = findViewById(R.id.toolbar3);
         campoCategorias = findViewById(R.id.spinner_categoria);
         campoEstado = findViewById(R.id.spinner_estado);
-        campoTitulo = findViewById(R.id.editNome);
+        campoTitulo = findViewById(R.id.editTituloBanner);
         campoValor = findViewById(R.id.currencyEditText);
         campoDescricao = findViewById(R.id.editDescricao);
         campoTelefone = findViewById(R.id.editTelefone);

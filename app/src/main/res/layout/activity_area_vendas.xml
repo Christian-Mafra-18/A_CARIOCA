@@ -45,4 +45,73 @@
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toEndOf="@+id/btn_meus_anuncios"
         app:layout_constraintTop_toTopOf="@+id/btn_meus_anuncios" />
+
+    <Button
+        android:id="@+id/btn_meus_banners"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="8dp"
+        android:layout_marginTop="8dp"
+        android:backgroundTint="#F2F0F0"
+        android:drawableTop="@drawable/icons8_collectibles_96"
+        android:text="Meus banners"
+        app:layout_constraintEnd_toStartOf="@+id/btn_banners"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btn_meus_anuncios" />
+
+    <Button
+        android:id="@+id/btn_banners"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="8dp"
+        android:backgroundTint="#F2F0F0"
+        android:drawableTop="@drawable/icons8_folded_booklet_96"
+        android:text="Novo Banner"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@+id/btn_meus_banners"
+        app:layout_constraintTop_toTopOf="@+id/btn_meus_banners" />
+
+    <Button
+        android:id="@+id/btn_minhas_categorias"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="8dp"
+        android:layout_marginTop="8dp"
+        android:backgroundTint="#F2F0F0"
+        android:drawableTop="@drawable/icons8_sorting_96"
+        android:text="Categorias"
+        app:layout_constraintEnd_toStartOf="@+id/btn_categorias"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btn_meus_banners" />
+
+    <Button
+        android:id="@+id/btn_categorias"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="8dp"
+        android:backgroundTint="#F2F0F0"
+        android:drawableTop="@drawable/icons8_category_96"
+        android:text="Nova categoria"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@+id/btn_minhas_categorias"
+        app:layout_constraintTop_toTopOf="@+id/btn_minhas_categorias" />
+
+    <Button
+        android:id="@+id/btn_chat"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="8dp"
+        android:layout_marginTop="8dp"
+        android:backgroundTint="#F2F0F0"
+        android:drawableTop="@drawable/icons8_chat_96"
+        android:text="Chat com clientes"
+        app:layout_constraintEnd_toStartOf="@+id/btn_banners"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btn_minhas_categorias" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

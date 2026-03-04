@@ -10,7 +10,9 @@ import android.widget.TextView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.boss.analyticsacademy.R;
+import com.boss.analyticsacademy.activitys.EmbreveActivity;
 import com.boss.analyticsacademy.activitys.GameActivity_new;
+import com.boss.analyticsacademy.activitys.PDFActivity;
 import com.boss.analyticsacademy.model.CartazVerticalModel;
 
 import java.util.List;
@@ -34,21 +36,28 @@ public class AdapterCartazVertical extends RecyclerView.Adapter<AdapterCartazVer
     @Override
     public void onBindViewHolder( MyViewHolder holder, int position) {
 
-        CartazVerticalModel cartazVerticalModela = cartazVerticalModels.get(position);
-        holder.imageView.setImageResource(cartazVerticalModela.getFoto());
+        CartazVerticalModel cartazVerticalModel = cartazVerticalModels.get(position);
+        holder.imageView.setImageResource(cartazVerticalModel.getFoto());
         holder.imageView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(context.getApplicationContext(), GameActivity_new.class);
-                intent.putExtra("foto",cartazVerticalModela.getFoto());
-                intent.putExtra("nome",""+cartazVerticalModela.getNome());
-                intent.putExtra("desc",""+cartazVerticalModela.getDesc());
-                intent.putExtra("idVideo", ""+cartazVerticalModela.getIdVideo());
+                Intent intent;
+                if (cartazVerticalModel.getNome().equals("cloretosinsoluveis.pdf")){
+                    intent = new Intent(context.getApplicationContext(), PDFActivity.class);
+                } else if (cartazVerticalModel.getNome().equals("Em breve")) {
+                    intent = new Intent(context.getApplicationContext(), EmbreveActivity.class);
+                } else {
+                    intent = new Intent(context.getApplicationContext(), GameActivity_new.class);
+                }
+
+                intent.putExtra("foto",cartazVerticalModel.getFoto());
+                intent.putExtra("nome",""+cartazVerticalModel.getNome());
+                intent.putExtra("desc",""+cartazVerticalModel.getDesc());
+                intent.putExtra("idVideo", ""+cartazVerticalModel.getIdVideo());
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 context.startActivity(intent);
             }
         });
-
     }
 
     @Override

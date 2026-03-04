@@ -1,29 +1,29 @@
-Sabia que o hélio é o segundo elementoModel mais leve do universo?
+Sabia que o hélio é o segundo elemento mais leve do universo?
 O ferro (Fe) é o metal que dá cor vermelha ao nosso sangue!
 Os gases nobres não gostam de formar ligações químicas!
 O carbono está presente em todas as formas de vida conhecidas.
 O ouro é um dos poucos metais que não enferrujam.
 A tabela periódica moderna foi criada por Dmitri Mendeleev em 1869.
 A eletronegatividade indica o quanto um átomo puxa elétrons pra si.
-Os elementoModels sintéticos não existem na natureza, são criados em laboratório!
+Os elementos sintéticos não existem na natureza, são criados em laboratório!
 A ciência começa com uma boa pergunta!
-Nenhum elementoModel é pequeno demais para ser importante.
+Nenhum elemento é pequeno demais para ser importante.
 Explorar é a melhor forma de aprender!
 Todo grande cientista começou com curiosidade.
 A química é a poesia da matéria!
 Vamos descobrir o que mantém o universo unido?
 Pesquise e transforme dados em descobertas!
 Hoje é um ótimo dia para fazer ciência!
-O hidrogênio não é apenas o elementoModel mais leve, mas também o mais abundante em todo o universo, compondo cerca de 75% de toda a matéria.
-Existem 118 elementoModels confirmados na Tabela Periódica, mas cientistas estão constantemente tentando sintetizar novos elementoModels.
+O hidrogênio não é apenas o elemento mais leve, mas também o mais abundante em todo o universo, compondo cerca de 75% de toda a matéria.
+Existem 118 elementos confirmados na Tabela Periódica, mas cientistas estão constantemente tentando sintetizar novos elementos.
 O vidro não é um sólido nem um líquido, mas um "sólido amorfo", um estado da matéria onde os átomos não têm uma estrutura organizada.
 A água (H₂O) é uma das poucas substâncias que é menos densa no estado sólido (gelo) do que no estado líquido, e é por isso que o gelo flutua.
 O oxigênio gasoso (O₂) é incolor, mas em seus estados líquido e sólido, ele possui uma coloração azul pálida.
 O metal Gálio (Ga) pode derreter na palma da sua mão, pois seu ponto de fusão é de apenas 29,7°C.
-O Oganessônio (Og), de número atômico 118, é o elementoModel mais pesado já criado e, por ser um gás nobre, é surpreendentemente reativo para seu grupo.
-O fósforo foi o primeiro elementoModel a ser descoberto quimicamente, isolado pelo alquimista Hennig Brand em 1669 enquanto ele tentava criar ouro a partir da urina.
+O Oganessônio (Og), de número atômico 118, é o elemento mais pesado já criado e, por ser um gás nobre, é surpreendentemente reativo para seu grupo.
+O fósforo foi o primeiro elemento a ser descoberto quimicamente, isolado pelo alquimista Hennig Brand em 1669 enquanto ele tentava criar ouro a partir da urina.
 A luz do Sol que vemos na Terra levou cerca de 8 minutos e 20 segundos para viajar do Sol até aqui.
-Diamantes e o grafite de um lápis são feitos do mesmo elementoModel: carbono. A única diferença é a forma como os átomos estão organizados.
+Diamantes e o grafite de um lápis são feitos do mesmo elemento: carbono. A única diferença é a forma como os átomos estão organizados.
 Cada átomo conta uma história. Vamos ouvi-la?
 A maior descoberta não é um fato novo, mas uma nova maneira de ver as coisas.
 Não tenha medo de errar. Um experimento que "falha" ainda nos ensina o que não funciona.
@@ -52,3 +52,81 @@ A jornada da descoberta é a recompensa.
 Não pare até que a sua hipótese seja testada!
 A imaginação é o microscópio da alma.
 A ciência é a arte de simplificar o complexo.
+A ciência avança quando alguém decide perguntar “e se?”.
+Cada equação resolvida já foi um mistério indecifrável.
+O cérebro humano consome cerca de 20% de toda a energia do corpo.
+A dúvida é o primeiro passo do método científico.
+Nada se cria sem observação atenta.
+O tempo passa mais devagar para objetos que se movem muito rápido.
+A ciência não busca certezas eternas, mas explicações melhores.
+O erro é um dado valioso disfarçado.
+O universo observável tem cerca de 93 bilhões de anos-luz de diâmetro.
+Aprender ciência é treinar o olhar para enxergar padrões invisíveis.
+Todo experimento começa com coragem.
+A matéria e a energia são duas faces da mesma realidade.
+A curiosidade é o combustível da descoberta.
+Pequenas hipóteses podem gerar grandes revoluções.
+O silêncio do espaço também conta histórias.
+A ciência prospera onde há questionamento.
+Cada reação química é uma conversa entre átomos.
+O conhecimento cresce quando é compartilhado.
+A observação muda o observador.
+A ciência não elimina o mistério — ela o organiza.
+Um laboratório é um lugar onde perguntas ganham forma.
+O universo não é caótico; ele segue regras elegantes.
+Persistência é repetir o experimento quando ninguém mais acredita.
+A ciência ensina a duvidar, mas também a confiar nos dados.
+Toda grande teoria começou como um palpite ousado.
+Medir é uma forma de entender o invisível.
+A ciência transforma curiosidade em progresso.
+Descobrir é um ato de paciência.
+A natureza responde a quem sabe perguntar.
+O método científico é curiosidade com disciplina.
+Cada gráfico conta uma história real.
+A ciência não tem atalhos, mas recompensa o esforço.
+O conhecimento é cumulativo: cada descoberta sustenta a próxima.
+Pensar cientificamente é aprender a separar opinião de evidência.
+O universo não precisa ser simples para ser compreendido.
+Explorar é aceitar que não sabemos tudo — ainda.
+A ciência é feita por pessoas comuns com perguntas extraordinárias.
+O futuro nasce em laboratórios, ideias e cadernos rabiscados.
+Questionar é um ato de inteligência.
+A ciência é a arte de transformar observação em entendimento.
+O hélio é produzido principalmente pelo decaimento radioativo de elementos pesados no interior da Terra, e por ser muito leve, escapa lentamente da atmosfera para o espaço.
+O ferro presente na hemoglobina permite o transporte de oxigênio no sangue graças à sua capacidade de alternar estados de oxidação.
+Os gases nobres possuem a camada de valência completa, o que os torna quimicamente estáveis e pouco propensos a formar ligações.
+O carbono é único por conseguir formar cadeias longas e estruturas complexas, o que explica a enorme diversidade de moléculas orgânicas.
+O ouro não oxida em condições normais porque seus elétrons externos são fortemente estabilizados, tornando-o resistente à corrosão.
+A tabela periódica organiza os elementos de acordo com o número atômico, refletindo padrões previsíveis em propriedades químicas e físicas.
+A eletronegatividade varia ao longo da tabela periódica e influencia diretamente o tipo de ligação química formada entre átomos.
+Elementos sintéticos são produzidos em aceleradores de partículas e reatores nucleares, geralmente existindo por frações de segundo antes de decaírem.
+A água possui alto calor específico, o que ajuda a regular a temperatura do planeta e dos organismos vivos.
+O gelo flutua porque sua estrutura cristalina ocupa mais espaço do que a água líquida, diminuindo sua densidade.
+O oxigênio líquido apresenta coloração azul devido à absorção seletiva de luz em certos comprimentos de onda.
+O gálio pode derreter na mão humana porque seu ponto de fusão está próximo da temperatura corporal.
+O oganessônio é extremamente instável e sua reatividade desafia as tendências tradicionais dos gases nobres.
+O fósforo foi isolado a partir da urina humana porque ela contém fosfatos, revelando como observação e persistência podem gerar descobertas.
+A luz do Sol leva pouco mais de 8 minutos para chegar à Terra, o que significa que vemos o Sol como ele era no passado.
+Diamante e grafite são formas alotrópicas do carbono, com propriedades radicalmente diferentes devido à organização dos átomos.
+O DNA armazena informações genéticas por meio da sequência de quatro bases nitrogenadas, funcionando como um código biológico universal.
+A cafeína bloqueia os receptores de adenosina no cérebro, reduzindo a sensação de sono.
+O zero absoluto representa o estado de menor energia térmica possível, onde o movimento molecular é mínimo.
+A gravidade é descrita pela relatividade geral como a curvatura do espaço-tempo causada pela massa e pela energia.
+O som se propaga mais rapidamente na água porque as partículas estão mais próximas, facilitando a transmissão das ondas.
+O corpo humano abriga trilhões de microrganismos que desempenham papéis essenciais na digestão e no sistema imunológico.
+O Sol converte massa em energia por fusão nuclear, seguindo a famosa equação E = mc².
+O vidro é considerado um sólido amorfo, pois seus átomos não possuem uma estrutura cristalina ordenada.
+O cérebro humano contém cerca de 86 bilhões de neurônios interligados por trilhões de sinapses.
+A ciência avança por meio da formulação de hipóteses testáveis e da análise cuidadosa de resultados.
+Um experimento bem documentado é tão importante quanto o resultado obtido.
+Cada descoberta científica se apoia em séculos de conhecimento acumulado.
+A ciência não elimina o mistério, mas reduz a incerteza.
+Questionar é o mecanismo fundamental do progresso científico.
+A paciência é uma habilidade essencial no trabalho científico.
+Dados bem analisados transformam observações em conhecimento confiável.
+A curiosidade é o motor que impulsiona toda investigação científica.
+A ciência prospera quando dúvidas são valorizadas.
+A natureza segue leis simples capazes de gerar fenômenos complexos.
+Explorar o desconhecido exige método, mas também imaginação.
+A ciência é a ponte entre observação e compreensão.
+Conhecer o mundo é aprender a interpretar evidências.

@@ -35,6 +35,8 @@
     <color name="azul_bebe">#67B8F2</color>
     <color name="branco_claro">#F8F8F8</color>
     <color name="nav_bar_calculadora">#BD7B00</color>
+    <color name="bg_pdf_view">#111111</color>
+    <color name="bg_pdf_view_control">#1C1C1C</color>
 
 
 </resources>

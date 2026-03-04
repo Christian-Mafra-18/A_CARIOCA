@@ -22,6 +22,7 @@ import com.boss.analyticsacademy.adapter.AdapterProdutos;
 import com.boss.analyticsacademy.adapter.GridSpacingItemDecoration;
 import com.boss.analyticsacademy.configFirebase.ConfiguracaoFirebase;
 import com.boss.analyticsacademy.model.AnuncioModel;
+import com.boss.analyticsacademy.model.BannerModel;
 import com.boss.analyticsacademy.model.Trio_catalogo_model;
 import com.denzcoskun.imageslider.ImageSlider;
 import com.denzcoskun.imageslider.constants.ScaleTypes;
@@ -41,13 +42,14 @@ import dmax.dialog.SpotsDialog;
 public class StoreActivity extends AppCompatActivity {
 
     private AdapterProdutos adapterAnuncios;
-    private final List<AnuncioModel> ListaAnuncios = new ArrayList<>();
-    private final List<Trio_catalogo_model> trioCatalogoModels = new ArrayList<>();
-    private List<String> listaURLFotos = new ArrayList<>();
-    private MaterialButton categoria_1, categoria_2, categoria_3, categoria_4, categoria_5, categoria_6;
-    private RecyclerView recyclerAnuncios;//, recyclerTrioCategorias;
+    private final List<AnuncioModel> listaAnuncios = new ArrayList<>();
+    private final List<BannerModel> listaBanners = new ArrayList<>();
+    private List<String> urlImagenBanner = new ArrayList<>();
 
-    private DatabaseReference anunciosPublicosRef;
+//    private final List<Trio_catalogo_model> trioCatalogoModels = new ArrayList<>();
+    private List<String> listaURLFotos = new ArrayList<>();
+    private RecyclerView recyclerAnuncios;//, recyclerTrioCategorias;
+    private DatabaseReference anunciosPublicosRef, bannersRef;
     private Toolbar toolbar;
     private android.app.AlertDialog dialog;
 
@@ -67,7 +69,6 @@ public class StoreActivity extends AppCompatActivity {
         inicializacao();
         configuracao_navegationbar_statusbar();
 
-        //recuperandoAnunciosPublicos();
         configurandoRecyclerAnuncios();
 
         configurandoSlidePromocional();
@@ -99,11 +100,11 @@ public class StoreActivity extends AppCompatActivity {
     private void configurandoRecyclerAnuncios() {
 
         RecyclerView.LayoutManager layoutManager = new GridLayoutManager(getApplicationContext(), 2);
-        int spacingInPixels = getResources().getDimensionPixelSize(R .dimen.spacing_16); // defina isso no dimens.xml
+        int spacingInPixels = getResources().getDimensionPixelSize(R .dimen.spacing_16);
         recyclerAnuncios.addItemDecoration(new GridSpacingItemDecoration(2, spacingInPixels, true));
         recyclerAnuncios.setLayoutManager(layoutManager);
         recyclerAnuncios.setHasFixedSize(true);
-        adapterAnuncios = new AdapterProdutos(ListaAnuncios, this);
+        adapterAnuncios = new AdapterProdutos(listaAnuncios, this);
         recyclerAnuncios.setAdapter(adapterAnuncios);
 
         recuperarProdutosFirebase();
@@ -118,19 +119,23 @@ public class StoreActivity extends AppCompatActivity {
         anunciosPublicosRef.addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
-                ListaAnuncios.clear();
+                listaAnuncios.clear();
+
                 for (DataSnapshot estados : snapshot.getChildren()){
                     for(DataSnapshot categorias : estados.getChildren()){
                         for(DataSnapshot anuncios : categorias.getChildren()){
                             AnuncioModel anuncio = anuncios.getValue(AnuncioModel.class);
-                            ListaAnuncios.add(anuncio);
-
+                            if (anuncio != null) {
+                                listaAnuncios.add(anuncio);
+                            }
                         }
                     }
                 }
-                // Exibir do mais novo para o mais antigo
-                Collections.reverse(ListaAnuncios);
+
+                Collections.reverse(listaAnuncios);
                 adapterAnuncios.notifyDataSetChanged();
+
+                dialog.dismiss(); // 👈 AQUI
             }
 
             @Override
@@ -141,33 +146,53 @@ public class StoreActivity extends AppCompatActivity {
         dialog.dismiss();
     }
     private void configurandoSlidePromocional() {
-   //     DatabaseReference promocoes = ConfiguracaoFirebase.getFirebaseDatabase().child("promocoes");
-        List<SlideModel> imageList = new ArrayList<>(); // Create image list
 
-//        promocoes.addValueEventListener(new ValueEventListener() {
-//            @Override
-//            public void onDataChange(@NonNull DataSnapshot snapshot) {
-//                Log.i("FIREBASE", snapshot.getValue().toString());
-//                PromocoesModel promocoes = snapshot.getValue(PromocoesModel.class);
-//
-//                Toast.makeText(getApplicationContext(),snapshot.getValue().toString(),Toast.LENGTH_LONG );
-//            }
-//
-//            @Override
-//            public void onCancelled(@NonNull DatabaseError error) {
-//
-//            }
-//        });
-
-        imageList.add(new SlideModel(R.drawable.jogo_02, ScaleTypes.FIT));
-        imageList.add(new SlideModel(R.drawable.anuncio_net_lab, ScaleTypes.FIT));
-        imageList.add(new SlideModel(R.drawable.hans, ScaleTypes.FIT));
-        imageList.add(new SlideModel(R.drawable.diagramadetopo2, ScaleTypes.FIT));
-//        imageList.add(new SlideModel(R.drawable.anuncio_net_lab, "", ScaleTypes.FIT));
         ImageSlider imageSlider = findViewById(R.id.slider);
-        imageSlider.setImageList(imageList);
 
+        bannersRef = ConfiguracaoFirebase.getFirebaseDatabase()
+                .child("banners");
+
+        bannersRef.addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+
+                List<SlideModel> imageList = new ArrayList<>();
+
+                for (DataSnapshot dados : snapshot.getChildren()) {
+                    BannerModel banner = dados.getValue(BannerModel.class);
+
+                    if (banner != null
+                            && banner.getFotos() != null
+                            && !banner.getFotos().isEmpty()) {
+
+                        String url = banner.getFotos().get(0);
+
+                        imageList.add(new SlideModel(
+                                url,
+                               // banner.getTitulo(),
+                                ScaleTypes.CENTER_CROP
+                        ));
+                    }
+                }
+
+                if (imageList.isEmpty()) {
+                    imageList.add(new SlideModel(
+                            R.drawable.jogobanner,
+                            ScaleTypes.CENTER_CROP
+                    ));
+                }
+
+                imageSlider.setImageList(imageList);
+                imageSlider.startSliding(3000);
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                Log.e("FIREBASE", "Erro ao carregar banners: " + error.getMessage());
+            }
+        });
     }
+
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.toolbar_menu_store, menu); // Infla o arquivo de menu

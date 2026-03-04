@@ -53,7 +53,7 @@
         android:layout_height="65dp"
         android:elevation="5dp"
         android:scaleType="centerCrop"
-        android:src="@drawable/image2"
+        android:src="@drawable/stand_image"
         app:layout_constraintBottom_toBottomOf="@+id/view"
         app:layout_constraintEnd_toEndOf="@+id/view"
         app:layout_constraintStart_toStartOf="@+id/view"
@@ -65,7 +65,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="R$ 0,00"
-        android:textColor="#DC0000"
+        android:textColor="#17AB26"
         android:textSize="14sp"
         app:layout_constraintBottom_toBottomOf="@+id/view"
         app:layout_constraintStart_toStartOf="@+id/txtRemetente" />

@@ -13,7 +13,7 @@ import com.boss.analyticsacademy.R;
 
 public class AreaVendasActivity extends AppCompatActivity {
     private Toolbar toolbar;
-    private Button btn_meus_anuncios, btn_anunciar;
+    private Button btn_meus_anuncios, btn_anunciar, btn_banners, btn_meus_banners, btn_minhas_categorias, btn_categorias;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,6 +43,37 @@ public class AreaVendasActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+
+        btn_meus_banners.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(getApplicationContext(), MeusBannersActivity.class);
+                startActivity(intent);
+            }
+        });
+
+        btn_banners.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(getApplicationContext(), CadastrarBannersActivity.class);
+                startActivity(intent);
+            }
+        });
+        btn_minhas_categorias.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(getApplicationContext(), MinhasCategoriasActivity.class);
+                startActivity(intent);
+            }
+        });
+
+        btn_categorias.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(getApplicationContext(), CadastrarCategoriasActivity.class);
+                startActivity(intent);
+            }
+        });
     }
 
     private void configuracao_navegationbar_statusbar() {
@@ -64,7 +95,14 @@ public class AreaVendasActivity extends AppCompatActivity {
 
     private void inicializacao(){
         toolbar = findViewById(R.id.toolbar5);
+
         btn_meus_anuncios = findViewById(R.id.btn_meus_anuncios);
         btn_anunciar = findViewById(R.id.btn_anunciar);
+
+        btn_meus_banners = findViewById(R.id.btn_meus_banners);
+        btn_banners = findViewById(R.id.btn_banners);
+
+        btn_minhas_categorias = findViewById(R.id.btn_minhas_categorias);
+        btn_categorias = findViewById(R.id.btn_categorias);
     }
 }

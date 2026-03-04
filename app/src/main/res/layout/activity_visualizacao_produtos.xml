@@ -48,8 +48,10 @@
                 app:iss_text_align="CENTER"
                 app:layout_constraintBottom_toTopOf="@+id/guideline12"
                 app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="1.0"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="1.0">
 
             </com.denzcoskun.imageslider.ImageSlider>
 
@@ -81,11 +83,12 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
-                        android:background="#FFEAEA"
-                        android:paddingHorizontal="2dp"
+                        android:background="#FFF3E0"
+                        android:textColor="#BF360C"                        android:paddingHorizontal="2dp"
                         android:text="-30%"
-                        android:textColor="#CC0000"
                         android:textSize="10sp"
+                        android:backgroundTintMode="src_in"
+                        android:gravity="center"
                         app:layout_constraintBottom_toBottomOf="@+id/txtPrecoVisualizacao"
                         app:layout_constraintStart_toEndOf="@+id/txtPrecoVisualizacao"
                         app:layout_constraintTop_toTopOf="@+id/txtPrecoVisualizacao" />
@@ -96,7 +99,7 @@
                         android:layout_height="wrap_content"
                         android:paddingStart="4dp"
                         android:text="19,99"
-                        android:textColor="@color/vermelho"
+                        android:textColor="#1BAB16"
                         android:textSize="16sp"
                         android:textStyle="bold"
                         app:layout_constraintStart_toStartOf="parent"

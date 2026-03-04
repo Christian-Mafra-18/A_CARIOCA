@@ -3,9 +3,11 @@ package com.boss.analyticsacademy.fragments;
 import static android.view.View.VISIBLE;
 
 import android.animation.ValueAnimator;
+import android.app.Activity;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.os.Build;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.Html;
@@ -15,6 +17,8 @@ import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
 import android.widget.EditText;
 import android.widget.GridLayout;
 import android.widget.ImageView;
@@ -81,8 +85,8 @@ public class ViewPagerPeriodicTableFragment extends Fragment {
         prepararGridDireita(context);
         prepararGridSuperior(context);
         organizarElementos(context);
-        escolherFalaDoCientista();
         prepararResultadosDeBusca(context);
+        preparaNavegationBatEStatusBar();
 
         return view;
     }
@@ -141,24 +145,6 @@ public class ViewPagerPeriodicTableFragment extends Fragment {
         }
 
         adapterRespostaCientisa.notifyDataSetChanged();
-    }
-
-    private void mostrarFalaDoCientista() {
-        if (textViewFalaCientista.getVisibility() == View.GONE) {
-            textViewFalaCientista.setAlpha(0f);
-            textViewFalaCientista.setVisibility(VISIBLE);
-            txtFechar.setVisibility(VISIBLE);
-
-            escolherFalaDoCientista(); // troca a fala
-            textViewFalaCientista.animate().alpha(1f).setDuration(300).start();
-        }
-    }
-
-    private void escolherFalaDoCientista() {
-        // Função simples pra escolher uma fala aleatória para oa cientista
-        falasCientista = carregarFalasDoTXT();
-        Random random = new Random();
-        textViewFalaCientista.setText(falasCientista.get(random.nextInt(falasCientista.size())));
     }
 
     private void organizarElementos(Context context) {
@@ -242,28 +228,7 @@ public class ViewPagerPeriodicTableFragment extends Fragment {
     }
 
     private void inicializacao(View view) {
-        textViewFalaCientista = view.findViewById(R.id.textViewFalaCientista);
         cardAzul = view.findViewById(R.id.cardAzul);
-
-        imageFritz = view.findViewById(R.id.imageFritz);
-        imageFritz.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                mostrarFalaDoCientista();
-            }
-        });
-
-        txtFechar = view.findViewById(R.id.txtFechar);
-        txtFechar.setOnClickListener(v -> {
-            txtFechar.setVisibility(View.GONE);
-            textViewFalaCientista.animate()
-                    .alpha(0f)
-                    .setDuration(300)
-                    .withEndAction(() -> {
-                        textViewFalaCientista.setVisibility(View.GONE);
-                    })
-                    .start();
-        });
 
         txtFechar2 = view.findViewById(R.id.txtFechar2);
         cardviewRespostas = view.findViewById(R.id.cardviewRespostas);
@@ -319,31 +284,6 @@ public class ViewPagerPeriodicTableFragment extends Fragment {
             e.printStackTrace();
         }
         return elementoModels;
-    }
-    private List<String> carregarFalasDoTXT() {
-        List<String> falas = new ArrayList<>();
-
-        try {
-            // Abre o arquivo "falas_cientista.txt" na pasta assets
-            InputStream is = context.getAssets().open("falas_cientista.txt");
-            BufferedReader reader = new BufferedReader(new InputStreamReader(is, "UTF-8"));
-
-            String linha;
-            while ((linha = reader.readLine()) != null) {
-                // Ignora linhas em branco
-                if (!linha.trim().isEmpty()) {
-                    falas.add(linha.trim());
-                }
-            }
-
-            reader.close();
-            is.close();
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-        return falas;
     }
 
     private void adicionarElementoNoGrid(ElementoModel elementoModel) {
@@ -684,5 +624,31 @@ public class ViewPagerPeriodicTableFragment extends Fragment {
             }
         }
         return str;
+    }
+
+    private void preparaNavegationBatEStatusBar(){
+        // Configuração da barra de status
+        if (Build.VERSION.SDK_INT >= 19 && Build.VERSION.SDK_INT < 21) {
+            setWindowsFlag(getActivity(), WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS, true);
+        }
+        if (Build.VERSION.SDK_INT >= 19) {
+            getActivity().getWindow().getDecorView().setSystemUiVisibility(
+                    View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
+        }
+        if (Build.VERSION.SDK_INT >= 21) {
+            setWindowsFlag(getActivity(), WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS, false);
+            getActivity().getWindow().setStatusBarColor(Color.TRANSPARENT);
+        }
+    }
+
+    private static void setWindowsFlag(Activity activity, final int Bits, Boolean on) {
+        Window win = activity.getWindow();
+        WindowManager.LayoutParams winParms = win.getAttributes();
+        if(on){
+            winParms.flags |= Bits;
+        }else{
+            winParms.flags &= ~Bits;
+        }
+        win.setAttributes(winParms);
     }
 }

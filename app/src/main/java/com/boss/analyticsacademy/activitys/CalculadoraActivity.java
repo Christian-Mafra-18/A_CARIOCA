@@ -339,5 +339,8 @@ public class CalculadoraActivity extends AppCompatActivity implements View.OnCli
     }
     private void configuracao_navegationbar_statusbar() {
         getWindow().setNavigationBarColor(ContextCompat.getColor(this, com.google.android.material.R.color.material_dynamic_primary10));
+        getWindow().setStatusBarColor(
+                ContextCompat.getColor(this, R.color.azul_escuro)
+        );
     }
 }

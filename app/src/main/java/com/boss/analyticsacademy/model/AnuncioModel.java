@@ -24,14 +24,12 @@ public class AnuncioModel implements Serializable {
     private long valor_antigo;
     private int vendidos;
     private String marca;
-    private int imagen;
     private String sku;
     private double peso;
     private Dimensoes dimensoes;
     private boolean ativo;
     private String dataCriacao;
     private String dataAtualizacao;
-    private List<String> nomesFotos;
 
     // Construtor vazio (necessário para Firebase)
     public AnuncioModel() {
@@ -146,18 +144,6 @@ public class AnuncioModel implements Serializable {
         this.fotos = fotos;
     }
 
-    public int getImagen() {
-        return imagen;
-    }
-    public void setImagen(int imagen) {
-        this.imagen = imagen;
-    }
-    public List<String> getNomesFotos() {
-        return nomesFotos;
-    }
-    public void setNomesFotos(List<String> nomesFotos) {
-        this.nomesFotos = nomesFotos;
-    }
     public String getIdAnuncio() {
         return idAnuncio;
     }

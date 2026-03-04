@@ -21,7 +21,6 @@ public class FragmentsActivity extends AppCompatActivity {
     private QuemSomosFragment quemSomosFragment;
     private ViewPagerExperimentosFragment viewPagerExperimentosFragment;
     private FluxogramaInterativoFragment fluxogramaInterativoFragment;
-    private EmbreveFragment embreveFragment;
     private MeusAnunciosFragment meusAnunciosFragment;
 
     @Override
@@ -77,10 +76,9 @@ public class FragmentsActivity extends AppCompatActivity {
             quemSomosFragment = new QuemSomosFragment();
             transaction.replace(R.id.frameConteudo2, quemSomosFragment);
         } else if (numero == 8) {
-            getWindow().setNavigationBarColor(ContextCompat.getColor(getApplicationContext(), R.color.cor_tema_escuro));
-            getWindow().setStatusBarColor(ContextCompat.getColor(getApplicationContext(), R.color.transparente));
-            embreveFragment = new EmbreveFragment();
-            transaction.replace(R.id.frameConteudo2, embreveFragment);
+            /**
+             *
+             */
         } else if (numero == 9) {
              getWindow().setNavigationBarColor(ContextCompat.getColor(getApplicationContext(), R.color.gray));
             getWindow().setStatusBarColor(ContextCompat.getColor(getApplicationContext(), R.color.transparente));

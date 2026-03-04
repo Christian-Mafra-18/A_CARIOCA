@@ -53,6 +53,7 @@ dependencies {
     implementation libs.navigation.ui
     implementation libs.legacy.support.v4
     implementation libs.gridlayout
+    implementation libs.androidx.constraintlayout
     annotationProcessor 'com.github.bumptech.glide:compiler:4.16.0'
 
     // Picasso (OK manter junto com Glide)

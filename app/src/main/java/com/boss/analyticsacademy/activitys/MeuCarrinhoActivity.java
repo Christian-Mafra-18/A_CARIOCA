@@ -66,10 +66,6 @@ import okhttp3.Callback;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 
-
-
-
-
 public class MeuCarrinhoActivity extends AppCompatActivity {
 
     private ImageView imgPaymentMethod;

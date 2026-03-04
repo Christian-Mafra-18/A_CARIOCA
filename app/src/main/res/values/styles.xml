@@ -124,13 +124,22 @@
         <item name="android:gravity">center</item>
     </style>
 
-    <style name="BtnNum" parent="BtnBase">
-        <item name="backgroundTint">#232323</item>
+    <style name="BtnNumTop" parent="BtnBaseTop">
+        <item name="backgroundTint">#525252</item>
         <item name="android:textColor">#FFFFFF</item>
     </style>
 
+    <style name="BtnNum" parent="BtnBase">
+        <item name="backgroundTint">#525252</item>
+        <item name="android:textColor">#FFFFFF</item>
+    </style>
+
+
+    <!-- <item name="backgroundTint">#232323</item> -->
+
+
     <style name="BtnOp" parent="BtnBase">
-        <item name="backgroundTint">#494949</item>
+        <item name="backgroundTint">#2A2A2A</item>
         <item name="android:textColor">#FFFFFF</item>
     </style>
 

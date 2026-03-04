@@ -214,7 +214,7 @@
                 app:layout_constraintTop_toBottomOf="@+id/spinner_categoria">
 
                 <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/editNome"
+                    android:id="@+id/editTituloBanner"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="#F6F6F6"

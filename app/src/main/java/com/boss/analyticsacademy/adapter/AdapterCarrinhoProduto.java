@@ -93,7 +93,7 @@ public class AdapterCarrinhoProduto extends RecyclerView.Adapter<AdapterCarrinho
         holder.checkBox.setChecked(anuncio.getCheckedCarrinho());
         Glide.with(holder.itemView.getContext())
                 .load(anuncio.getUrlImage())
-                .placeholder(R.drawable.image5)
+                .placeholder(R.drawable.stand_image)
                 .into(holder.imagem);
 
         holder.imagem.setOnClickListener(new View.OnClickListener() {

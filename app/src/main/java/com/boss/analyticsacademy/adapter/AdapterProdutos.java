@@ -82,11 +82,11 @@ public class AdapterProdutos extends RecyclerView.Adapter<AdapterProdutos.MyView
         if (urlFotos != null && !urlFotos.isEmpty()) {
             Picasso.get()
                     .load(urlFotos.get(0))
-                    .placeholder(R.drawable.imagem_erro)
-                    .error(R.drawable.imagem_erro)
+                    .placeholder(R.drawable.stand_image)
+                    .error(R.drawable.stand_image)
                     .into(holder.imagemProduto);
         } else {
-            holder.imagemProduto.setImageResource(R.drawable.imagem_erro);
+            holder.imagemProduto.setImageResource(R.drawable.stand_image);
         }
 
         holder.cardViewProduto.setOnClickListener(v -> {

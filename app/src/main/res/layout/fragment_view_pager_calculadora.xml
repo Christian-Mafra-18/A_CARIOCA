@@ -6,14 +6,14 @@
     android:layout_height="match_parent"
     android:background="@color/material_dynamic_primary10"
     android:orientation="vertical"
-    android:paddingTop="64dp">
+    android:fitsSystemWindows="true">
 
     <!-- DISPLAY -->
     <androidx.cardview.widget.CardView
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
         app:cardBackgroundColor="@color/material_dynamic_primary10"
-        app:cardCornerRadius="12dp"
+        app:cardCornerRadius="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="1.0"
@@ -23,14 +23,21 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/teal_700">
+            android:background="@color/azul_escuro">
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline33"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent=".25" />
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardView36"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_marginStart="8dp"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="8dp"
                 android:layout_marginEnd="8dp"
                 android:layout_marginBottom="16dp"
                 app:cardBackgroundColor="#1E1E1E"
@@ -59,7 +66,7 @@
                         android:textColor="@color/gray"
                         android:textSize="10sp"
                         app:layout_constraintStart_toEndOf="@+id/textView123"
-                        app:layout_constraintTop_toTopOf="parent" />
+                        app:layout_constraintTop_toTopOf="@+id/textView123" />
 
                     <TextView
                         android:id="@+id/txtDisplayResultados"
@@ -150,6 +157,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="32dp"
+                        android:layout_marginTop="2dp"
                         android:text="Norm"
                         android:textColor="@color/gray"
                         android:textSize="10sp"
@@ -216,12 +224,12 @@
                 app:cardCornerRadius="12dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent">
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/guideline33">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:paddingTop="6dp">
+                    android:layout_height="match_parent">
 
                     <GridLayout
                         android:id="@+id/gridLayout_direito"
@@ -229,7 +237,6 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="2dp"
                         android:layout_marginEnd="2dp"
-                        android:layout_marginBottom="8dp"
                         android:alignmentMode="alignBounds"
                         android:columnCount="5"
                         android:foregroundGravity="center"
@@ -237,7 +244,9 @@
                         android:useDefaultMargins="true"
                         app:layout_constraintBottom_toTopOf="@+id/gridLayout"
                         app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent">
+                        app:layout_constraintHorizontal_bias="0.5"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent">
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btn_clear"
@@ -404,43 +413,43 @@
                         android:useDefaultMargins="true"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent">
+                        app:layout_constraintHorizontal_bias="0.5"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/gridLayout_direito">
 
                         <!-- LINHA 1 - CIENTÍFICAS -->
 
                         <!-- LINHA 2 -->
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btn7"
-                            style="@style/BtnNum"
+                            style="@style/BtnNumTop"
                             android:text="7"
                             android:textSize="20sp" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btn8"
-                            style="@style/BtnNum"
+                            style="@style/BtnNumTop"
                             android:text="8"
                             android:textSize="20sp"
                             app:strokeColor="#C3BDBD" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btn9"
-                            style="@style/BtnNum"
+                            style="@style/BtnNumTop"
                             android:text="9"
                             android:textSize="20sp" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnDel"
-                            style="@style/BtnOp"
+                            style="@style/BtnModeCinza"
                             android:text="DEL"
-                            android:textColor="#6D0404"
                             android:textSize="16sp" />
 
                         <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btnAc"
-                            style="@style/BtnOp"
-                            android:text="AC"
-                            android:textColor="#6D0404"
-                            android:textSize="16sp" />
+                            android:id="@+id/btnHistory"
+                            style="@style/BtnModeCinza"
+                            android:text="HIST"
+                            android:textSize="16sp"/>
 
                         <!-- LINHA 3 -->
                         <com.google.android.material.button.MaterialButton
@@ -542,15 +551,5 @@
 
 
     </androidx.cardview.widget.CardView>
-
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guideline33"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="411dp"
-        android:orientation="horizontal"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintGuide_end="630dp"
-        app:layout_constraintStart_toStartOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

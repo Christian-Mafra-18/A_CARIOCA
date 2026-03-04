@@ -27,10 +27,10 @@ public class PrincipalActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        configurandoStatusBarENavigationBar();
         setContentView(R.layout.activity_principal);
 
         inicializacao();
-        configurandoStatusBarENavigationBar();
         configurandoNavegacao();
 
     }
@@ -46,6 +46,7 @@ public class PrincipalActivity extends AppCompatActivity {
         // Configura a Toolbar como a ActionBar
         setSupportActionBar(toolbar);
     }
+
     private static void setWindowsFlag(Activity activity, final int Bits, boolean on) {
         Window win = activity.getWindow();
         WindowManager.LayoutParams winParms = win.getAttributes();

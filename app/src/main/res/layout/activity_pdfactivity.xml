@@ -1,42 +1,86 @@
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#111111">
 
+    <!-- PDF -->
     <com.github.chrisbanes.photoview.PhotoView
         android:id="@+id/pdf_image"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:contentDescription="PDF page"
-        android:scaleType="fitCenter" />
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="fitCenter"
+        android:contentDescription="Página do PDF"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottom_bar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
+    <!-- Indicador de página -->
     <TextView
         android:id="@+id/page_indicator"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="16dp"
-        android:background="#66000000"
-        android:padding="8dp"
-        android:text="Página"
+        android:text="1 / 10"
         android:textColor="#FFFFFF"
-        android:textSize="14sp" />
-
-    <EditText
-        android:id="@+id/page_input"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:layout_centerHorizontal="true"
-        android:layout_marginBottom="16dp"
-        android:background="#66000000"
-        android:hint="Ir para página"
-        android:inputType="number"
-        android:gravity="center"
-        android:textColor="#FFFFFF"
-        android:padding="8dp"
         android:textSize="14sp"
-        android:maxLines="1" />
-</RelativeLayout>
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="6dp"
+        android:background="@drawable/bg_page_indicator"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_margin="16dp" />
 
+    <!-- Barra inferior -->
+    <LinearLayout
+        android:id="@+id/bottom_bar"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:background="#1C1C1C"
+        android:paddingHorizontal="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <Button
+            android:id="@+id/btn_prev"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:backgroundTint="#2E2E2E"
+            android:text="Anterior"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF" />
+
+        <EditText
+            android:id="@+id/page_input"
+            android:layout_width="64dp"
+            android:layout_height="48dp"
+            android:layout_marginHorizontal="12dp"
+            android:background="@drawable/bg_page_input"
+            android:gravity="center"
+            android:hint="Pg"
+            android:inputType="number"
+            android:maxLines="1"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#AAAAAA"
+            android:textSize="14sp"
+            android:textCursorDrawable="@drawable/cursor_customizado"
+            />
+
+        <Button
+            android:id="@+id/btn_next"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:backgroundTint="#2E2E2E"
+            android:text="Próxima"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
