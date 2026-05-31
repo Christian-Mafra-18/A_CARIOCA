@@ -8,25 +8,40 @@ import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.ValueEventListener;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.io.Serializable;
+import java.util.List;
 
-public class UsuarioModel {
+public class UsuarioModel implements Serializable {
+    // 1. Identificação do Usuário
     private String idUsuario;
+
+
+    // 2. Informações Básicas
     private String nome;
     private String email;
-    private String senha;
-    private String telefone;
-    private DatabaseReference usuarioRef;
-    private String endereco_padrao;
-    private Boolean adm;
+    private List<String> fotos;
+    private int imagen;
+    private String foto;
 
-    public UsuarioModel(String nome, String email, String senha, String telefone, Boolean adm) {
+    private String telefone;
+
+    // 4. Endereço
+    private String enderecoPadrao;
+
+    // 5. Permissões
+    private boolean isAdmin;
+
+    // 6. Mídia
+    private String fotoUrl;
+
+    // 7. Referência (Banco de Dados)
+    private DatabaseReference usuarioRef;
+
+    public UsuarioModel(String nome, String email, String telefone, Boolean adm) {
         this.nome = nome;
         this.email = email;
-        this.senha = senha;
         this.telefone = telefone;
-        this.adm = adm;
+        this.isAdmin = adm;
     }
 
     public UsuarioModel(String idUsuario){
@@ -87,6 +102,28 @@ public class UsuarioModel {
                 });
     }
 
+    public void seguirLoja(String vendedorId) {
+        if (usuarioRef == null) return;
+
+        usuarioRef.child("seguindo")
+                .child(vendedorId)
+                .setValue(true);
+    }
+    public void deixarDeSeguirLoja(String vendedorId) {
+        if (usuarioRef == null) return;
+
+        usuarioRef.child("seguindo")
+                .child(vendedorId)
+                .removeValue();
+    }
+    public void estaSeguindo(String vendedorId, ValueEventListener listener) {
+        if (usuarioRef == null) return;
+
+        usuarioRef.child("seguindo")
+                .child(vendedorId)
+                .addListenerForSingleValueEvent(listener);
+    }
+
     public String getTelefone(){
             return this.telefone;
     }
@@ -117,29 +154,62 @@ public class UsuarioModel {
     public void setEmail(String email) {
         this.email = email;
     }
-
-    //@Exclude
-    public String getSenha() {
-        return senha;
+    public String getEnderecoPadrao() {
+        return enderecoPadrao;
+    }
+    public void setEnderecoPadrao(String enderecoPadrao) {
+        this.enderecoPadrao = enderecoPadrao;
+    }
+    public Boolean getIsAdmin() {
+        return isAdmin;
+    }
+    public void setIsAdmin(Boolean isAdmin) {
+        this.isAdmin = isAdmin;
+    }
+    public String getFotoUrl() {
+        return fotoUrl;
+    }
+    public void setFotoUrl(String fotoUrl) {
+        this.fotoUrl = fotoUrl;
     }
 
-    public void setSenha(String senha) {
-        this.senha = senha;
+    public boolean isAdmin() {
+        return isAdmin;
     }
 
-    public String getEndereco_padrao() {
-        return endereco_padrao;
+    public void setAdmin(boolean admin) {
+        isAdmin = admin;
     }
 
-    public void setEndereco_padrao(String endereco_padrao) {
-        this.endereco_padrao = endereco_padrao;
+    public DatabaseReference getUsuarioRef() {
+        return usuarioRef;
     }
 
-    public Boolean getAdm() {
-        return adm;
+    public void setUsuarioRef(DatabaseReference usuarioRef) {
+        this.usuarioRef = usuarioRef;
     }
 
-    public void setAdm(Boolean adm) {
-        this.adm = adm;
+    public List<String> getFotos() {
+        return fotos;
+    }
+
+    public void setFotos(List<String> fotos) {
+        this.fotos = fotos;
+    }
+
+    public int getImagen() {
+        return imagen;
+    }
+
+    public void setImagen(int imagen) {
+        this.imagen = imagen;
+    }
+
+    public String getFoto() {
+        return foto;
+    }
+
+    public void setFoto(String foto) {
+        this.foto = foto;
     }
 }

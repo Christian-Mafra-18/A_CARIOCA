@@ -18,6 +18,17 @@ public class CategoriaModel {
         setIdCategoria(categoriaRef.push().getKey());
     }
 
+    // Construtor para criar uma nova categoria com um ID gerado
+    public CategoriaModel(String image, String titulo, Boolean ativo, List<String> fotos) {
+        DatabaseReference categoriaRef = ConfiguracaoFirebase.getFirebaseDatabase()
+                .child("minhas_categorias");
+        this.idCategoria = categoriaRef.push().getKey();
+        this.image = image;
+        this.titulo = titulo;
+        this.ativo = ativo;
+        this.fotos = fotos;
+    }
+
     public void salvar(){
         String idUsuario = ConfiguracaoFirebase.getIdUsuario();
         DatabaseReference categoriaRef = ConfiguracaoFirebase.getFirebaseDatabase()

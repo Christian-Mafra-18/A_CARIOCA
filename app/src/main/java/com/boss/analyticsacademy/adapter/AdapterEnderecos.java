@@ -26,20 +26,28 @@ public class AdapterEnderecos extends RecyclerView.Adapter<AdapterEnderecos.Cart
 
     private final List<EnderecoModel> adressList;
     private final OnEnderecoSelecionadoListener listener;
-
+    private final OnEditarEnderecoListener editarListener;
     public interface OnEnderecoSelecionadoListener {
         void onEnderecoSelecionado(EnderecoModel endereco);
     }
 
-    public AdapterEnderecos(List<EnderecoModel> adressList, OnEnderecoSelecionadoListener listener) {
+    public interface OnEditarEnderecoListener {
+        void onEditarEndereco(EnderecoModel endereco);
+    }
+
+    public AdapterEnderecos(
+            List<EnderecoModel> adressList,
+            OnEnderecoSelecionadoListener listener,
+            OnEditarEnderecoListener editarListener) {
+
         this.adressList = adressList;
         this.listener = listener;
+        this.editarListener = editarListener;
     }
 
     static class CartViewHolder extends RecyclerView.ViewHolder {
-        TextView txtRemetente, txtNumeroRemetente, txtEnderecoAdapter, txtEditar;
+        TextView txtRemetente, txtNumeroRemetente, txtEnderecoAdapter, txtEditar, txtInformAdress;
         ConstraintLayout constraintLayoutPadrao, panel_endereco_adapter;
-
         public CartViewHolder(View itemView) {
             super(itemView);
             constraintLayoutPadrao = itemView.findViewById(R.id.constraintLayoutPadrao);
@@ -48,6 +56,7 @@ public class AdapterEnderecos extends RecyclerView.Adapter<AdapterEnderecos.Cart
             txtNumeroRemetente = itemView.findViewById(R.id.txtNumeroRemetente);
             txtEnderecoAdapter = itemView.findViewById(R.id.txtEnderecoAdapter);
             txtEditar = itemView.findViewById(R.id.txtEditar);
+            txtInformAdress = itemView.findViewById(R.id.txtInformAdress);
         }
     }
 
@@ -86,6 +95,11 @@ public class AdapterEnderecos extends RecyclerView.Adapter<AdapterEnderecos.Cart
 
             notifyDataSetChanged(); // simples e seguro
             listener.onEnderecoSelecionado(adressList.get(adapterPosition));
+        });
+
+        //Modo edição
+        holder.txtEditar.setOnClickListener(v -> {
+            editarListener.onEditarEndereco(endereco);
         });
 
         // ESTADO VISUAL

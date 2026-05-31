@@ -3,15 +3,19 @@ package com.boss.analyticsacademy.model;
 import com.boss.analyticsacademy.configFirebase.ConfiguracaoFirebase;
 import com.google.firebase.database.DatabaseReference;
 
+import java.io.Serializable;
 import java.util.List;
 
-public class BannerModel {
+public class BannerModel implements Serializable {
 
     private String idBanner;
-    private String image;
     private String titulo;
-    private String description;
+    private String image;
     private List<String> fotos;
+    private boolean ativo;
+    private int order;
+    private long dataInicio;
+    private long dataFim;
 
     public BannerModel() {
         DatabaseReference bannerRef = ConfiguracaoFirebase.getFirebaseDatabase()
@@ -20,24 +24,35 @@ public class BannerModel {
     }
 
     public void salvar(){
-        String idUsuario = ConfiguracaoFirebase.getIdUsuario();
-        DatabaseReference bannerRef = ConfiguracaoFirebase.getFirebaseDatabase()
-                .child("meus_banners");
 
-        bannerRef.child(idUsuario)
+        String idUsuario = ConfiguracaoFirebase.getIdUsuario();
+
+        DatabaseReference db = ConfiguracaoFirebase.getFirebaseDatabase();
+
+        db.child("meus_banners")
+                .child(idUsuario)
                 .child(getIdBanner())
                 .setValue(this);
 
-        salvarPublico();
-    }
-    public void salvarPublico(){
-
-        DatabaseReference bannerRef = ConfiguracaoFirebase.getFirebaseDatabase()
-                .child("banners");
-
-        bannerRef.child(getIdBanner())
+        db.child("banners")
+                .child(getIdBanner())
                 .setValue(this);
+
+        if (isAtivo()) {
+
+            db.child("banners_publicos")
+                    .child(getIdBanner())
+                    .setValue(true);
+
+        } else {
+
+            db.child("banners_publicos")
+                    .child(getIdBanner())
+                    .removeValue();
+
+        }
     }
+
 
     public List<String> getFotos() {return fotos;}
 
@@ -45,13 +60,8 @@ public class BannerModel {
         this.fotos = fotos;
     }
 
-    public String getImage() {
-        return image;
-    }
-
-    public void setImage(String image) {
-        this.image = image;
-    }
+    public int getOrder() {return order;}
+    public void setOrder(int order) {this.order = order;}
 
     public String getIdBanner() {
         return idBanner;
@@ -69,12 +79,35 @@ public class BannerModel {
         this.titulo = titulo;
     }
 
-    public String getDescription() {
-        return description;
+    public String getImage() {
+        return image;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
+    public void setImage(String image) {
+        this.image = image;
+    }
+
+    public Boolean isAtivo() {
+        return ativo;
+    }
+    public void setAtivo(boolean ativo) {
+        this.ativo = ativo;
+    }
+
+    public long getDataInicio() {
+        return dataInicio;
+    }
+
+    public void setDataInicio(long dataInicio) {
+        this.dataInicio = dataInicio;
+    }
+
+    public long getDataFim() {
+        return dataFim;
+    }
+
+    public void setDataFim(long dataFim) {
+        this.dataFim = dataFim;
     }
 
     // resto igual

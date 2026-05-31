@@ -9,25 +9,49 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 public class AnuncioModel implements Serializable {
-    private int avaliacao;
+    // 1. Identificação do Produto
+    private String idVendedor;
     private String idAnuncio;
-    private String estado;
-    private String categoria;
-    private String titulo;
-    private String valorString;
-    private long valorCentavos;    // Ex: 125000
-    private String telefone;
-    private String descricao;
-    private List<String> fotos;
-    private int estoque;
-    private int descontoPercentual;
-    private long valor_antigo;
-    private int vendidos;
-    private String marca;
     private String sku;
+
+    // 2. Informações Básicas
+    private String titulo;
+    private String descricao;
+    private String categoria;
+    private String marca;
+    private String estado;
+
+    // 3. Preço e Comercial
+    private long valorCentavos;
+    private String valorString;
+    private long valorCentavosAntigo;
+    private String valorStringAntigo;
+    private int descontoPercentual;
+
+    private List<String> cupons;
+
+    // 4. Estoque e Vendas
+    private int estoque;
+    private int vendidos;
+
+    // 5. Avaliação
+    private Double avaliacao;
+
+    // 6. Mídia (Imagens)
+    private List<String> fotos;
+    private int imagen;
+
+    // 7. Logística
     private double peso;
     private Dimensoes dimensoes;
+
+    // 8. Contato
+    private String telefone;
+
+    // 9. Status
     private boolean ativo;
+
+    // 10. Datas
     private String dataCriacao;
     private String dataAtualizacao;
 
@@ -39,55 +63,83 @@ public class AnuncioModel implements Serializable {
     }
 
     public void salvar(){
+
+        // Salvar meus_anuncios
         String idUsuario = ConfiguracaoFirebase.getIdUsuario();
         DatabaseReference anuncioRef = ConfiguracaoFirebase.getFirebaseDatabase()
                 .child("meus_anuncios");
+
+        setIdVendedor(idUsuario);
 
         anuncioRef.child(idUsuario)
                 .child(getIdAnuncio())
                 .setValue(this);
 
+        //Salvar Publico
         salvarPublico();
+
+        //Indicies
+        salvarIndicePorVendedor();
+        salvarIndicePorCategoria();
+    }
+
+    private void salvarIndicePorCategoria() {
+
+        if (getIdVendedor() == null || getCategoria() == null || getIdAnuncio() == null) return;
+
+        DatabaseReference ref = ConfiguracaoFirebase.getFirebaseDatabase()
+                .child("indice_anuncios_por_vendedor_categoria")
+                .child(getIdVendedor())
+                .child(getCategoria())
+                .child(getIdAnuncio());
+
+        ref.setValue(true);
+    }
+
+    private void salvarIndicePorVendedor() {
+
+        if (getIdVendedor() == null || getIdAnuncio() == null) return;
+
+        DatabaseReference ref = ConfiguracaoFirebase.getFirebaseDatabase()
+                .child("indice_anuncios_por_vendedor")
+                .child(getIdVendedor())
+                .child(getIdAnuncio());
+
+        ref.setValue(true);
     }
 
     public void salvarPublico(){
 
-        DatabaseReference anuncioRef = ConfiguracaoFirebase.getFirebaseDatabase()
-                .child("anuncios");
+        DatabaseReference db = ConfiguracaoFirebase.getFirebaseDatabase();
 
-        anuncioRef.child(getEstado())
+        // 🔹 Estrutura principal (para listagens por categoria)
+        db.child("anuncios")
+                .child(getEstado())
                 .child(getCategoria())
+                .child(getIdAnuncio())
+                .setValue(this);
+
+        // 🔹 Estrutura otimizada (lookup direto por ID)
+        db.child("anuncios_detalhe")
                 .child(getIdAnuncio())
                 .setValue(this);
     }
 
-//    public List<StorageReference> getUrlsImagensStorage() {
-//        // Se não houver ID do anúncio ou nomes de fotos, retorna uma lista vazia.
-//        if (idAnuncio == null || idAnuncio.isEmpty() || nomesFotos == null || nomesFotos.isEmpty()) {
-//            return new ArrayList<>();
-//        }
-//
-//        List<StorageReference> urlsCompletas = new ArrayList<>();
-//        StorageReference storageRef = FirebaseStorage.getInstance().getReference();
-//
-//        for (String nomeFoto : nomesFotos) {
-//            StorageReference caminhoCompleto = storageRef.child("imagens")
-//                    .child("anuncios")
-//                    .child(idAnuncio)
-//                    .child(nomeFoto);
-//            urlsCompletas.add(caminhoCompleto);
-//        }
-//
-//        return urlsCompletas;
-//    }
 
-
-    public int getAvaliacao() {
-        return avaliacao;
+    public String getIdVendedor() {
+        return idVendedor;
     }
 
-    public void setAvaliacao(int avaliacao) {
-        this.avaliacao = avaliacao;
+    public void setIdVendedor(String idVendedor) {
+        this.idVendedor = idVendedor;
+    }
+
+    public int getImagen() {
+        return imagen;
+    }
+
+    public void setImagen(int imagen) {
+        this.imagen = imagen;
     }
 
     public void setValorString(String valorString) {
@@ -96,6 +148,14 @@ public class AnuncioModel implements Serializable {
 
     public long getValorCentavos() {
         return valorCentavos;
+    }
+
+    public Double getAvaliacao() {
+        return avaliacao;
+    }
+
+    public void setAvaliacao(Double avaliacao) {
+        this.avaliacao = avaliacao;
     }
 
     public void setValorCentavos(long valorCentavos) {
@@ -110,9 +170,9 @@ public class AnuncioModel implements Serializable {
 
     public void setDescontoPercentual(int descontoPercentual) {this.descontoPercentual = descontoPercentual;}
 
-    public long getValor_antigo() {return valor_antigo;}
+    public long getValorCentavosAntigo() {return valorCentavosAntigo;}
 
-    public void setValor_antigo(long valor_antigo) {this.valor_antigo = valor_antigo;}
+    public void setValorCentavosAntigo(long valorCentavosAntigo) {this.valorCentavosAntigo = valorCentavosAntigo;}
 
     public String getTelefone() {
         return telefone;
@@ -180,31 +240,39 @@ public class AnuncioModel implements Serializable {
         return valorString;
     }
 
-    // 🔥 SET VALOR (CORRETO E SEGURO)
     public void setValor(String valorFormatado, long novoValorCentavos) {
 
-        long valorAntigo = this.valorCentavos;
+        //Novo valor Antigo
+        setValorCentavosAntigo(this.valorCentavos);
+        setValorStringAntigo(this.valorString);
 
         // Atualiza valores
         this.valorCentavos = novoValorCentavos;
         this.valorString = valorFormatado;
 
         // 🔹 Calcula desconto
-        if (valorAntigo > 0 && novoValorCentavos < valorAntigo) {
+        if (getValorCentavosAntigo() > 0 && novoValorCentavos < getValorCentavosAntigo()) {
 
             double percentual =
-                    ((double) (valorAntigo - novoValorCentavos) / valorAntigo) * 100;
+                    ((double) (getValorCentavosAntigo() - novoValorCentavos) / getValorCentavosAntigo()) * 100;
 
             this.descontoPercentual = (int) Math.round(percentual);
-            this.valor_antigo = valorAntigo;
+            this.valorCentavosAntigo = getValorCentavosAntigo();
 
         } else {
             this.descontoPercentual = 0;
-            this.valor_antigo = 0;
+            this.valorCentavosAntigo = 0;
         }
     }
 
 
+    public List<String> getCupons() {
+        return cupons;
+    }
+
+    public void setCupons(List<String> cupons) {
+        this.cupons = cupons;
+    }
 
     public int getEstoque() {
         return estoque;
@@ -286,6 +354,15 @@ public class AnuncioModel implements Serializable {
     public void setDataAtualizacao(String dataAtualizacao) {
         this.dataAtualizacao = dataAtualizacao;
     }
+
+    public String getValorStringAntigo() {
+        return valorStringAntigo;
+    }
+
+    public void setValorStringAntigo(String valorStringAntigo) {
+        this.valorStringAntigo = valorStringAntigo;
+    }
+
     public static class Dimensoes {
         private double largura;
         private double altura;
@@ -331,6 +408,7 @@ public class AnuncioModel implements Serializable {
             this.altura = altura;
         }
 
+
         public double getProfundidade() {
             return profundidade;
         }
@@ -338,5 +416,7 @@ public class AnuncioModel implements Serializable {
         public void setProfundidade(double profundidade) {
             this.profundidade = profundidade;
         }
+
+
     }
 }

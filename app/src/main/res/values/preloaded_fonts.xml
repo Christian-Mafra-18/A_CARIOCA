@@ -2,10 +2,18 @@
 <resources>
     <array name="preloaded_fonts" translatable="false">
         <item>@font/alexandria_medium</item>
+        <item>@font/averia_sans_libre</item>
         <item>@font/coming_soon</item>
+        <item>@font/comme_medium</item>
         <item>@font/copse</item>
+        <item>@font/inter</item>
         <item>@font/lemon</item>
         <item>@font/luckiest_guy</item>
+        <item>@font/roboto_flex</item>
+        <item>@font/roboto_light</item>
+        <item>@font/roboto_medium</item>
+        <item>@font/roboto_thin</item>
+        <item>@font/spline_sans_medium</item>
         <item>@font/viga</item>
     </array>
 </resources>

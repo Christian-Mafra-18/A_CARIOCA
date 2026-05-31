@@ -49,7 +49,6 @@ public class LoginFragment extends Fragment {
                     if(!senha.isEmpty()){
                         usuarioModel = new UsuarioModel();
                         usuarioModel.setEmail(email);
-                        usuarioModel.setSenha(senha);
                         //validarLogin(usuario);
                         abrirTelaPrincipal();
                     }else{
@@ -77,13 +76,13 @@ public class LoginFragment extends Fragment {
         buttonEntrar = view.findViewById(R.id.buttonEntrar);
         buttonCadastrar = view.findViewById(R.id.buttonCadastrar);
         txtEmail = view.findViewById(R.id.txtEmail);
-        txtSenha = view.findViewById(R.id.txtSenha);
+        txtSenha = view.findViewById(R.id.txtSenhaAcessar);
     }
 
 
     public void validarLogin(UsuarioModel usuario){
         auth = ConfiguracaoFirebase.getFirebaseAutentificacao();
-        auth.signInWithEmailAndPassword(usuario.getEmail(),usuario.getSenha()).addOnCompleteListener(getActivity(), new OnCompleteListener<AuthResult>() {
+        auth.signInWithEmailAndPassword(usuario.getEmail(),txtSenha.getText().toString()).addOnCompleteListener(getActivity(), new OnCompleteListener<AuthResult>() {
             @Override
             public void onComplete(@NonNull Task<AuthResult> task) {
                 if (task.isSuccessful()){

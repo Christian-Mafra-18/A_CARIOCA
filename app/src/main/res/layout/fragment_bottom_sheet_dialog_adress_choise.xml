@@ -14,7 +14,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:text="Seu endereço"
+        android:text="Endereço para entrega"
         android:textColor="@color/azul_escuro"
         android:textSize="16sp"
         android:textStyle="bold"
@@ -195,14 +195,14 @@
         android:layout_width="wrap_content"
         android:layout_height="48dp"
         android:checked="true"
+        android:enabled="false"
         android:text="Salvar como endereço padrão"
         android:textColor="@color/azul_escuro"
         android:textSize="15sp"
+        android:thumbTint="@color/azul_intenso_medio"
+        android:trackTint="@color/azul"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/divider23"
-        app:thumbTint="@color/azul_escuro"
-        app:trackTint="@color/azul" />
-
+        app:layout_constraintTop_toBottomOf="@+id/divider23"/>
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnSalvarEndereco"

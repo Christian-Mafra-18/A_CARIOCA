@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Pressionado -->
+    <item android:state_pressed="true" android:color="@color/cinza_claro"/>
+    <item android:state_checked="true" android:color="@color/cinza_claro"/>
+
+    <!-- Normal -->
+    <item android:color="#FFFFFF"/>
+</selector>

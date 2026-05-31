@@ -4,6 +4,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,6 +12,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.boss.analyticsacademy.R;
+import com.boss.analyticsacademy.activitys.CadastrarBannersActivity;
 import com.boss.analyticsacademy.model.BannerModel;
 import com.squareup.picasso.Picasso;
 
@@ -34,14 +36,43 @@ public class AdapterMeusBanners extends RecyclerView.Adapter<AdapterMeusBanners.
     }
 
     @Override
-    public void onBindViewHolder(@NonNull AdapterMeusBanners.MyViewHolder holder, int position) {
+    public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
+
         BannerModel banner = banners.get(position);
-        holder.titulo.setText((banner.getTitulo()));
+
+        holder.titulo.setText(banner.getTitulo());
+
+        if (banner.isAtivo()) {
+            holder.status.setText("🟢 Ativo");
+        } else {
+            holder.status.setText("🔴 Inativo");
+        }
+
+        holder.itemView.setOnClickListener(view -> {
+
+            Intent i = new Intent(context, CadastrarBannersActivity.class);
+            i.putExtra("bannerSelecionado", banner);
+            context.startActivity(i);
+
+        });
 
         List<String> urlFotos = banner.getFotos();
-        String urlCapa = urlFotos.get(0);
 
-        Picasso.get().load(urlCapa).into(holder.imgBannerAdapter);
+        if (urlFotos != null && !urlFotos.isEmpty()) {
+
+            String urlCapa = urlFotos.get(0);
+
+            Picasso.get()
+                    .load(urlCapa)
+                    .placeholder(R.drawable.add_banner_image)
+                    .error(R.drawable.add_banner_image)
+                    .into(holder.imgBannerAdapter);
+
+        } else {
+
+            holder.imgBannerAdapter.setImageResource(R.drawable.add_banner_image);
+
+        }
     }
 
     @Override
@@ -50,13 +81,14 @@ public class AdapterMeusBanners extends RecyclerView.Adapter<AdapterMeusBanners.
     }
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
-        private TextView titulo, valor, estoque;
+        private TextView titulo, status;
         private ImageView imgBannerAdapter;
 
 
         public MyViewHolder(@NonNull View itemView) {
             super(itemView);
             titulo = itemView.findViewById(R.id.txtTituloBanner);
+            status = itemView.findViewById(R.id.txtStatusBanner);
             imgBannerAdapter = itemView.findViewById(R.id.imgBannerAdapter);
         }
     }

@@ -6,14 +6,20 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.provider.MediaStore;
 import android.view.View;
+import android.view.Window;
+import android.view.WindowManager;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.Spinner;
+
+import com.boss.analyticsacademy.model.CategoriaModel;
+import com.google.android.material.switchmaterial.SwitchMaterial;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -26,8 +32,13 @@ import com.boss.analyticsacademy.R;
 import com.boss.analyticsacademy.configFirebase.ConfiguracaoFirebase;
 import com.boss.analyticsacademy.helper.Permissoes;
 import com.boss.analyticsacademy.model.AnuncioModel;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.ValueEventListener;
 import com.google.firebase.storage.StorageReference;
 import com.google.firebase.storage.UploadTask;
+import com.squareup.picasso.Picasso;
 
 import androidx.appcompat.widget.Toolbar;
 
@@ -40,6 +51,7 @@ import java.util.List;
 import dmax.dialog.SpotsDialog;
 
 public class CadastrarAnuncioActivity extends AppCompatActivity {
+
     private Toolbar toolbar;
     private Button btnCadastrarAnuncio;
     private ImageView image1, image2, image3, image4;
@@ -55,6 +67,10 @@ public class CadastrarAnuncioActivity extends AppCompatActivity {
     private AnuncioModel anuncio;
     private StorageReference storage;
     private android.app.AlertDialog dialog;
+    private SwitchMaterial switchAnuncio;
+    private Boolean ativo = true;
+    private DatabaseReference categoriasRef;
+    private AnuncioModel anuncioSelecionado;
 
 
     @Override
@@ -62,14 +78,57 @@ public class CadastrarAnuncioActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_cadastrar_anuncio);
 
-        //Configuraões iniciais
+        Permissoes.validarPermissoes(permissoes, this, 1);
+
         storage = ConfiguracaoFirebase.getStorage();
 
         inicializacao();
         configuracao_navegationbar_statusbar();
-        Permissoes.validarPermissoes(permissoes, this, 1);
+
+        anuncioSelecionado = (AnuncioModel) getIntent().getSerializableExtra("anuncioSelecionado");
+
         carregarDadosSpinner();
+
+        if(anuncioSelecionado != null){
+            configurarEdicao();
+        }
+
         configurando_acoes_click();
+    }
+
+    private void configurarEdicao(){
+
+        getSupportActionBar().setTitle("Editar Anúncio");
+        btnCadastrarAnuncio.setText("Salvar alterações");
+
+        campoTitulo.setText(anuncioSelecionado.getTitulo());
+        campoDescricao.setText(anuncioSelecionado.getDescricao());
+        campoTelefone.setText(anuncioSelecionado.getTelefone());
+        campoEstoque.setText(String.valueOf(anuncioSelecionado.getEstoque()));
+
+        campoValor.setText(anuncioSelecionado.getValorString());
+
+        switchAnuncio.setChecked(anuncioSelecionado.isAtivo());
+
+        // carregar imagens
+        List<String> fotos = anuncioSelecionado.getFotos();
+
+        if(fotos.size() > 0){
+            Picasso.get().load(fotos.get(0)).into(image1);
+        }
+
+        if(fotos.size() > 1){
+            Picasso.get().load(fotos.get(1)).into(image2);
+        }
+
+        if(fotos.size() > 2){
+            Picasso.get().load(fotos.get(2)).into(image3);
+        }
+
+        if(fotos.size() > 3){
+            Picasso.get().load(fotos.get(3)).into(image4);
+        }
+
 
     }
 
@@ -82,6 +141,21 @@ public class CadastrarAnuncioActivity extends AppCompatActivity {
                 .build();
         dialog.show();
 
+        // garante que o anúncio está configurado
+        anuncio = configurarAnuncio();
+
+        // Se não escolheu novas fotos
+        if(listaFotosRecuperadas.size() == 0){
+
+            if(anuncioSelecionado != null){
+                anuncio.setFotos(anuncioSelecionado.getFotos());
+            }
+
+            anuncio.salvar();
+            dialog.dismiss();
+            finish();
+            return;
+        }
 
         for (int i=0; i < listaFotosRecuperadas.size(); i++){
             String urlImagem = listaFotosRecuperadas.get(i);
@@ -126,11 +200,11 @@ public class CadastrarAnuncioActivity extends AppCompatActivity {
         anuncio = configurarAnuncio();
         long valor = campoValor.getRawValue();
 
-        if (listaFotosRecuperadas.size() != 0) {
+        if (listaFotosRecuperadas.size() != 0 || anuncioSelecionado != null) {
             if (!anuncio.getEstado().isEmpty() && !anuncio.getEstado().equals("Estado")) {
                 if (!anuncio.getCategoria().isEmpty() && !anuncio.getCategoria().equals("Categoria")) {
                     if (!anuncio.getTitulo().isEmpty()) {
-                        if (valor >= 0) {
+                        if (valor > 0) {
                             if (anuncio.getEstoque() >= 0) {
                                 if (!anuncio.getTelefone().isEmpty() && anuncio.getTelefone().toString().length() == 15) {
                                     if (!anuncio.getDescricao().isEmpty()) {
@@ -161,40 +235,50 @@ public class CadastrarAnuncioActivity extends AppCompatActivity {
 
     private AnuncioModel configurarAnuncio() {
 
-        String estado = campoEstado.getSelectedItem().toString();
-        String categoria = campoCategorias.getSelectedItem().toString();
-        String titulo = campoTitulo.getText().toString();
-        String telefone = campoTelefone.getText().toString();
-        String descricao = campoDescricao.getText().toString();
-        int estoque = Integer.parseInt(campoEstoque.getText().toString());
+        if(anuncioSelecionado != null){
+            anuncio = anuncioSelecionado;
+        }else{
+            anuncio = new AnuncioModel();
 
-        // Valor
-        long valorEmCentavos = campoValor.getRawValue(); // ex: 12345
+            ativo = switchAnuncio.isChecked();
+            String estado = campoEstado.getSelectedItem().toString();
+            String categoria = campoCategorias.getSelectedItem().toString();
+            String titulo = campoTitulo.getText().toString();
+            String telefone = campoTelefone.getText().toString();
+            String descricao = campoDescricao.getText().toString();
+            String estoqueTexto = campoEstoque.getText().toString();
 
-        BigDecimal valorDecimal = BigDecimal
-                .valueOf(valorEmCentavos)
-                .divide(BigDecimal.valueOf(100));
+            int estoque = 0;
 
-        NumberFormat format = NumberFormat.getCurrencyInstance(new Locale("pt", "BR"));
-        String valorFormatado = format.format(valorDecimal);
+            if(!estoqueTexto.isEmpty()){
+                estoque = Integer.parseInt(estoqueTexto);
+            }
+            // Valor
+            long valorEmCentavos = campoValor.getRawValue(); // ex: 12345
 
-        AnuncioModel anuncio = new AnuncioModel();
-        anuncio.setEstado(estado);
-        anuncio.setCategoria(categoria);
-        anuncio.setTitulo(titulo);
-        anuncio.setTelefone(telefone);
-        anuncio.setDescricao(descricao);
-        anuncio.setEstoque(estoque);
-        anuncio.setVendidos(0);
-        anuncio.setAvaliacao(0);
+            BigDecimal valorDecimal = BigDecimal
+                    .valueOf(valorEmCentavos)
+                    .divide(BigDecimal.valueOf(100));
+
+            NumberFormat format = NumberFormat.getCurrencyInstance(new Locale("pt", "BR"));
+            String valorFormatado = format.format(valorDecimal);
+
+            anuncio.setAtivo(ativo);
+            anuncio.setEstado(estado);
+            anuncio.setCategoria(categoria);
+            anuncio.setTitulo(titulo);
+            anuncio.setTelefone(telefone);
+            anuncio.setEstoque(estoque);
+            anuncio.setDescricao(descricao);
+            anuncio.setVendidos(0);
+            anuncio.setAvaliacao(0.0);
+            anuncio.setValor(valorFormatado, valorEmCentavos);
+            anuncio.setIdVendedor(ConfiguracaoFirebase.getIdUsuario());
+        }
 
         // SALVA OS DOIS
-        anuncio.setValor(valorFormatado, valorEmCentavos);
-
         return anuncio;
     }
-
-
 
     private void configurando_acoes_click() {
         image1.setOnClickListener(new View.OnClickListener() {
@@ -232,18 +316,77 @@ public class CadastrarAnuncioActivity extends AppCompatActivity {
     public void exibirMensagemErro(String mensagem){
         Toast.makeText(this, mensagem, Toast.LENGTH_SHORT).show();
     }
+
     private void carregarDadosSpinner() {
+        // Spinner de estados
         String[] estados = getResources().getStringArray(R.array.estados);
-        ArrayAdapter<String> adapter_estado = new ArrayAdapter<String>(this,android.R.layout.simple_spinner_item, estados);
+        ArrayAdapter<String> adapter_estado =
+                new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, estados);
+
         adapter_estado.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         campoEstado.setAdapter(adapter_estado);
 
+        if (anuncioSelecionado != null) {
 
-        String[] categorias = getResources().getStringArray(R.array.categorias);
-        ArrayAdapter<String> adapter_categoria = new ArrayAdapter<String>(this,android.R.layout.simple_spinner_item, categorias);
-        adapter_categoria.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        campoCategorias.setAdapter(adapter_categoria);
+            int posicaoEstado = adapter_estado.getPosition(anuncioSelecionado.getEstado());
+
+            if (posicaoEstado >= 0) {
+                campoEstado.setSelection(posicaoEstado);
+            }
+
+        }
+
+
+        // Spinner de categorias
+        categoriasRef = ConfiguracaoFirebase
+                .getFirebaseDatabase()
+                .child("categorias");
+
+        categoriasRef.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+
+                List<String> listaCategorias = new ArrayList<>();
+
+                listaCategorias.add("Categoria"); // item padrão
+
+                for (DataSnapshot dados : snapshot.getChildren()) {
+
+                    CategoriaModel categoria = dados.getValue(CategoriaModel.class);
+
+                    if (categoria != null) {
+                        listaCategorias.add(categoria.getTitulo());
+                    }
+                }
+
+                ArrayAdapter<String> adapter_categoria =
+                        new ArrayAdapter<>(
+                                CadastrarAnuncioActivity.this,
+                                android.R.layout.simple_spinner_item,
+                                listaCategorias
+                        );
+
+                adapter_categoria.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+                campoCategorias.setAdapter(adapter_categoria);
+
+                if (anuncioSelecionado != null) {
+
+                    int posicao = listaCategorias.indexOf(anuncioSelecionado.getCategoria());
+
+                    if (posicao >= 0) {
+                        campoCategorias.setSelection(posicao);
+                    }
+
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+
+            }
+        });
     }
+
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
@@ -280,39 +423,55 @@ public class CadastrarAnuncioActivity extends AppCompatActivity {
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
-        if (resultCode == Activity.RESULT_OK) {
-            //Recuperar Imagem
-            Uri imagemSelecionada =  data.getData();
+        if (resultCode == Activity.RESULT_OK && data != null) {
+
+            Uri imagemSelecionada = data.getData();
             String caminhoImagem = imagemSelecionada.toString();
 
             switch (requestCode) {
+
                 case 1:
                     image1.setImageURI(imagemSelecionada);
+                    adicionarOuSubstituirFoto(0, caminhoImagem);
                     break;
+
                 case 2:
                     image2.setImageURI(imagemSelecionada);
+                    adicionarOuSubstituirFoto(1, caminhoImagem);
                     break;
+
                 case 3:
                     image3.setImageURI(imagemSelecionada);
+                    adicionarOuSubstituirFoto(2, caminhoImagem);
                     break;
+
                 case 4:
                     image4.setImageURI(imagemSelecionada);
+                    adicionarOuSubstituirFoto(3, caminhoImagem);
                     break;
             }
-            listaFotosRecuperadas.add(caminhoImagem);
         }
     }
 
+    private void adicionarOuSubstituirFoto(int posicao, String caminhoImagem){
+
+        while(listaFotosRecuperadas.size() <= posicao){
+            listaFotosRecuperadas.add(null);
+        }
+
+        listaFotosRecuperadas.set(posicao, caminhoImagem);
+    }
+
     private void configuracao_navegationbar_statusbar() {
-        getWindow().setStatusBarColor(
-                ContextCompat.getColor(this, R.color.azul)
-        );
-
-        getWindow().setNavigationBarColor(
-                ContextCompat.getColor(this, R.color.gray)
-        );
-
         setSupportActionBar(toolbar);
+
+        // Configura a cor da Status Bar e Navigation Bar para versões antigas
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            Window window = getWindow();
+            window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+            window.setStatusBarColor(ContextCompat.getColor(this, R.color.azul));
+            window.setNavigationBarColor(ContextCompat.getColor(this, R.color.gray));
+        }
 
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
@@ -321,6 +480,7 @@ public class CadastrarAnuncioActivity extends AppCompatActivity {
     }
 
     private void inicializacao(){
+        switchAnuncio = findViewById(R.id.switchAnuncio);
         btnCadastrarAnuncio = findViewById(R.id.btnConfirmarLocal);
         toolbar = findViewById(R.id.toolbar3);
         campoCategorias = findViewById(R.id.spinner_categoria);

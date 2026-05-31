@@ -64,13 +64,13 @@
                         android:textAllCaps="false"
                         app:cornerRadius="20dp"
                         app:layout_constraintBottom_toTopOf="@+id/txtDescConteudo"
-                        app:layout_constraintEnd_toStartOf="@+id/textView"
+                        app:layout_constraintEnd_toStartOf="@+id/txtEmailDrawer"
                         app:layout_constraintHorizontal_bias="0.5"
                         app:layout_constraintHorizontal_chainStyle="spread"
                         app:layout_constraintStart_toStartOf="parent" />
 
                     <TextView
-                        android:id="@+id/textView"
+                        android:id="@+id/txtEmailDrawer"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:drawableTop="@android:drawable/stat_sys_download"
@@ -95,7 +95,7 @@
                         app:drawableTint="@color/white"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintHorizontal_bias="0.5"
-                        app:layout_constraintStart_toEndOf="@+id/textView"
+                        app:layout_constraintStart_toEndOf="@+id/txtEmailDrawer"
                         app:layout_constraintTop_toTopOf="@+id/btn_prin_3" />
 
                     <TextView

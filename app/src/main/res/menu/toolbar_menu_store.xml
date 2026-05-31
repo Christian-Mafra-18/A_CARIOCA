@@ -8,10 +8,11 @@
         app:showAsAction="always"
         app:actionLayout="@layout/menu_item_left_cart"/>
 
-    <item
-        android:id="@+id/action_profile"
-        android:title="Perfil"
-        app:showAsAction="always"
-        app:actionLayout="@layout/menu_item_left_sale" />
+<!--    <item-->
+<!--        android:id="@+id/action_sales"-->
+<!--        android:title="vendas"-->
+<!--        app:showAsAction="always"-->
+<!--        app:actionLayout="@layout/menu_item_left_sale" />-->
+
 
 </menu>

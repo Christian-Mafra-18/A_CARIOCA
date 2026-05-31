@@ -1,8 +1,12 @@
 package com.boss.analyticsacademy.activitys;
 
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
+import android.view.Window;
+import android.view.WindowManager;
 import android.widget.Button;
 
 import androidx.activity.EdgeToEdge;
@@ -37,7 +41,7 @@ import dmax.dialog.SpotsDialog;
 public class MeusAnunciosActivity extends AppCompatActivity {
     private Toolbar toolbar;
     private RecyclerView recyclerMeusAnuncios;
-    private List<AnuncioModel> anuncios = new ArrayList<>();
+    private List<AnuncioModel> listaAnuncios = new ArrayList<>();
     private AdapterMeusAnuncios adapterMeusAnuncios;
     private DatabaseReference anuncioUsuarioRef;
 
@@ -48,10 +52,6 @@ public class MeusAnunciosActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_meus_anuncios);
 
-        anuncioUsuarioRef = ConfiguracaoFirebase.getFirebaseDatabase()
-                        .child("meus_anuncios")
-                                .child(ConfiguracaoFirebase.getIdUsuario());
-
         inicializacao();
 
         configuracao_navegationbar_statusbar();
@@ -59,19 +59,18 @@ public class MeusAnunciosActivity extends AppCompatActivity {
         configurandoRecyclerAnuncios();
     }
 
-    private void configurando_acoes_click() {
-    }
-
     private void configuracao_navegationbar_statusbar() {
-        getWindow().setStatusBarColor(
-                ContextCompat.getColor(this, R.color.azul)
-        );
-
-        getWindow().setNavigationBarColor(
-                ContextCompat.getColor(this, R.color.gray)
-        );
-
         setSupportActionBar(toolbar);
+
+        // Configura a cor da Status Bar e Navigation Bar para versões antigas
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            Window window = getWindow();
+            window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+            window.setStatusBarColor(ContextCompat.getColor(this, R.color.azul));
+            window.setNavigationBarColor(ContextCompat.getColor(this, R.color.gray));
+        }
+
+
 
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
@@ -84,12 +83,12 @@ public class MeusAnunciosActivity extends AppCompatActivity {
     private void configurandoRecyclerAnuncios() {
 
         RecyclerView.LayoutManager layoutManager = new LinearLayoutManager(this, LinearLayoutManager.VERTICAL,false);
-        int spacingInPixels = getResources().getDimensionPixelSize(R .dimen.spacing_16); // defina isso no dimens.xml
-        recyclerMeusAnuncios.addItemDecoration(new GridSpacingItemDecoration(2, spacingInPixels, true));
+        //int spacingInPixels = getResources().getDimensionPixelSize(R .dimen.spacing_16); // defina isso no dimens.xml
+        //recyclerMeusAnuncios.addItemDecoration(new GridSpacingItemDecoration(2, spacingInPixels, true));
         recyclerMeusAnuncios.setLayoutManager(layoutManager);
         recyclerMeusAnuncios.setHasFixedSize(true);
 
-        adapterMeusAnuncios = new AdapterMeusAnuncios(anuncios,this);
+        adapterMeusAnuncios = new AdapterMeusAnuncios(listaAnuncios,this);
         recyclerMeusAnuncios.setAdapter(adapterMeusAnuncios);
 
         recuperarProdutosFirebase();
@@ -98,29 +97,44 @@ public class MeusAnunciosActivity extends AppCompatActivity {
     private void recuperarProdutosFirebase() {
         dialog = new SpotsDialog.Builder()
                 .setContext(this)
-                .setMessage("Carregtando Anúncios")
+                .setMessage("Carregando Anúncios")
                 .setCancelable(false)
                 .build();
         dialog.show();
 
+        anuncioUsuarioRef = ConfiguracaoFirebase.
+                getFirebaseDatabase()
+                .child("meus_anuncios")
+                .child(ConfiguracaoFirebase.getIdUsuario());
+
+
         anuncioUsuarioRef.addValueEventListener(new ValueEventListener() {
+
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
-                anuncios.clear();
-                for (DataSnapshot ds : snapshot.getChildren()){
-                    anuncios.add((ds.getValue(AnuncioModel.class)));
+
+                listaAnuncios.clear();
+
+                for (DataSnapshot ds : snapshot.getChildren()) {
+
+                    AnuncioModel anuncio = ds.getValue(AnuncioModel.class);
+
+                    if (anuncio != null) {
+                        listaAnuncios.add(anuncio);
+                    }
                 }
-                Collections.reverse(anuncios);
+
+                Collections.reverse(listaAnuncios);
                 adapterMeusAnuncios.notifyDataSetChanged();
+                dialog.dismiss();
             }
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-
+                Log.e("FIREBASE", error.getMessage());
+                dialog.dismiss();
             }
         });
-        dialog.dismiss();
-
     }
 
     private void inicializacao(){

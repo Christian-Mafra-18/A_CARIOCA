@@ -13,8 +13,14 @@ public class ConfiguracaoFirebase {
     private static StorageReference storage;
 
     public static String getIdUsuario() {
+
         FirebaseAuth autenticacao = getFirebaseAutentificacao();
-        return autenticacao.getCurrentUser().getUid();
+
+        if (autenticacao.getCurrentUser() != null) {
+            return autenticacao.getCurrentUser().getUid();
+        }
+
+        return null;
     }
     public static StorageReference getStorage() {
         if(storage == null){

@@ -73,10 +73,18 @@ public class AdapterCarrinhoProduto extends RecyclerView.Adapter<AdapterCarrinho
 
         holder.nome.setText(anuncio.getTitulo());
         holder.quantidade.setText("Qtd: " + anuncio.getTotalItem());
-        // 🔹 PREÇO UNITÁRIO (FIXO)
-        holder.preco.setText(anuncio.getValorString());
 
-        // 🔹 TOTAL DO ITEM (DINÂMICO)
+        if (anuncio.getValorString() != null) {
+            double valor = anuncio.getValorCentavos() / 100.0;
+
+            NumberFormat formato = NumberFormat.getNumberInstance(new Locale("pt", "BR"));
+            formato.setMinimumFractionDigits(2);
+            formato.setMaximumFractionDigits(2);
+
+            holder.preco.setText(formato.format(valor));
+        }
+
+
         long totalCentavos =
                 anuncio.getValorCentavos() * anuncio.getTotalItem();
 

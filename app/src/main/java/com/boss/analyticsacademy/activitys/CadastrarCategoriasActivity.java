@@ -66,7 +66,7 @@ public class CadastrarCategoriasActivity extends AppCompatActivity {
         btnPupliCategoria.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                validarDadosBanner();
+                validarDadosCategoria();
             }
         });
     }
@@ -75,7 +75,7 @@ public class CadastrarCategoriasActivity extends AppCompatActivity {
         startActivityForResult(i,requestCode);
     }
 
-    public void validarDadosBanner(){
+    public void validarDadosCategoria(){
         categoria = configurarCategoria();
 
         if (!listaFotosRecuperadas.isEmpty()) {
@@ -102,7 +102,7 @@ public class CadastrarCategoriasActivity extends AppCompatActivity {
     public void salvarCategoria(){
         dialog = new SpotsDialog.Builder()
                 .setContext(this)
-                .setMessage("Salvando novo Banner")
+                .setMessage("Salvando nova categoria")
                 .setCancelable(false)
                 .build();
         dialog.show();

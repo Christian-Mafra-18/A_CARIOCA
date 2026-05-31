@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:showIn="navigation_view">
+
+    <group android:checkableBehavior="single">
+
+    </group>
+
+
+</menu>
+
+
+<!--    <?xml version="1.0" encoding="utf-8"?>-->
+<!--<menu xmlns:android="http://schemas.android.com/apk/res/android"-->
+<!--xmlns:tools="http://schemas.android.com/tools"-->
+<!--tools:showIn="navigation_view">-->
+
+<!--<group android:checkableBehavior="single">-->
+
+<!--</group>-->
+
+<!--<item android:title="Minha Conta">-->
+<!--    <menu>-->
+<!--        <item-->
+<!--            android:id="@+id/nav_compras"-->
+<!--            android:icon="@drawable/ic_menu_shopping_bag"-->
+<!--            android:title="Minhas compras" />-->
+<!--        <item-->
+<!--            android:id="@+id/nav_notificacoes"-->
+<!--            android:icon="@drawable/ic_menu_notifications"-->
+<!--            android:title="Notificações" />-->
+<!--        <item-->
+<!--            android:id="@+id/nav_favoritos"-->
+<!--            android:icon="@drawable/ic_menu_favorite"-->
+<!--            android:title="Favoritos" />-->
+<!--        <item-->
+<!--            android:id="@+id/nav_lojas"-->
+<!--            android:icon="@drawable/ic_menu_store"-->
+<!--            android:title="Lojas que sigo" />-->
+<!--        <item-->
+<!--            android:id="@+id/nav_historico"-->
+<!--            android:icon="@drawable/ic_menu_history"-->
+<!--            android:title="Histórico" />-->
+<!--    </menu>-->
+<!--</item>-->
+
+<!--<item android:title="Outros">-->
+<!--    <menu>-->
+<!--        <item-->
+<!--            android:id="@+id/nav_logout"-->
+<!--            android:icon="@drawable/ic_menu_logout"-->
+<!--            android:title="Desconectar" />-->
+<!--    </menu>-->
+<!--</item>-->
+
+<!--<item android:title="caralhos">-->
+<!--    <menu>-->
+<!--        <item-->
+<!--            android:id="@+id/nav_lsogout"-->
+<!--            android:icon="@drawable/ic_menu_logout"-->
+<!--            android:title="Desconectar" />-->
+
+<!--    </menu>-->
+<!--</item>-->
+<!--</menu>-->

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_cart"
+        android:title="Carrinho"
+        app:showAsAction="always"
+        app:actionLayout="@layout/menu_item_left_cart"/>
+
+<!--    <item-->
+<!--        android:id="@+id/action_sales"-->
+<!--        android:title="vendas"-->
+<!--        app:showAsAction="always"-->
+<!--        app:actionLayout="@layout/menu_item_left_sale" />-->
+
+
+</menu>

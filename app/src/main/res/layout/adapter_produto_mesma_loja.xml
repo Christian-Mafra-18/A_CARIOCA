@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardViewProduto"
+    android:layout_width="130dp"
+
+    android:layout_height="wrap_content"
+    android:layout_marginVertical="8dp"
+    android:layout_marginStart="8dp"
+    android:textAlignment="center"
+    app:cardBackgroundColor="#FFFFFF"
+    app:cardCornerRadius="6dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:paddingBottom="4dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/constraintLayout5"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/image_foto_produto"
+                android:layout_width="match_parent"
+                android:layout_height="140dp"
+                android:background="#F8FAFC"
+                android:scaleType="centerCrop"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.0"
+                app:srcCompat="@drawable/stand_image" />
+
+            <TextView
+                android:id="@+id/text_nome2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="3dp"
+                android:layout_marginTop="3dp"
+                android:background="@drawable/bg_indicado"
+                android:paddingHorizontal="3dp"
+                android:paddingVertical="1dp"
+                android:text="Mais vendido"
+                android:textColor="@color/cinza_claro"
+                android:textSize="11sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/txtDesconto"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_desconto"
+                android:paddingHorizontal="3dp"
+                android:paddingVertical="1dp"
+                android:text="30% OFF"
+                android:textColor="#CC0000"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/conLayAva"
+                android:layout_width="wrap_content"
+                android:layout_height="20dp"
+                android:layout_marginHorizontal="8dp"
+                android:background="@drawable/background_avaliation_product_sotre"
+                android:elevation="12dp"
+                app:circularflow_radiusInDP="20dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent">
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <TextView
+            android:id="@+id/text_nome"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="8dp"
+            android:layout_marginTop="8dp"
+            android:breakStrategy="balanced"
+
+            android:elegantTextHeight="true"
+            android:ellipsize="end"
+            android:fontFamily="@font/roboto_flex"
+            android:hyphenationFrequency="none"
+            android:lines="2"
+            android:maxLines="2"
+            android:text="Erlenmeyer Flask com Tampa de Vidro Borossilicato"
+            android:textColor="@color/azul_escuro"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/constraintLayout5" />
+
+        <TextView
+            android:id="@+id/txtVendidosAdapter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="2dp"
+            android:ellipsize="end"
+            android:fontFamily="@font/inter"
+            android:gravity="end"
+            android:text="12 mil+ vendidos"
+            android:textColor="#4B5563"
+            android:textSize="11sp"
+            app:layout_constraintBottom_toBottomOf="@+id/textView136"
+            app:layout_constraintStart_toEndOf="@+id/textView136"
+            app:layout_constraintTop_toTopOf="@+id/textView136" />
+
+        <TextView
+            android:id="@+id/txtAvaAdaPro"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:background="@drawable/bg_rating"
+            android:drawableStart="@drawable/icons8_christmas_star_18"
+            android:drawablePadding="4dp"
+            android:foregroundGravity="center"
+            android:ellipsize="end"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="4dp"
+            android:paddingVertical="1dp"
+            android:text="4.8"
+            android:textColor="#4B5563"
+            android:textSize="14sp"
+            app:layout_constraintStart_toStartOf="@+id/text_nome"
+            app:layout_constraintTop_toBottomOf="@+id/text_nome" />
+
+        <TextView
+            android:id="@+id/textView136"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:layout_marginStart="3dp"
+            android:gravity="top"
+            android:text="|"
+            android:textColor="#CECECE"
+            app:layout_constraintBottom_toBottomOf="@+id/txtAvaAdaPro"
+            app:layout_constraintStart_toEndOf="@+id/txtAvaAdaPro"
+            app:layout_constraintTop_toTopOf="@+id/txtAvaAdaPro" />
+
+        <LinearLayout
+            android:id="@+id/linearLayout11"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="8dp"
+            android:orientation="horizontal"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/txtAvaAdaPro">
+
+            <TextView
+                android:id="@+id/textView134"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/roboto_medium"
+                android:gravity="bottom"
+                android:text="R$"
+                android:textColor="#16A34A"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/text_preco"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/inter"
+                android:text="35,99"
+                android:textColor="#16A34A"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtValorAntigo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="3dp"
+                android:layout_weight="1"
+                android:text="R$44,99"
+                android:textColor="#9CA3AF"
+                android:textSize="12sp" />
+
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.cardview.widget.CardView>

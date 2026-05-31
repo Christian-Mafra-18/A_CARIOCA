@@ -30,7 +30,7 @@ public class GameActivity_new extends AppCompatActivity implements AdapterGame.O
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_game_new);
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main_chat), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;

@@ -14,7 +14,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:text="Local de entrega"
+        android:text="Selecione um endereço de envio"
         android:textColor="@color/azul_escuro"
         android:textSize="16sp"
         android:textStyle="bold"

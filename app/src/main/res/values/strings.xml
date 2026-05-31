@@ -163,6 +163,34 @@
         libero vel nunc consequat, quis tincidunt nisl eleifend. Cras bibendum enim a justo luctus
         vestibulum. Fusce dictum libero quis erat maximus, vitae volutpat diam dignissim.
     </string>
+    <string name="navigation_drawer_open">Abrir menu lateral</string>
+    <string name="navigation_drawer_close">Fechar menu lateral</string>
+
+    <string name="search_hint">O que você está procurando?</string>
+    <string name="recent_searches">Pesquisas recentes</string>
+    <string name="most_searched">Mais buscados</string>
+    <string name="popular_categories">Categorias populares</string>
+    <string name="products_near_you">Produtos perto de você</string>
+    <string name="featured_stores">Lojas em destaque</string>
+    <string name="view_all">Ver tudo</string>
+    <string name="view_more">Ver mais</string>
+    <string name="suggestions">Sugestões</string>
+    <string name="suggested_products">Produtos sugeridos</string>
+    <string name="view_all_results">Ver todos os resultados para \"%1$s\"</string>
+    <string name="filters">Filtros</string>
+    <string name="sort">Ordenar</string>
+    <string name="most_relevant">Mais relevantes</string>
+    <string name="tab_all">Todas</string>
+    <string name="tab_products">Produtos</string>
+    <string name="tab_stores">Lojas</string>
+    <string name="tab_categories">Categorias</string>
+    <string name="results_count">%1$s resultados para \"%2$s\"</string>
+    <string name="free_shipping">Frete grátis</string>
+    <string name="best_seller">Mais vendidos</string>
+    <string name="load_more">Carregar mais resultados</string>
+    <string name="currency_symbol">R$</string>
+    <string name="installments">12x de R$ %1$s</string>
+
 
 
 </resources>

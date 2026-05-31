@@ -53,7 +53,7 @@
         android:layout_marginTop="4dp"
         android:background="@drawable/background_gray_border"
         android:padding="2dp"
-        android:visibility="gone"
+        android:visibility="visible"
         app:layout_constraintStart_toStartOf="@+id/txtEnderecoAdapter"
         app:layout_constraintTop_toBottomOf="@+id/txtEnderecoAdapter">
 

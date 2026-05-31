@@ -7,11 +7,9 @@ import android.os.Build;
 import android.os.Bundle;
 
 import com.boss.analyticsacademy.configFirebase.ConfiguracaoFirebase;
-import com.boss.analyticsacademy.helper.Base64Custom;
 import com.boss.analyticsacademy.model.UsuarioModel;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
-import com.google.android.material.snackbar.Snackbar;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -24,20 +22,12 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.core.content.ContextCompat;
-import androidx.navigation.NavController;
-import androidx.navigation.Navigation;
-import androidx.navigation.ui.AppBarConfiguration;
-import androidx.navigation.ui.NavigationUI;
-
-import com.boss.analyticsacademy.databinding.ActivityLoginBinding;
 
 import com.boss.analyticsacademy.R;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException;
 import com.google.firebase.auth.FirebaseAuthInvalidUserException;
-import com.google.firebase.auth.FirebaseAuthUserCollisionException;
-import com.google.firebase.auth.FirebaseAuthWeakPasswordException;
 
 public class LoginActivity extends AppCompatActivity {
     private Button buttonEntrar, buttonCadastrar;
@@ -64,7 +54,6 @@ public class LoginActivity extends AppCompatActivity {
                     if (!senha.isEmpty()) {
                         usuarioModel = new UsuarioModel();
                         usuarioModel.setEmail(email);
-                        usuarioModel.setSenha(senha);
                         validarLogin(usuarioModel);
                     } else {
                         Toast.makeText(getApplicationContext(), "Informe uma senha", Toast.LENGTH_SHORT).show();
@@ -90,7 +79,7 @@ public class LoginActivity extends AppCompatActivity {
         buttonEntrar = findViewById(R.id.buttonEntrar);
         buttonCadastrar = findViewById(R.id.buttonCadastrar);
         txtEmail = findViewById(R.id.txtEmail);
-        txtSenha = findViewById(R.id.txtSenha);
+        txtSenha = findViewById(R.id.txtSenhaAcessar);
     }
     private void configuracao_navegationbar_statusbar() {
         if (Build.VERSION.SDK_INT >= 19 && Build.VERSION.SDK_INT < 2) {
@@ -118,7 +107,7 @@ public class LoginActivity extends AppCompatActivity {
     }
     private void validarLogin(UsuarioModel usuario){
         auth = ConfiguracaoFirebase.getFirebaseAutentificacao();
-        auth.signInWithEmailAndPassword(usuario.getEmail(),usuario.getSenha()).addOnCompleteListener(this, new OnCompleteListener<AuthResult>() {
+        auth.signInWithEmailAndPassword(usuario.getEmail(),txtSenha.getText().toString()).addOnCompleteListener(this, new OnCompleteListener<AuthResult>() {
             @Override
             public void onComplete(@NonNull Task<AuthResult> task) {
                 if (task.isSuccessful()){

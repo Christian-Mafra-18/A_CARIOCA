@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/azul2"
+    android:orientation="vertical">
+
+  <androidx.appcompat.widget.Toolbar
+      android:id="@+id/toolbarSearch"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:background="@color/azul2"
+      android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+      app:contentInsetStart="0dp"
+      app:contentInsetStartWithNavigation="0dp"
+      app:layout_constraintEnd_toEndOf="parent"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toTopOf="parent"
+      app:titleTextAppearance="@style/Toolbar_Titulo_Customizado">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+      <ImageButton
+          android:id="@+id/btnBack"
+          android:layout_width="60dp"
+          android:layout_height="48dp"
+          android:layout_marginEnd="8dp"
+          android:background="?attr/selectableItemBackgroundBorderless"
+          android:contentDescription="Voltar"
+          android:src="@drawable/stripe_ic_material_arrow_back"
+          app:tint="@color/white" />
+
+      <androidx.cardview.widget.CardView
+          android:layout_width="0dp"
+          android:layout_height="38dp"
+          android:layout_marginEnd="12dp"
+          android:layout_weight="1"
+          app:cardBackgroundColor="#F9FAFB"
+          app:cardCornerRadius="10dp"
+          app:cardElevation="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp">
+
+          <ImageView
+              android:layout_width="20dp"
+              android:layout_height="20dp"
+              android:src="@drawable/icons8_search_24"
+              app:tint="#36363A" />
+
+          <EditText
+              android:id="@+id/etSearch"
+              android:layout_width="0dp"
+              android:layout_height="match_parent"
+              android:layout_marginHorizontal="8dp"
+              android:layout_marginStart="10dp"
+              android:layout_weight="1"
+              android:background="@null"
+              android:hint="O que você está procurando?"
+              android:imeOptions="actionSearch"
+              android:inputType="text"
+              android:textColor="@color/azul_escuro"
+              android:textColorHint="#36363A"
+              android:textSize="14sp" />
+
+          <ImageButton
+              android:id="@+id/btnClear"
+              android:layout_width="24dp"
+              android:layout_height="24dp"
+              android:background="?attr/selectableItemBackgroundBorderless"
+              android:contentDescription="Limpar"
+              android:src="@drawable/ic_close"
+              android:visibility="gone"
+              app:tint="#36363A" />
+
+        </LinearLayout>
+
+      </androidx.cardview.widget.CardView>
+
+    </LinearLayout>
+
+  </androidx.appcompat.widget.Toolbar>
+
+  <com.google.android.material.appbar.AppBarLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="8dp"
+      android:background="@color/azul2"
+      app:elevation="0dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp">
+
+      <com.google.android.material.tabs.TabLayout
+          android:id="@+id/tabLayout"
+          android:layout_width="match_parent"
+          android:layout_height="48dp"
+          android:background="@color/azul2"
+          android:visibility="visible"
+          app:tabIndicatorColor="@color/white"
+          app:tabSelectedTextColor="@color/white"
+          app:tabTextAppearance="@style/CustomTabTextAppearance"
+          app:tabTextColor="#A2D4FF">
+
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Tudo" />
+
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Produtos" />
+
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Lojas" />
+
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Categorias" />
+
+      </com.google.android.material.tabs.TabLayout>
+    </LinearLayout>
+  </com.google.android.material.appbar.AppBarLayout>
+
+  <androidx.constraintlayout.widget.ConstraintLayout
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:background="@drawable/bg_search_bar"
+      android:paddingTop="15dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constrainFiltro"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:visibility="visible">
+
+      <TextView
+          android:id="@+id/tvResultsCount"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:paddingHorizontal="16dp"
+          android:paddingVertical="8dp"
+          android:textColor="@color/gray_dark"
+          android:textSize="12sp"
+          app:layout_constraintEnd_toEndOf="parent"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toTopOf="parent"
+          tools:text="1.245 resultados para 'fone bluetooth'" />
+
+      <include
+          android:id="@+id/include"
+          layout="@layout/layout_filters_bar"
+          android:layout_width="0dp"
+          android:layout_height="wrap_content"
+          android:layout_marginBottom="2dp"
+          app:layout_constraintBottom_toBottomOf="parent"
+          app:layout_constraintEnd_toEndOf="parent"
+          app:layout_constraintStart_toStartOf="parent"
+          app:layout_constraintTop_toBottomOf="@+id/tvResultsCount" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/constrainFiltro">
+
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:orientation="vertical">
+
+        <!-- Estado 1: Inicial -->
+        <LinearLayout
+            android:id="@+id/layoutInitial"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="visible">
+
+          <include layout="@layout/section_recent_searches" />
+
+          <include layout="@layout/section_most_searched" />
+
+          <include layout="@layout/section_popular_categories" />
+
+          <include layout="@layout/section_banner_nearby" />
+
+          <include layout="@layout/section_featured_stores" />
+
+          <LinearLayout
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:background="#E5F7FCFF"
+              android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/imageView31"
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:layout_marginTop="30dp"
+                app:srcCompat="@drawable/ic_box" />
+
+            <TextView
+                android:id="@+id/textView22"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="@font/roboto_medium"
+                android:gravity="center"
+                android:text="Busque por produtos, lojas e uito mais"
+                android:textColor="@color/azul_intenco"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/textView86"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="50dp"
+                android:gravity="center"
+                android:text="Encontre exatamente o que precisa" />
+          </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Estado 2: Autocomplete -->
+        <LinearLayout
+            android:id="@+id/layoutAutocomplete"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+          <include layout="@layout/section_suggestions" />
+
+          <include layout="@layout/section_suggested_products" />
+
+          <TextView
+              android:id="@+id/tvViewAllResults"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:gravity="center"
+              android:padding="16dp"
+              android:textColor="@color/azul_intenso_medio"
+              android:textStyle="bold"
+              tools:text="Ver todos os resultados para 'fone bluetooth'" />
+        </LinearLayout>
+
+        <!-- Estado 3: Resultados -->
+        <LinearLayout
+            android:id="@+id/layoutResults"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+          <androidx.recyclerview.widget.RecyclerView
+              android:id="@+id/rvResults"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:nestedScrollingEnabled="false" />
+
+          <Button
+              android:id="@+id/btnLoadMore"
+              style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:layout_margin="16dp"
+              android:text="Carregar mais"
+              android:textAllCaps="false"
+              app:cornerRadius="24dp" />
+        </LinearLayout>
+
+      </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+  </androidx.constraintlayout.widget.ConstraintLayout>
+
+</LinearLayout>

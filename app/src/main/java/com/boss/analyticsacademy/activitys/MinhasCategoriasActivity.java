@@ -2,23 +2,17 @@ package com.boss.analyticsacademy.activitys;
 
 import android.os.Bundle;
 
-import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.ContextCompat;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.boss.analyticsacademy.R;
-import com.boss.analyticsacademy.adapter.AdapterMeusBanners;
 import com.boss.analyticsacademy.adapter.AdapterMinhasCategorias;
 import com.boss.analyticsacademy.adapter.GridSpacingItemDecoration;
 import com.boss.analyticsacademy.configFirebase.ConfiguracaoFirebase;
-import com.boss.analyticsacademy.model.BannerModel;
 import com.boss.analyticsacademy.model.CategoriaModel;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
@@ -123,6 +117,6 @@ public class MinhasCategoriasActivity extends AppCompatActivity {
 
     private void inicializacao() {
         toolbar = findViewById(R.id.toolbar11);
-        recyclerMinhasCategorias = findViewById(R.id.recyclerMinhasCategorias);
+        recyclerMinhasCategorias = findViewById(R.id.recyclerMinhasSubcategorias);
     }
 }

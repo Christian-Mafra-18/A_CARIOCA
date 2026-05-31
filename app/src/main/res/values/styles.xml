@@ -53,16 +53,6 @@
         <item>SE</item>
         <item>TO</item>
     </string-array>
-    <string-array name="categorias">
-        <item>Categoria</item>
-        <item>EPIs</item>
-        <item>Vidrarías</item>
-        <item>Livros</item>
-        <item>Vestuário</item>
-        <item>Artigos para laboratórios</item>
-        <item>Artigos de papelaria</item>
-        <item>Kit para laboratório</item>
-    </string-array>
 
     <style name="ShapeAppearance.RoundedBottomCorners" parent="ShapeAppearance.MaterialComponents.LargeComponent">
         <!-- Cantos Superiores: Sem arredondamento (raio 0) -->
@@ -144,7 +134,7 @@
     </style>
 
     <style name="BtnSci" parent="BtnBase">
-        <item name="backgroundTint">#C77700</item>
+        <item name="backgroundTint">#FF9800</item>
         <item name="android:textColor">#000</item>
     </style>
 
@@ -166,6 +156,11 @@
     <style name="BtnEquals" parent="BtnBase">
         <item name="backgroundTint">#4CAF50</item>
         <item name="android:textColor">#000000</item>
+    </style>
+
+    <style name="CustomTabTextAppearance" parent="TextAppearance.Design.Tab">
+        <item name="textAllCaps">false</item>
+        <item name="android:textAllCaps">false</item>
     </style>
 
 </resources>
