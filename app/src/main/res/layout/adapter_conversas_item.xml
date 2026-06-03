@@ -11,17 +11,19 @@
         android:id="@+id/imageViewFotoContato"
         android:layout_width="50dp"
         android:layout_height="50dp"
-        android:src="@drawable/user_padrao"
+        android:layout_gravity="center_vertical"
+        android:src="@drawable/ps1"
         app:civ_border_color="#FFFFFF"
         app:civ_border_width="2dp" />
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:layout_weight="1"
         android:gravity="center_vertical"
         android:orientation="vertical"
-        android:padding="5dp">
+        android:paddingStart="5dp"
+        android:paddingTop="3dp">
 
         <TextView
             android:id="@+id/textNomeContato"
@@ -36,6 +38,7 @@
             android:id="@+id/textLastMesageContato"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:text="Last mensage" />
 
     </LinearLayout>
@@ -51,6 +54,7 @@
             android:id="@+id/textView173"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:gravity="top"
             android:text="18:32" />
 
         <androidx.cardview.widget.CardView
@@ -66,10 +70,11 @@
                     android:id="@+id/textView174"
                     android:layout_width="0dp"
                     android:layout_height="0dp"
-                    android:background="@drawable/background_position_ranking2"
+                    android:background="@drawable/background_notification_mensager"
                     android:gravity="center"
                     android:text="2"
                     android:textColor="#FFFFFF"
+                    android:textSize="12sp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"

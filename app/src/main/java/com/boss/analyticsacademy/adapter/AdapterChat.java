@@ -4,6 +4,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -64,12 +65,16 @@ public class AdapterChat extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                     .inflate(R.layout.item_data, parent, false);
             return new DataViewHolder(view);
         }
+
     }
 
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
 
+
+
         MensagemModel mensagem = mensagens.get(position);
+
 
         if (mensagem == null) return;
 
@@ -125,6 +130,7 @@ public class AdapterChat extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         return mensagens.size();
     }
 
+
     private boolean deveMostrarHora(int position) {
 
         if (position == mensagens.size() - 1) {
@@ -151,6 +157,12 @@ public class AdapterChat extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
         return diferenca > (5 * 60 * 1000);
     }
+
+    public void atualizarLista(List<MensagemModel> novaLista) {
+        this.mensagens = novaLista;
+        notifyDataSetChanged();
+    }
+
     public void adicionarMensagem(MensagemModel mensagem) {
 
         mensagens.add(mensagem);

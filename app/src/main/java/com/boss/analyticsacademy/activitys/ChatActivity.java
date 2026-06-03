@@ -111,6 +111,8 @@ public class ChatActivity extends AppCompatActivity {
     }
 
 
+
+
     private void recebendoInformacoes() {
 
         dialogante = (UsuarioModel) getIntent().getSerializableExtra("conversar_com");
@@ -226,10 +228,9 @@ public class ChatActivity extends AppCompatActivity {
                                             b.getCreatedAt()
                                     ));
 
-                            listaComSeparadores =
-                                    AdapterChatUtils.adicionarSeparadores(listaMensagens);
+                            listaComSeparadores = AdapterChatUtils.adicionarSeparadores(listaMensagens);
 
-//                            adapterChat.atualizarLista(listaComSeparadores);
+                            adapterChat.atualizarLista(listaComSeparadores);
 
                             recyclerViewChat.scrollToPosition(
                                     listaComSeparadores.size() - 1
@@ -347,8 +348,8 @@ public class ChatActivity extends AppCompatActivity {
         // Novo formato de conversationId: productId_buyerId_sellerId
         // É importante definir quem é o buyer e quem é o seller de forma consistente
         // Assumindo que o usuário logado pode ser o buyer ou o seller
-        String buyerId = userLogado; // Exemplo: usuário logado é o comprador
-        String sellerId = userDestino; // Exemplo: dialogante é o vendedor
+//        String buyerId = userLogado; // Exemplo: usuário logado é o comprador
+//        String sellerId = userDestino; // Exemplo: dialogante é o vendedor
 
         // Se o usuário logado for o vendedor e o dialogante o comprador, inverta
         // Isso depende da lógica de como a ChatActivity é iniciada
